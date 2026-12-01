@@ -47,6 +47,7 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(84, 48, 28, 0.14);
+    animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .logo {
@@ -76,7 +77,7 @@
     letter-spacing: 1.1px;
     text-transform: uppercase;
     opacity: 0.85;
-    transition: opacity 0.2s, color 0.2s;
+    transition: opacity 0.2s, color 0.2s, transform 0.2s;
   }
 
   .nav-links a:hover {
@@ -95,6 +96,7 @@
   .nav-links .nav-cta:hover {
     background-color: var(--magenta);
     color: var(--crema);
+    transform: translateY(-2px);
   }
 
   /* Contenedores generales */
@@ -165,7 +167,7 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.22s ease, background-color 0.22s ease;
     border: none;
     cursor: pointer;
   }
@@ -187,12 +189,13 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
   }
 
   .btn-outline:hover {
     background-color: var(--marron);
     color: var(--crema);
+    transform: translateY(-2px);
   }
 
   /* HERO */
@@ -204,6 +207,16 @@
     align-items: center;
   }
 
+  .hero-copy > * {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.28s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.36s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.44s; }
+
   .hero-actions {
     margin-top: 34px;
     display: flex;
@@ -214,6 +227,8 @@
 
   .hero-photo {
     position: relative;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
   }
 
   .hero-photo img {
@@ -227,6 +242,12 @@
     margin-left: auto;
     border: 1.5px solid var(--marron);
     box-shadow: 14px 14px 0px var(--marron);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .hero-photo img:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 18px 18px 0px var(--magenta);
   }
 
   .hero-sticker {
@@ -243,6 +264,11 @@
     font-size: 22px;
     box-shadow: 4px 4px 0px var(--marron);
     transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+  }
+
+  .hero-sticker:hover {
+    transform: rotate(0deg) scale(1.03);
   }
 
   /* CINTA EDITORIAL DINÁMICA (MARQUEE) */
@@ -336,21 +362,21 @@
   /* TARJETAS DE EXPERIENCIAS / TRABAJAR CONMIGO */
   .offers-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
     margin-top: 44px;
   }
 
   .offer-card {
     background-color: #FFFFFF;
     border: 1.5px solid var(--marron);
-    border-radius: 20px;
-    padding: 38px 30px;
+    border-radius: 22px;
+    padding: 40px 34px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 28px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .offer-card:hover {
@@ -387,7 +413,7 @@
   }
 
   .offer-card h3 {
-    font-size: 35px;
+    font-size: 36px;
     margin-bottom: 14px;
   }
 
@@ -396,13 +422,21 @@
   }
 
   .offer-card p {
-    font-size: 15.5px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.62;
     opacity: 0.92;
   }
 
+  .offer-subnote {
+    margin-top: 14px;
+    font-size: 14.5px !important;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(250, 245, 237, 0.22);
+    color: var(--rosa-claro);
+  }
+
   .offer-footer {
-    padding-top: 20px;
+    padding-top: 22px;
     border-top: 1px solid rgba(84, 48, 28, 0.16);
   }
 
@@ -413,19 +447,39 @@
   .offer-meta {
     display: block;
     font-family: var(--serif);
-    font-size: 24px;
+    font-size: 25px;
     font-style: italic;
     color: var(--magenta);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .offer-card.destacada .offer-meta {
     color: var(--oliva);
   }
 
+  .offer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .offer-card.destacada .btn:hover {
     background-color: var(--oliva);
     color: var(--marron);
+  }
+
+  .offer-secondary-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--rosa-claro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.9;
+    transition: color 0.2s;
+  }
+
+  .offer-secondary-link:hover {
+    color: var(--oliva);
   }
 
   /* COLUMNA SEMANAL EN PERIÓDICO LA COLONIA */
@@ -525,6 +579,12 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0px var(--marron);
   }
 
   .testimonial-card.solido-oliva {
@@ -579,7 +639,7 @@
     display: block;
   }
 
-  /* SOBRE FE (CON FICHAS DE TRAYECTORIA Y COLOR) */
+  /* SOBRE FE */
   .about-grid {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -652,6 +712,40 @@
     opacity: 0.85;
     line-height: 1.35;
     display: block;
+  }
+
+  /* REVELADO AL SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* FOOTER */
@@ -788,6 +882,18 @@
     opacity: 0.72;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @media (max-width: 900px) {
     .nav-links a:not(.nav-cta) {
       display: none;
@@ -829,25 +935,25 @@
       <a href="#columna">Columna en La Colonia</a>
       <a href="#testimonios">Testimonios</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="https://wa.me/59891928528?text=Hola%20Fe!%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20marca." target="_blank" rel="noopener" class="nav-cta">Escribirme</a>
+      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="nav-cta">Llamada gratuita</a>
     </nav>
   </header>
 
   <!-- HERO -->
   <div class="container">
     <div class="hero">
-      <div>
+      <div class="hero-copy">
         <span class="kicker">Lic. en Comunicación Social · Marca Personal · Escritura</span>
         <h1>Tu marca personal es la casa donde conviven <em>todas tus facetas</em></h1>
         <p class="lead">
-          Para profesionales multifacéticas que desean vender sus servicios creando una firma atractiva que las represente, sin pagar en publicidad ni dejar de ser ellas mismas.
+          Para profesionales multifacéticas que desean vender sus servicios desde su propia firma solo con contenidos orgánicos, sin recortarse ni dejar de ser ellas mismas.
         </p>
         <p class="hero-sublead">
           Desde mi formación en Comunicación Social y más de 7 años de oficio, acompaño a mujeres creativas a unir sus talentos en una propuesta con voz propia, criterio estético y ventas reales.
         </p>
         <div class="hero-actions">
-          <a href="#experiencias" class="btn">Explorar experiencias →</a>
-          <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="btn-outline">Leer mis columnas</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita (30 min) →</a>
+          <a href="#experiencias" class="btn-outline">Hacer el diagnóstico →</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -862,22 +968,22 @@
     <div class="marquee-track">
       <span class="marquee-item">Lic. en Comunicación Social <span class="marquee-star">★</span></span>
       <span class="marquee-item"><em>Fusión de Talentos</em> <span class="marquee-star">★</span></span>
-      <span class="marquee-item">+300 Marcas Acompañadas <span class="marquee-star">★</span></span>
-      <span class="marquee-item"><em>Columna Semanal en La Colonia</em> <span class="marquee-star">★</span></span>
-      <span class="marquee-item">Profesionales Multifacéticas <span class="marquee-star">★</span></span>
+      <span class="marquee-item">+600 Marcas Acompañadas <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Diagnóstico de Firma en 2 Min</em> <span class="marquee-star">★</span></span>
+      <span class="marquee-item">Llamada Gratuita de 30 Min <span class="marquee-star">★</span></span>
       <!-- Duplicado para bucle infinito fluido -->
       <span class="marquee-item">Lic. en Comunicación Social <span class="marquee-star">★</span></span>
       <span class="marquee-item"><em>Fusión de Talentos</em> <span class="marquee-star">★</span></span>
-      <span class="marquee-item">+300 Marcas Acompañadas <span class="marquee-star">★</span></span>
-      <span class="marquee-item"><em>Columna Semanal en La Colonia</em> <span class="marquee-star">★</span></span>
-      <span class="marquee-item">Profesionales Multifacéticas <span class="marquee-star">★</span></span>
+      <span class="marquee-item">+600 Marcas Acompañadas <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Diagnóstico de Firma en 2 Min</em> <span class="marquee-star">★</span></span>
+      <span class="marquee-item">Llamada Gratuita de 30 Min <span class="marquee-star">★</span></span>
     </div>
   </div>
 
   <!-- MANIFIESTO -->
   <section class="bg-marron">
     <div class="container">
-      <div class="manifesto-box">
+      <div class="manifesto-box reveal">
         <span class="kicker">Mi mirada sobre las marcas</span>
         <h2>No tenés que recortarte para <em>encajar en un nicho</em></h2>
         <p>
@@ -890,60 +996,53 @@
     </div>
   </section>
 
-  <!-- ECOSISTEMA DE EXPERIENCIAS (LAS 3 PUERTAS DE ENTRADA) -->
+  <!-- ECOSISTEMA DE EXPERIENCIAS (DIAGNÓSTICO + CONSULTORÍA 1:1) -->
   <section id="experiencias">
     <div class="container">
-      <div style="max-width: 720px;">
+      <div class="reveal" style="max-width: 720px;">
         <span class="kicker">Trabajemos juntas</span>
         <h2>Elegí cómo querés <em>activar tu marca</em></h2>
         <p class="lead" style="margin-top: 12px;">
-          Tres espacios pensados según el momento en el que hoy está tu proyecto.
+          Empezá viendo dónde está parada hoy tu firma o reservá directo una llamada para mirar tu caso 1:1.
         </p>
       </div>
 
       <div class="offers-grid">
-        <!-- OPCIÓN 1: MASTERCLASS GRATUITA -->
-        <article class="offer-card">
+        <!-- OPCIÓN 1: DIAGNÓSTICO GRATUITO -->
+        <article class="offer-card reveal">
           <div>
-            <span class="offer-tag">Recurso Gratuito</span>
-            <h3>Masterclass + <em>Workbook</em></h3>
+            <span class="offer-tag">Diagnóstico Gratuito · 2 Min</span>
+            <h3>Test de Marca y <em>Firma Propia</em></h3>
             <p>
-              <strong>De crear contenido a crear marca.</strong> Una clase abierta con cuaderno de ejercicios para ordenar tus ideas y salir de la rueda de publicar por obligación.
+              Un diagnóstico rápido y profundo para ver qué está frenando tus ventas orgánicas —incluidos puntos ciegos como la falta de hilo conductor o de firma definida— y qué ordenar primero.
             </p>
           </div>
           <div class="offer-footer">
-            <span class="offer-meta">Acceso libre por correo</span>
-            <a href="https://clase.felacuadra.com/" target="_blank" rel="noopener" class="btn-outline" style="width: 100%; text-align: center;">Recibir clase →</a>
+            <span class="offer-meta">Resultado al instante · Sin costo</span>
+            <div class="offer-actions">
+              <a href="https://diagnostico.felacuadra.com/" target="_blank" rel="noopener" class="btn-outline" style="width: 100%; text-align: center;">Hacer el diagnóstico →</a>
+            </div>
           </div>
         </article>
 
-        <!-- OPCIÓN 2: DESAFÍO LA FIRMA (DESTACADA) -->
-        <article class="offer-card destacada">
+        <!-- OPCIÓN 2: CONSULTORÍA 1:1 CON LLAMADA GRATUITA -->
+        <article class="offer-card destacada reveal">
           <div>
-            <span class="offer-tag">Edición Diciembre · 3 al 9</span>
-            <h3>Desafío <em>LA FIRMA</em></h3>
+            <span class="offer-tag">Acompañamiento 1:1 · 5 Semanas</span>
+            <h3>Consultoría de Marca <em>1:1</em></h3>
             <p>
-              7 días de activación diaria —de adentro hacia afuera— para salir a comunicar tu promesa y vender tus servicios siendo multifacética, con acciones simples y acompañamiento en vivo.
+              Un proceso íntimo mano a mano para darle forma a tu fusión de talentos, construir tu firma, reordenar tus servicios y vender con contenidos orgánicos con criterio y dirección creativa.
+            </p>
+            <p class="offer-subnote">
+              <strong>Primer paso:</strong> Agendá una <strong>llamada gratuita de 30 minutos</strong> para conocer tu punto de partida y ver si podemos trabajar juntas.
             </p>
           </div>
           <div class="offer-footer">
-            <span class="offer-meta">7 días · USD 24</span>
-            <a href="https://la-firma.felacuadra.com/" target="_blank" rel="noopener" class="btn" style="width: 100%; text-align: center;">Sumarme al desafío →</a>
-          </div>
-        </article>
-
-        <!-- OPCIÓN 3: CONSULTORÍA 1:1 -->
-        <article class="offer-card">
-          <div>
-            <span class="offer-tag">Acompañamiento 1:1</span>
-            <h3>Consultoría <em>5 Semanas</em></h3>
-            <p>
-              Un proceso íntimo mano a mano para darle forma a tu fusión de talentos, reordenar tus servicios, crear tus piezas clave y trazar tu plan comercial a medida.
-            </p>
-          </div>
-          <div class="offer-footer">
-            <span class="offer-meta">5 semanas · USD 1699</span>
-            <a href="https://consultoria.felacuadra.com/" target="_blank" rel="noopener" class="btn-outline" style="width: 100%; text-align: center;">Ver programa 1:1 →</a>
+            <span class="offer-meta">5 semanas · USD 1.699</span>
+            <div class="offer-actions">
+              <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn" style="width: 100%; text-align: center;">Agendar llamada gratuita (30 min) →</a>
+              <a href="https://consultoria.felacuadra.com/" target="_blank" rel="noopener" class="offer-secondary-link">Ver detalle completo del programa 1:1</a>
+            </div>
           </div>
         </article>
       </div>
@@ -954,7 +1053,7 @@
   <section id="columna" class="bg-azul">
     <div class="container">
       <div class="column-grid">
-        <div>
+        <div class="reveal">
           <span class="newspaper-badge">Todos los viernes · Papel & Digital</span>
           <h2>Mi columna en <em>Periódico La Colonia</em></h2>
           <p class="lead" style="margin-bottom: 20px;">
@@ -965,7 +1064,7 @@
           </p>
         </div>
 
-        <div class="articles-box">
+        <div class="articles-box reveal">
           <div class="articles-list">
             <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="article-item">
               <div>
@@ -1003,13 +1102,13 @@
   <!-- TESTIMONIOS -->
   <section id="testimonios">
     <div class="container">
-      <div style="max-width: 680px;">
+      <div class="reveal" style="max-width: 680px;">
         <span class="kicker">Procesos compartidos</span>
         <h2>Lo que dicen quienes ya trabajaron su marca <em>conmigo</em></h2>
       </div>
 
       <div class="testimonials-grid">
-        <article class="testimonial-card">
+        <article class="testimonial-card reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1021,7 +1120,7 @@
           </div>
         </article>
 
-        <article class="testimonial-card solido-oliva">
+        <article class="testimonial-card solido-oliva reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1033,7 +1132,7 @@
           </div>
         </article>
 
-        <article class="testimonial-card solido-marron">
+        <article class="testimonial-card solido-marron reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1045,7 +1144,7 @@
           </div>
         </article>
 
-        <article class="testimonial-card">
+        <article class="testimonial-card reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1064,8 +1163,8 @@
   <section id="sobre-mi" class="bg-marron">
     <div class="container">
       <div class="about-grid">
-        <img src="foto-sobre-mi.jpg" alt="Fernanda Lacuadra">
-        <div>
+        <img src="foto-sobre-mi.jpg" alt="Fernanda Lacuadra" class="reveal">
+        <div class="reveal">
           <span class="kicker">Sobre mí</span>
           <h2>Hola, soy <em>Fernanda Lacuadra</em></h2>
 
@@ -1076,7 +1175,7 @@
           </div>
 
           <p class="lead" style="margin-bottom: 18px;">
-            Soy <strong>Licenciada en Comunicación Social</strong>, argentina, vivo en Uruguay y emprendo desde el 2015. Hace más de 7 años que acompaño a profesionales multifacéticas —ya van más de 600 marcas— a vender sus servicios creando una firma atractiva que las represente, sin pagar en publicidad ni dejar de ser ellas mismas.
+            Soy <strong>Licenciada en Comunicación Social</strong>, argentina, vivo en Uruguay y emprendo desde el 2015. Hace más de 7 años que acompaño a profesionales multifacéticas —ya van más de 600 marcas— a vender sus servicios desde su propia firma solo con contenidos orgánicos, sin recortarse ni dejar de ser ellas mismas.
           </p>
           <p style="font-size: 16px; opacity: 0.9;">
             Desde el 2023 vivo 100% de mis múltiples facetas: la consultoría de marca personal, mi columna semanal en prensa, el diseño de experiencias y la dirección creativa. Mi formación en comunicación me permite ir a la raíz de lo que hacés —lejos de fórmulas vacías— para ayudarte a unir tus talentos en una firma propia.
@@ -1092,13 +1191,13 @@
               <span>Viviendo 100% de mis múltiples facetas</span>
             </div>
             <div class="stat-item">
-              <strong>Lic. en Com. Social </strong>
+              <strong>Lic. en Com. Social</strong>
               <span>Formación universitaria y criterio editorial</span>
             </div>
           </div>
 
-          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20Vengo%20de%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20proyecto." target="_blank" rel="noopener" class="btn">
-            Conversemos por WhatsApp →
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
+            Agendar llamada gratuita (30 min) →
           </a>
         </div>
       </div>
@@ -1112,7 +1211,7 @@
         <div>
           <a href="#" class="footer-logo">Fe <em>Lacuadra</em></a>
           <p class="footer-tagline">
-            Para profesionales multifacéticas que desean vender sus servicios creando una firma atractiva que las represente, sin pagar en publicidad ni dejar de ser ellas mismas.
+            Para profesionales multifacéticas que desean vender sus servicios desde su propia firma solo con contenidos orgánicos, sin dejar de ser ellas mismas.
           </p>
           <div class="footer-socials">
             <a href="https://instagram.com/fe.lacuadra" target="_blank" rel="noopener">Instagram</a>
@@ -1124,7 +1223,7 @@
         <div class="footer-col">
           <h4>Mapa del sitio</h4>
           <ul>
-            <li><a href="#experiencias">Experiencias y servicios</a></li>
+            <li><a href="#experiencias">Experiencias</a></li>
             <li><a href="#columna">Columna en La Colonia</a></li>
             <li><a href="#testimonios">Testimonios</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -1132,31 +1231,55 @@
         </div>
 
         <div class="footer-col">
-          <h4>Programas</h4>
+          <h4>Más de Fe</h4>
           <ul>
-            <li><a href="https://la-firma.felacuadra.com/" target="_blank" rel="noopener">Desafío LA FIRMA (7 días)</a></li>
+            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">Llamada gratuita (30 min)</a></li>
             <li><a href="https://consultoria.felacuadra.com/" target="_blank" rel="noopener">Consultoría 1:1 (5 semanas)</a></li>
-            <li><a href="https://clase.felacuadra.com/" target="_blank" rel="noopener">Masterclass gratuita</a></li>
+            <li><a href="https://diagnostico.felacuadra.com/" target="_blank" rel="noopener">Diagnóstico de marca</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contacto directo</h4>
+          <h4>Conversemos</h4>
           <p class="footer-contact-text">
-            ¿Querés saber qué experiencia va mejor con tu momento actual o proponernos una colaboración?
+            Reservá tu llamada gratuita de 30 minutos para revisar tu marca y ver si podemos trabajar juntas en el 1:1.
           </p>
-          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20Te%20escribo%20desde%20felacuadra.com" target="_blank" rel="noopener" class="footer-wa-link">
-            WhatsApp directo →
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="footer-wa-link">
+            Agendar en Calendly →
           </a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Fe Lacuadra · Todos los derechos reservados</span>
-        <span>Colonia del Sacramento, Uruguay · Atención global 100% online. Desarrollado por Fela & Co.</span>
+        <span>© 2026 Fe Lacuadra · Lic. en Comunicación Social · Todos los derechos reservados</span>
+        <span>Uruguay · 100% online</span>
       </div>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      revealEls.forEach(el => observer.observe(el));
+    });
+  </script>
 
 </body>
 </html>
