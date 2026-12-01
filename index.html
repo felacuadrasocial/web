@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consultoría de Marca 1:1 · Fe Lacuadra</title>
+<title>Fe Lacuadra · Lic. en Comunicación Social, Marca Personal y Escritura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
   header.nav {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 28px 24px;
+    padding: 26px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,15 +52,10 @@
 
   .logo {
     font-family: var(--serif);
-    font-size: 34px;
+    font-size: 36px;
     color: var(--marron);
     text-decoration: none;
     letter-spacing: -0.3px;
-    transition: opacity 0.25s ease;
-  }
-
-  .logo:hover {
-    opacity: 0.8;
   }
 
   .logo em {
@@ -71,56 +66,31 @@
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
   }
 
-  .nav-links a:not(.nav-cta) {
+  .nav-links a {
     text-decoration: none;
     color: var(--marron);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
     opacity: 0.85;
-    position: relative;
-    padding-bottom: 4px;
-    transition: opacity 0.2s, color 0.2s;
+    transition: opacity 0.2s, color 0.2s, transform 0.2s;
   }
 
-  .nav-links a:not(.nav-cta)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1.5px;
-    background-color: var(--magenta);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .nav-links a:not(.nav-cta):hover {
+  .nav-links a:hover {
     opacity: 1;
     color: var(--magenta);
   }
 
-  .nav-links a:not(.nav-cta):hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
   .nav-links .nav-cta {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
     background-color: var(--marron);
     color: var(--crema);
     padding: 11px 22px;
     border-radius: 999px;
-    transition: background-color 0.25s ease, transform 0.25s ease;
+    opacity: 1;
   }
 
   .nav-links .nav-cta:hover {
@@ -153,11 +123,11 @@
   h1, h2, h3 {
     font-family: var(--serif);
     font-weight: normal;
-    line-height: 1.05;
+    line-height: 1.04;
   }
 
   h1 {
-    font-size: clamp(48px, 6.2vw, 82px);
+    font-size: clamp(50px, 6.4vw, 84px);
     margin-bottom: 22px;
   }
 
@@ -180,68 +150,31 @@
   .hero-sublead {
     font-size: 16px;
     line-height: 1.65;
-    opacity: 0.86;
+    opacity: 0.85;
     margin-top: 14px;
   }
 
-  .authority-strip {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-    padding: 8px 16px;
-    border: 1px solid rgba(84, 48, 28, 0.22);
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    background-color: rgba(255, 255, 255, 0.55);
-  }
-
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--magenta);
-    display: inline-block;
-    animation: pulseDot 2.2s infinite ease-in-out;
-  }
-
-  /* Botones con alto contraste y flecha animada */
+  /* Botones */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    display: inline-block;
     background-color: var(--magenta);
     color: var(--crema);
     text-decoration: none;
-    padding: 18px 36px;
+    padding: 17px 34px;
     border-radius: 999px;
     font-family: var(--sans);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.22s ease, background-color 0.22s ease;
     border: none;
     cursor: pointer;
   }
 
   .btn:hover {
     background-color: var(--marron);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(84, 48, 28, 0.18);
-  }
-
-  .btn .arrow {
-    display: inline-block;
-    transition: transform 0.25s ease;
-  }
-
-  .btn:hover .arrow {
-    transform: translateX(5px);
+    transform: translateY(-2px);
   }
 
   .btn-outline {
@@ -250,13 +183,13 @@
     color: var(--marron);
     border: 1.5px solid var(--marron);
     text-decoration: none;
-    padding: 16px 32px;
+    padding: 15px 30px;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
   }
 
   .btn-outline:hover {
@@ -265,7 +198,7 @@
     transform: translateY(-2px);
   }
 
-  /* HERO + Entrada inicial */
+  /* HERO */
   .hero {
     padding: 52px 0 88px;
     display: grid;
@@ -283,17 +216,17 @@
   .hero-copy > *:nth-child(3) { animation-delay: 0.28s; }
   .hero-copy > *:nth-child(4) { animation-delay: 0.36s; }
   .hero-copy > *:nth-child(5) { animation-delay: 0.44s; }
-  .hero-copy > *:nth-child(6) { animation-delay: 0.52s; }
 
   .hero-actions {
-    margin-top: 32px;
+    margin-top: 34px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
   }
 
   .hero-photo {
+    position: relative;
     opacity: 0;
     animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
   }
@@ -304,77 +237,89 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: 35% top;
-    border-radius: 12px;
+    border-radius: 14px;
     display: block;
     margin-left: auto;
-    border: 1px solid rgba(84, 48, 28, 0.2);
+    border: 1.5px solid var(--marron);
     box-shadow: 14px 14px 0px var(--marron);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
 
   .hero-photo img:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 20px 20px 0px var(--magenta);
+    transform: translate(-3px, -3px);
+    box-shadow: 18px 18px 0px var(--magenta);
   }
 
-  /* CINTA CONTINUA EDITORIAL (MARQUEE) */
-  .ticker-ribbon {
-    background-color: var(--rosa-claro);
+  .hero-sticker {
+    position: absolute;
+    bottom: -18px;
+    left: 16px;
+    background-color: var(--oliva);
     color: var(--marron);
+    border: 1.5px solid var(--marron);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    box-shadow: 4px 4px 0px var(--marron);
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+  }
+
+  .hero-sticker:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+
+  /* CINTA EDITORIAL DINÁMICA (MARQUEE) */
+  .marquee-ribbon {
+    background-color: var(--magenta);
+    color: var(--crema);
     border-top: 1.5px solid var(--marron);
     border-bottom: 1.5px solid var(--marron);
-    padding: 15px 0;
+    padding: 16px 0;
     overflow: hidden;
+    white-space: nowrap;
     display: flex;
-    user-select: none;
-    position: relative;
   }
 
-  .ticker-track {
+  .marquee-track {
     display: flex;
-    flex-shrink: 0;
     align-items: center;
-    gap: 32px;
-    padding-right: 32px;
-    min-width: 100%;
-    animation: marqueeScroll 32s linear infinite;
+    animation: scrollMarquee 28s linear infinite;
   }
 
-  .ticker-ribbon:hover .ticker-track {
+  .marquee-ribbon:hover .marquee-track {
     animation-play-state: paused;
   }
 
-  .ticker-item {
+  .marquee-item {
     font-family: var(--serif);
-    font-size: 25px;
-    line-height: 1;
-    white-space: nowrap;
-    letter-spacing: 0.2px;
+    font-size: 26px;
+    letter-spacing: 0.3px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
   }
 
-  .ticker-item em {
-    color: var(--magenta);
+  .marquee-item em {
     font-style: italic;
+    color: var(--rosa-claro);
   }
 
-  .ticker-sep {
-    color: var(--magenta);
+  .marquee-star {
+    font-family: var(--sans);
     font-size: 13px;
-    line-height: 1;
+    color: var(--oliva);
   }
 
-  .ticker-ribbon.ribbon-oliva {
-    background-color: var(--oliva);
-    border-top: 1.5px solid var(--marron);
-    border-bottom: none;
+  @keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 
-  .ticker-ribbon.ribbon-oliva .ticker-track {
-    animation-direction: reverse;
-    animation-duration: 36s;
-  }
-
-  /* Fondos de sección con carácter */
+  /* Fondos de sección */
   .bg-marron {
     background-color: var(--marron);
     color: var(--crema);
@@ -388,25 +333,20 @@
     color: var(--rosa-claro);
   }
 
-  .bg-oliva {
-    background-color: var(--oliva);
+  .bg-azul {
+    background-color: var(--azul);
     color: var(--marron);
+    border-top: 1.5px solid var(--marron);
+    border-bottom: 1.5px solid var(--marron);
   }
 
-  .bg-oliva .kicker {
+  .bg-azul .kicker {
     color: var(--marron);
     border-bottom: 1.5px solid var(--marron);
     padding-bottom: 3px;
   }
 
-  .bg-oliva h2 em {
-    color: var(--marron);
-    text-decoration: underline;
-    text-decoration-color: var(--magenta);
-    text-underline-offset: 6px;
-  }
-
-  /* Manifiesto / Derribo de objeción */
+  /* Manifiesto / Casa Creativa */
   .manifesto-box {
     max-width: 820px;
     margin: 0 auto;
@@ -419,106 +359,207 @@
     margin-bottom: 20px;
   }
 
-  .manifesto-highlight {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 20px 32px;
-    border: 1px solid rgba(250, 245, 237, 0.35);
-    border-radius: 14px;
-    font-family: var(--serif);
-    font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.25;
-    color: var(--rosa-claro);
-    transition: border-color 0.3s ease, transform 0.3s ease;
-  }
-
-  .manifesto-highlight:hover {
-    border-color: var(--oliva);
-    transform: scale(1.015);
-  }
-
-  /* Grid de 2 columnas */
-  .two-cols {
+  /* TARJETAS DE EXPERIENCIAS / TRABAJAR CONMIGO */
+  .offers-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 44px;
   }
 
-  .star-list {
-    list-style: none;
+  .offer-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 22px;
+    padding: 40px 34px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 24px;
+    justify-content: space-between;
+    gap: 28px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .star-list li {
-    padding-left: 28px;
-    position: relative;
-    font-size: 16.5px;
-    line-height: 1.55;
-    transition: transform 0.25s ease;
+  .offer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 8px 8px 0px var(--marron);
   }
 
-  .star-list li:hover {
+  .offer-card.destacada {
+    background-color: var(--marron);
+    color: var(--crema);
+    box-shadow: 10px 10px 0px var(--oliva);
+  }
+
+  .offer-card.destacada:hover {
+    box-shadow: 12px 12px 0px var(--magenta);
+  }
+
+  .offer-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--oliva);
+    color: var(--marron);
+    margin-bottom: 18px;
+  }
+
+  .offer-card.destacada .offer-tag {
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+  }
+
+  .offer-card h3 {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .offer-card.destacada h3 em {
+    color: var(--oliva);
+  }
+
+  .offer-card p {
+    font-size: 16px;
+    line-height: 1.62;
+    opacity: 0.92;
+  }
+
+  .offer-subnote {
+    margin-top: 14px;
+    font-size: 14.5px !important;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(250, 245, 237, 0.22);
+    color: var(--rosa-claro);
+  }
+
+  .offer-footer {
+    padding-top: 22px;
+    border-top: 1px solid rgba(84, 48, 28, 0.16);
+  }
+
+  .offer-card.destacada .offer-footer {
+    border-top-color: rgba(250, 245, 237, 0.18);
+  }
+
+  .offer-meta {
+    display: block;
+    font-family: var(--serif);
+    font-size: 25px;
+    font-style: italic;
+    color: var(--magenta);
+    margin-bottom: 16px;
+  }
+
+  .offer-card.destacada .offer-meta {
+    color: var(--oliva);
+  }
+
+  .offer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .offer-card.destacada .btn:hover {
+    background-color: var(--oliva);
+    color: var(--marron);
+  }
+
+  .offer-secondary-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--rosa-claro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.9;
+    transition: color 0.2s;
+  }
+
+  .offer-secondary-link:hover {
+    color: var(--oliva);
+  }
+
+  /* COLUMNA SEMANAL EN PERIÓDICO LA COLONIA */
+  .column-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .newspaper-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--marron);
+    color: var(--crema);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .articles-box {
+    background-color: var(--crema);
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 12px 12px 0px var(--marron);
+  }
+
+  .articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .article-item {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(84, 48, 28, 0.22);
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--marron);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .article-item:hover {
+    border-color: var(--magenta);
     transform: translateX(4px);
   }
 
-  .star-list li::before {
-    content: "★";
-    position: absolute;
-    left: 0;
+  .article-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
     color: var(--magenta);
-    font-size: 13px;
-    top: 3px;
-    transition: transform 0.3s ease;
+    display: block;
+    margin-bottom: 4px;
   }
 
-  .star-list li:hover::before {
-    transform: rotate(72deg) scale(1.2);
-  }
-
-  /* Recorrido de las 5 semanas */
-  .weeks-list {
-    margin-top: 40px;
-    border-top: 1.5px solid var(--marron);
-  }
-
-  .week-item {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 24px;
-    padding: 32px 14px;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.22);
-    align-items: baseline;
-    border-radius: 10px;
-    transition: background-color 0.28s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .week-item:hover {
-    background-color: rgba(255, 228, 247, 0.45);
-    padding-left: 24px;
-  }
-
-  .week-num {
+  .article-title {
     font-family: var(--serif);
-    font-size: 28px;
-    font-style: italic;
+    font-size: 24px;
+    line-height: 1.15;
+    display: block;
+  }
+
+  .article-arrow {
+    font-size: 20px;
     color: var(--magenta);
-  }
-
-  .week-content h3 {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: normal;
-    margin-bottom: 8px;
-  }
-
-  .week-content p {
-    font-size: 16px;
-    max-width: 740px;
-    opacity: 0.92;
+    font-weight: 700;
   }
 
   /* TESTIMONIOS */
@@ -533,33 +574,27 @@
     background-color: #FFFFFF;
     border: 1.5px solid var(--marron);
     border-radius: 18px;
-    padding: 38px 34px;
+    padding: 36px 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    gap: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .testimonial-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 8px 8px 0px var(--marron);
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0px var(--marron);
   }
 
-  .testimonial-card.solido-azul {
-    background-color: var(--azul);
+  .testimonial-card.solido-oliva {
+    background-color: var(--oliva);
     color: var(--marron);
-    border: 1.5px solid var(--marron);
   }
 
   .testimonial-card.solido-marron {
     background-color: var(--marron);
     color: var(--crema);
-    border: 1.5px solid var(--marron);
-  }
-
-  .testimonial-card.solido-marron:hover {
-    box-shadow: 8px 8px 0px var(--oliva);
   }
 
   .testimonial-card.solido-marron .testimonial-quote-mark {
@@ -574,241 +609,37 @@
     color: var(--crema);
   }
 
-  .testimonial-card.solido-azul .testimonial-quote-mark {
+  .testimonial-card.solido-oliva .testimonial-quote-mark {
     color: var(--marron);
   }
 
   .testimonial-quote-mark {
     font-family: var(--serif);
-    font-size: 48px;
+    font-size: 46px;
     line-height: 0.8;
     color: var(--magenta);
     display: block;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .testimonial-text {
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.65;
   }
 
   .testimonial-author {
-    padding-top: 18px;
+    padding-top: 16px;
     border-top: 1px solid rgba(84, 48, 28, 0.18);
   }
 
   .testimonial-name {
     font-family: var(--serif);
-    font-size: 25px;
-    color: var(--marron);
-    display: block;
-    line-height: 1.15;
-  }
-
-  /* Tarjeta Única del Programa 1:1 */
-  .program-wrapper {
-    max-width: 820px;
-    margin: 0 auto;
-    background-color: var(--crema);
-    color: var(--marron);
-    border-radius: 24px;
-    padding: 56px 48px;
-    border: 2px solid var(--marron);
-    box-shadow: 14px 14px 0px var(--marron);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .program-wrapper:hover {
-    transform: translateY(-4px);
-  }
-
-  .program-header {
-    text-align: center;
-    padding-bottom: 32px;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.18);
-    margin-bottom: 32px;
-  }
-
-  .program-badge {
-    display: inline-block;
-    background-color: var(--marron);
-    color: var(--oliva);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    padding: 7px 16px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-
-  .program-header h2 {
-    margin-bottom: 14px;
-  }
-
-  .program-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 36px;
-  }
-
-  .program-features li {
-    padding-left: 28px;
-    position: relative;
-    font-size: 16.5px;
-    line-height: 1.55;
-    transition: transform 0.2s ease;
-  }
-
-  .program-features li:hover {
-    transform: translateX(4px);
-  }
-
-  .program-features li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--magenta);
-    font-weight: 700;
-    transition: transform 0.2s ease;
-  }
-
-  .program-features li:hover::before {
-    transform: translateX(3px);
-  }
-
-  .price-box {
-    background-color: var(--marron);
-    color: var(--crema);
-    border-radius: 18px;
-    padding: 36px 28px;
-    text-align: center;
-  }
-
-  .price-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: var(--oliva);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .price-amount {
-    font-family: var(--serif);
-    font-size: clamp(50px, 6vw, 68px);
-    color: var(--rosa-claro);
-    line-height: 1;
-    display: block;
-    margin-bottom: 10px;
-  }
-
-  .price-note {
-    font-size: 14px;
-    opacity: 0.85;
-    display: block;
-    margin-bottom: 24px;
-  }
-
-  .price-box .btn:hover {
-    background-color: var(--oliva);
-    color: var(--marron);
-  }
-
-  .price-call-link {
-    display: inline-block;
-    margin-top: 16px;
-    color: var(--rosa-claro);
-    font-size: 13.5px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    opacity: 0.9;
-    transition: opacity 0.2s, color 0.2s;
-  }
-
-  .price-call-link:hover {
-    opacity: 1;
-    color: var(--oliva);
-  }
-
-  /* Proceso paso a paso */
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    margin-top: 44px;
-  }
-
-  .step-box {
-    border-top: 2px solid var(--marron);
-    padding-top: 22px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
-  }
-
-  .step-box:hover {
-    border-top-color: var(--magenta);
-    transform: translateY(-3px);
-  }
-
-  .step-box span {
-    font-family: var(--serif);
-    font-style: italic;
     font-size: 24px;
-    color: var(--magenta);
+    color: var(--marron);
     display: block;
-    margin-bottom: 8px;
   }
 
-  .step-box h4 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-
-  .step-box p {
-    font-size: 15.5px;
-    opacity: 0.9;
-  }
-
-  /* Banner Llamada Gratuita */
-  .clarity-banner {
-    background-color: var(--rosa-claro);
-    border: 1.5px solid var(--marron);
-    border-radius: 20px;
-    padding: 40px 44px;
-    margin-top: 56px;
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 32px;
-    align-items: center;
-    box-shadow: 8px 8px 0px var(--marron);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .clarity-banner:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 12px 12px 0px var(--magenta);
-  }
-
-  .clarity-banner h3 {
-    font-size: clamp(30px, 3.2vw, 42px);
-    margin-bottom: 10px;
-  }
-
-  .clarity-banner p {
-    font-size: 16px;
-    opacity: 0.9;
-  }
-
-  .clarity-banner-action {
-    text-align: right;
-  }
-
-  /* Sobre Fe */
+  /* SOBRE FE */
   .about-grid {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -818,161 +649,106 @@
 
   .about-grid img {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 14px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center top;
-    border: 1px solid rgba(250, 245, 237, 0.25);
-    box-shadow: 12px 12px 0px var(--oliva);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1.5px solid var(--crema);
+    box-shadow: 14px 14px 0px var(--oliva);
   }
 
-  .about-grid img:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 18px 18px 0px var(--rosa-claro);
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
   }
 
-  /* Formulario de consulta previa / CRECER */
-  .apply-box {
-    max-width: 720px;
-    margin: 0 auto;
-    background-color: #FFFFFF;
-    border: 1.5px solid var(--marron);
-    border-radius: 24px;
-    padding: 52px 44px;
-    box-shadow: 10px 10px 0px var(--marron);
+  .about-pill {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
   }
 
-  .call-pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .pill-oliva {
+    background-color: var(--oliva);
+    color: var(--marron);
+  }
+
+  .pill-azul {
+    background-color: var(--azul);
+    color: var(--marron);
+  }
+
+  .pill-rosa {
     background-color: var(--rosa-claro);
     color: var(--marron);
-    border: 1px solid rgba(84, 48, 28, 0.2);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    margin-top: 14px;
   }
 
-  .form-grid {
+  .stats-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    margin-top: 28px;
+    margin: 28px 0 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(250, 245, 237, 0.2);
   }
 
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .form-group.full {
-    grid-column: 1 / -1;
-  }
-
-  .form-group label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 10px;
-    border: 1.5px solid rgba(84, 48, 28, 0.28);
-    background-color: var(--crema);
-    color: var(--marron);
-    font-family: var(--sans);
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: var(--magenta);
-    background-color: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(186, 77, 153, 0.14);
-  }
-
-  .form-secondary-note {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 13.5px;
-    opacity: 0.82;
-  }
-
-  .form-secondary-note a {
-    color: var(--magenta);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* FAQ */
-  .faq-list {
-    max-width: 820px;
-    margin: 32px auto 0;
-  }
-
-  details {
-    border-bottom: 1px solid rgba(84, 48, 28, 0.22);
-    padding: 22px 0;
-  }
-
-  summary {
+  .stat-item strong {
     font-family: var(--serif);
-    font-size: 26px;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color 0.2s ease;
+    font-weight: normal;
+    font-size: 38px;
+    color: var(--oliva);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
   }
 
-  summary:hover {
-    color: var(--magenta);
+  .stat-item span {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.35;
+    display: block;
   }
 
-  summary::-webkit-details-marker {
-    display: none;
+  /* REVELADO AL SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  summary::after {
-    content: "+";
-    color: var(--magenta);
-    font-family: var(--sans);
-    font-size: 22px;
-    transition: transform 0.25s ease;
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  details[open] summary::after {
-    content: "−";
-    transform: rotate(180deg);
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  details[open] p {
-    animation: fadeUp 0.35s ease both;
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  details p {
-    margin-top: 14px;
-    font-size: 16px;
-    line-height: 1.6;
-    opacity: 0.92;
-  }
-
-  /* FOOTER EDITORIAL MULTICOLUMNA */
+  /* FOOTER */
   footer.site-footer {
     background-color: var(--marron);
     color: var(--crema);
@@ -1039,7 +815,6 @@
     background-color: var(--oliva);
     border-color: var(--oliva);
     color: var(--marron);
-    transform: translateY(-2px);
   }
 
   .footer-col h4 {
@@ -1062,14 +837,12 @@
     text-decoration: none;
     font-size: 14.5px;
     opacity: 0.84;
-    transition: opacity 0.2s, color 0.2s, transform 0.2s;
-    display: inline-block;
+    transition: opacity 0.2s, color 0.2s;
   }
 
   .footer-col ul a:hover {
     opacity: 1;
     color: var(--rosa-claro);
-    transform: translateX(3px);
   }
 
   .footer-contact-text {
@@ -1090,13 +863,12 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: background-color 0.2s, transform 0.2s;
+    transition: background-color 0.2s;
   }
 
   .footer-wa-link:hover {
     background-color: var(--oliva);
     color: var(--marron);
-    transform: translateY(-2px);
   }
 
   .footer-bottom {
@@ -1107,102 +879,12 @@
     flex-wrap: wrap;
     gap: 16px;
     font-size: 13px;
-    opacity: 0.72;
+    opacity: 0.82;
   }
 
-  .footer-credit-wrap {
-    margin-top: 24px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .fela-credit-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background-color: var(--crema);
-    color: var(--marron);
-    border: 1.5px solid #E7DADF;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .fela-credit-pill:hover {
-    transform: translateY(-2px);
-    border-color: var(--magenta);
-  }
-
-  .fela-credit-heart {
-    color: var(--magenta);
-    font-size: 13px;
-    line-height: 1;
-  }
-
-  .fela-credit-brand {
-    color: var(--magenta);
+  .footer-dev strong {
+    color: var(--oliva);
     font-weight: 700;
-  }
-
-  /* CLASES DE REVELADO AL SCROLL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-  .reveal-delay-3 { transition-delay: 0.24s; }
-  .reveal-delay-4 { transition-delay: 0.32s; }
-
-  /* KEYFRAMES */
-  @keyframes marqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeDown {
-    from {
-      opacity: 0;
-      transform: translateY(-14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pulseDot {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-    50% {
-      transform: scale(1.45);
-      opacity: 0.6;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1217,35 +899,25 @@
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .nav-links a:not(.nav-cta) {
       display: none;
     }
-    .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner {
+    .hero, .offers-grid, .column-grid, .testimonials-grid, .about-grid {
       grid-template-columns: 1fr;
       gap: 36px;
-    }
-    .clarity-banner {
-      padding: 32px 24px;
-    }
-    .clarity-banner-action {
-      text-align: left;
-    }
-    .week-item {
-      grid-template-columns: 1fr;
-      gap: 6px;
     }
     .hero-photo img {
       margin: 0 auto;
     }
-    .program-wrapper {
-      padding: 36px 24px;
+    .hero-sticker {
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      white-space: nowrap;
     }
-    .form-grid {
+    .stats-row {
       grid-template-columns: 1fr;
-    }
-    .apply-box {
-      padding: 36px 24px;
+      gap: 14px;
     }
     .footer-grid {
       grid-template-columns: 1fr;
@@ -1255,9 +927,6 @@
       flex-direction: column;
       text-align: center;
     }
-    .ticker-item {
-      font-size: 21px;
-    }
   }
 </style>
 </head>
@@ -1265,169 +934,171 @@
 
   <!-- Navegación -->
   <header class="nav">
-    <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
+    <a href="#" class="logo">Fe <em>Lacuadra</em></a>
     <nav class="nav-links">
-      <a href="#recorrido">El proceso</a>
-      <a href="#testimonios">Historias</a>
-      <a href="#programa">Qué incluye</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#columna">Columna en La Colonia</a>
+      <a href="#testimonios">Testimonios</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="nav-cta">Agendar llamada</a>
+      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="nav-cta">Llamada gratuita</a>
     </nav>
   </header>
 
-  <!-- HERO (El deseo directo, sin objeciones) -->
+  <!-- HERO -->
   <div class="container">
     <div class="hero">
       <div class="hero-copy">
-        <span class="kicker">Consultoría de Marca 1:1 · 5 Semanas</span>
-        <h1>Vendé tus servicios desde tu <em>propia firma</em> solo con contenidos orgánicos</h1>
+        <span class="kicker">Lic. en Comunicación Social · Marca Personal · Escritura</span>
+        <h1>Tu marca personal es la <em>casa creativa</em> donde conviven todas tus ideas</h1>
         <p class="lead">
-          Conectamos cada punto de tu marca —desde tu universo visual hasta cada pieza de comunicación— para atraer a las personas correctas, generar confianza y sostener ventas reales desde lo orgánico.
+          Para quienes desean vender sus servicios desde su propia firma solo con contenidos orgánicos, con criterio, atmósfera y voz propia.
         </p>
         <p class="hero-sublead">
-          Un proceso profundo de 5 semanas con intención estratégica y dirección creativa mano a mano para que veas avances concretos en tu negocio.
+          Desde mi formación en Comunicación Social y más de 7 años de oficio, acompaño proyectos a unir su identidad, su hilo conductor y su propuesta comercial para generar ventas reales.
         </p>
-        <div class="authority-strip">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>+7 años haciéndolo</span>
-          <span>·</span>
-          <span>Founder @fela__co</span>
-        </div>
         <div class="hero-actions">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
-          <a href="#programa" class="btn-outline">Ver qué incluye</a>
+          <a href="#experiencias" class="btn">Explorar experiencias →</a>
+          <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="btn-outline">Leer mis columnas</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="foto-hero.jpg" alt="Fe Lacuadra · Consultoría de Marca 1:1">
+        <img src="foto-hero.jpg" alt="Fe Lacuadra">
+        <span class="hero-sticker">Consultora de marca</span>
       </div>
     </div>
   </div>
 
-  <!-- CINTA EDITORIAL CONTINUA (MARQUEE) -->
-  <div class="ticker-ribbon" aria-label="Pilares de la consultoría">
-    <div class="ticker-track">
-      <span class="ticker-item">Tu <em>propia firma</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Contenidos orgánicos</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Intención</em> estratégica</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Dirección creativa 1:1</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de <em>30 min</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Cupos limitados</span>
-      <span class="ticker-sep">★</span>
-    </div>
-    <div class="ticker-track" aria-hidden="true">
-      <span class="ticker-item">Tu <em>propia firma</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Contenidos orgánicos</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Intención</em> estratégica</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Dirección creativa 1:1</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de <em>30 min</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Cupos limitados</span>
-      <span class="ticker-sep">★</span>
+  <!-- CINTA EDITORIAL DINÁMICA (MARQUEE) -->
+  <div class="marquee-ribbon" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Lic. en Comunicación Social <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Casa Creativa</em> &amp; Firma Propia <span class="marquee-star">★</span></span>
+      <span class="marquee-item">+600 Marcas Acompañadas <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Columna Semanal en La Colonia</em> <span class="marquee-star">★</span></span>
+      <span class="marquee-item">Contenidos Orgánicos con Criterio <span class="marquee-star">★</span></span>
+      <!-- Duplicado para bucle infinito fluido -->
+      <span class="marquee-item">Lic. en Comunicación Social <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Casa Creativa</em> &amp; Firma Propia <span class="marquee-star">★</span></span>
+      <span class="marquee-item">+600 Marcas Acompañadas <span class="marquee-star">★</span></span>
+      <span class="marquee-item"><em>Columna Semanal en La Colonia</em> <span class="marquee-star">★</span></span>
+      <span class="marquee-item">Contenidos Orgánicos con Criterio <span class="marquee-star">★</span></span>
     </div>
   </div>
 
-  <!-- BLOQUE OSCURO: REENCUADRE Y DERRIBO DE OBJECIÓN -->
+  <!-- MANIFIESTO -->
   <section class="bg-marron">
     <div class="container">
       <div class="manifesto-box reveal">
-        <span class="kicker">Lo que nadie te cuenta de vender servicios</span>
-        <h2>Con un buen universo de marca atraés; con <em>confianza e influencia</em> cerrás ventas</h2>
+        <span class="kicker">Mi mirada sobre las marcas</span>
+        <h2>Construí una <em>casa creativa</em> con identidad propia y un hilo conductor claro</h2>
         <p>
-          Muchas veces te dicen que no hace falta tener influencia para vender tus servicios. Pero la influencia sí es parte de la venta: no se trata de que te sigan millones ni de hablar a cámara si no querés, sino de volverte referente de tus propios servicios y de tu visión del mundo.
+          Cuando tu marca no tiene firma ni un hilo que conecte tus piezas, cada publicación empieza de cero y la venta se vuelve cuesta arriba.
         </p>
         <p>
-          Cuando hay <strong>intención estratégica y dirección creativa</strong>, cada punto de tu marca queda conectado y cada pieza de comunicación está bien craneada para que tus contenidos orgánicos conviertan y generen flujo de caja.
+          Mi trabajo parte de la <strong>identidad, el concepto y la atmósfera</strong> de adentro hacia afuera: unir tu personalidad, tu criterio editorial y tus propuestas comerciales bajo una misma firma atractiva y rentable.
         </p>
-        <div class="manifesto-highlight">
-          «Influencia no es que te sigan muchos. Es que quienes lo hagan conecten con vos y confíen en tus propuestas.»
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- PARA QUIÉN ES -->
-  <section>
-    <div class="container">
-      <div class="two-cols">
-        <div class="reveal">
-          <span class="kicker">¿Es para vos?</span>
-          <h2>Esta consultoría 1:1 es para vos si...</h2>
-          <p class="lead" style="margin-top: 16px;">
-            Cinco semanas mano a mano para dejar de publicar suelto y empezar a vender con una firma que respalde lo que valés.
-          </p>
-        </div>
-        <div class="reveal reveal-delay-1">
-          <ul class="star-list">
-            <li>Sabés muchísimo de lo que hacés y tenés buenos servicios, pero sentís que hoy te ven como una opción más y te cuesta que confíen antes de contratar.</li>
-            <li>Subís contenido, te felicitan o te dan likes, pero tus piezas no tienen un hilo conductor ni están pensadas para convertir en ventas reales.</li>
-            <li>Querés vender desde tu propia firma y un universo de marca con dirección creativa para que la gente entre a tu perfil, se quede y quiera trabajar con vos.</li>
-            <li>Buscás una mirada externa, criterio estratégico y acompañamiento cercano —no fórmulas genéricas— para tomar decisiones con seguridad.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECORRIDO DE LAS 5 SEMANAS -->
-  <section id="recorrido" class="bg-oliva">
+  <!-- ECOSISTEMA DE EXPERIENCIAS (DIAGNÓSTICO + CONSULTORÍA 1:1) -->
+  <section id="experiencias">
     <div class="container">
       <div class="reveal" style="max-width: 720px;">
-        <span class="kicker">El recorrido</span>
-        <h2>Cinco semanas para construir tu <em>firma</em> y tu sistema orgánico</h2>
+        <span class="kicker">Trabajemos juntas</span>
+        <h2>Elegí cómo querés <em>activar tu marca</em></h2>
         <p class="lead" style="margin-top: 12px;">
-          Cada semana suma una capa concreta para que tu marca tenga voz propia, coherencia y tracción comercial.
+          Empezá con el diagnóstico rápido o agendá directo una llamada gratuita para mirar tu caso 1:1.
         </p>
       </div>
 
-      <div class="weeks-list">
-        <div class="week-item reveal">
-          <span class="week-num">Semana 01</span>
-          <div class="week-content">
-            <h3>Firma, mirada y posicionamiento</h3>
-            <p>Definimos tu firma, tu visión del mundo y el criterio que te diferencia para dejar de competir por comparación y ocupar un lugar propio.</p>
+      <div class="offers-grid">
+        <!-- OPCIÓN 1: DIAGNÓSTICO GRATUITO -->
+        <article class="offer-card reveal">
+          <div>
+            <span class="offer-tag">Diagnóstico Gratuito · 2 Min</span>
+            <h3>Test de Marca, <em>Firma y Ventas</em></h3>
+            <p>
+              Un diagnóstico rápido para ver qué está frenando tus ventas orgánicas —incluidos puntos ciegos como la falta de hilo conductor, firma definida o fuerza de cierre— y qué ordenar primero.
+            </p>
           </div>
+          <div class="offer-footer">
+            <span class="offer-meta">Resultado al instante · Sin costo</span>
+            <div class="offer-actions">
+              <a href="https://diagnostico.felacuadra.com/" target="_blank" rel="noopener" class="btn-outline" style="width: 100%; text-align: center;">Hacer el diagnóstico →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPCIÓN 2: CONSULTORÍA 1:1 CON LLAMADA GRATUITA -->
+        <article class="offer-card destacada reveal">
+          <div>
+            <span class="offer-tag">Acompañamiento 1:1 · 5 Semanas</span>
+            <h3>Consultoría de Marca <em>1:1</em></h3>
+            <p>
+              Un proceso íntimo mano a mano para darle forma a tu firma, construir tu universo de marca, definir tu hilo conductor y vender tus servicios desde contenidos orgánicos.
+            </p>
+            <p class="offer-subnote">
+              <strong>Primer paso:</strong> Agendá una <strong>llamada gratuita de 30 minutos</strong> para revisar tu punto de partida y ver si podemos trabajar juntas.
+            </p>
+          </div>
+          <div class="offer-footer">
+            <span class="offer-meta">5 semanas · USD 1.699</span>
+            <div class="offer-actions">
+              <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn" style="width: 100%; text-align: center;">Agendar llamada gratuita (30 min) →</a>
+              <a href="https://consultoria.felacuadra.com/" target="_blank" rel="noopener" class="offer-secondary-link">Ver detalle completo del programa 1:1</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLUMNA SEMANAL EN PERIÓDICO LA COLONIA -->
+  <section id="columna" class="bg-azul">
+    <div class="container">
+      <div class="column-grid">
+        <div class="reveal">
+          <span class="newspaper-badge">Todos los viernes · Papel &amp; Digital</span>
+          <h2>Mi columna en <em>Periódico La Colonia</em></h2>
+          <p class="lead" style="margin-bottom: 20px;">
+            Cada viernes publico mi columna semanal en edición impresa y digital. Un espacio de escritura sobre creatividad, identidad, oficio emprendedor y la belleza de habitar procesos propios.
+          </p>
+          <p style="font-size: 16px; opacity: 0.92;">
+            Escribir me permite observar el mundo con calma, hacer mejores preguntas y transformar ideas cotidianas en claridad para quienes crean.
+          </p>
         </div>
 
-        <div class="week-item reveal reveal-delay-1">
-          <span class="week-num">Semana 02</span>
-          <div class="week-content">
-            <h3>Oferta de servicios y camino de compra</h3>
-            <p>Ordenamos cómo presentás tus servicios y cuál es el recorrido natural que lleva a quien te lee a confiar y querer avanzar con vos.</p>
-          </div>
-        </div>
+        <div class="articles-box reveal">
+          <div class="articles-list">
+            <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="article-item">
+              <div>
+                <span class="article-kicker">Columna Semanal · Periódico La Colonia</span>
+                <span class="article-title">Explorá todas mis notas y columnas publicadas</span>
+              </div>
+              <span class="article-arrow">→</span>
+            </a>
 
-        <div class="week-item reveal reveal-delay-2">
-          <span class="week-num">Semana 03</span>
-          <div class="week-content">
-            <h3>Universo de marca y dirección creativa</h3>
-            <p>Alineamos estética, tono, atmósfera y lenguaje para que tu marca se sienta sólida, reconocible y a la altura de lo que cobrás.</p>
-          </div>
-        </div>
+            <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="article-item">
+              <div>
+                <span class="article-kicker">Casa Creativa &amp; Identidad</span>
+                <span class="article-title">Reflexiones sobre escritura, oficio y crear con voz propia</span>
+              </div>
+              <span class="article-arrow">→</span>
+            </a>
 
-        <div class="week-item reveal reveal-delay-3">
-          <span class="week-num">Semana 04</span>
-          <div class="week-content">
-            <h3>Hilo conductor y contenidos orgánicos</h3>
-            <p>Diseñamos la estructura de tus contenidos orgánicos con un hilo claro que une tus piezas y construye influencia y confianza previa al cierre.</p>
+            <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="article-item">
+              <div>
+                <span class="article-kicker">Edición Viernes</span>
+                <span class="article-title">Archivo digital de columnas en La Colonia Portal</span>
+              </div>
+              <span class="article-arrow">→</span>
+            </a>
           </div>
-        </div>
 
-        <div class="week-item reveal reveal-delay-4">
-          <span class="week-num">Semana 05</span>
-          <div class="week-content">
-            <h3>Activación, conversaciones y cierre</h3>
-            <p>Afinamos cómo invitar a conversar, responder consultas y cerrar ventas desde lo orgánico con naturalidad y seguimiento práctico.</p>
-          </div>
+          <a href="https://lacoloniaportal.com.uy/?s=fernanda+lacuadra" target="_blank" rel="noopener" class="btn" style="width: 100%; text-align: center;">
+            Leer columnas en La Colonia →
+          </a>
         </div>
       </div>
     </div>
@@ -1436,9 +1107,9 @@
   <!-- TESTIMONIOS -->
   <section id="testimonios">
     <div class="container">
-      <div class="reveal" style="max-width: 700px;">
-        <span class="kicker">Resultados reales</span>
-        <h2>Lo que cambia cuando ordenás tu marca y tu <em>comunicación</em></h2>
+      <div class="reveal" style="max-width: 680px;">
+        <span class="kicker">Procesos compartidos</span>
+        <h2>Lo que dicen quienes ya trabajaron su marca <em>conmigo</em></h2>
       </div>
 
       <div class="testimonials-grid">
@@ -1454,7 +1125,7 @@
           </div>
         </article>
 
-        <article class="testimonial-card solido-azul reveal reveal-delay-1">
+        <article class="testimonial-card solido-oliva reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1478,7 +1149,7 @@
           </div>
         </article>
 
-        <article class="testimonial-card reveal reveal-delay-1">
+        <article class="testimonial-card reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1493,215 +1164,59 @@
     </div>
   </section>
 
-  <!-- QUÉ INCLUYE EL PROGRAMA 1:1 -->
-  <section id="programa" class="bg-oliva">
-    <div class="container">
-      <div class="program-wrapper reveal">
-        <div class="program-header">
-          <span class="program-badge">Acompañamiento 1:1 · 5 Semanas</span>
-          <h2>Consultoría de Marca &amp; <em>Firma Propia</em></h2>
-          <p class="lead">
-            Trabajo directo conmigo para darle forma a tu firma, conectar tu universo de marca y armar tu sistema de contenidos orgánicos para vender servicios.
-          </p>
-        </div>
-
-        <ul class="program-features">
-          <li><strong>Sesiones estratégicas 1:1</strong> para trabajar tu firma, tu propuesta de servicios, tu hilo conductor y la dirección creativa de tu marca.</li>
-          <li><strong>Revisión y orden de tus piezas clave</strong> para que tu comunicación orgánica genere confianza e influencia real antes de cerrar.</li>
-          <li><strong>Acompañamiento cercano y criterio editorial</strong> durante las 5 semanas para tomar decisiones concretas sin perderte en el camino.</li>
-          <li><strong>Llamada gratuita previa de 30 minutos</strong> para revisar en qué punto estás hoy y ver si esta consultoría 1:1 es el mejor paso para tu proyecto.</li>
-        </ul>
-
-        <div class="price-box">
-          <span class="price-label">Inversión del programa 1:1 (5 semanas)</span>
-          <span class="price-amount">USD 1.699</span>
-          <span class="price-note">Cupos limitados por mes para sostener el acompañamiento mano a mano</span>
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
-            Agendar llamada gratuita de 30 min <span class="arrow">→</span>
-          </a>
-          <br>
-          <a href="#aplicar" class="price-call-link">¿Preferís dejarme tu consulta o escribir CRECER primero?</a>
-        </div>
-      </div>
-
-      <!-- Proceso simple de 3 pasos -->
-      <div class="process-steps">
-        <div class="step-box reveal">
-          <span>Paso 01</span>
-          <h4>Llamada de 30 minutos</h4>
-          <p>Conversamos sin compromiso para mirar dónde está hoy tu marca, qué está frenando tus ventas orgánicas y qué necesitás ordenar primero.</p>
-        </div>
-        <div class="step-box reveal reveal-delay-1">
-          <span>Paso 02</span>
-          <h4>5 semanas 1:1</h4>
-          <p>Trabajamos juntas tu firma, tu universo de marca, tu hilo conductor y la estrategia orgánica para convertir consultas en clientes.</p>
-        </div>
-        <div class="step-box reveal reveal-delay-2">
-          <span>Paso 03</span>
-          <h4>Ventas con firma propia</h4>
-          <p>Salís con una marca coherente, influencia construida en orgánico y un camino claro para sostener ventas de tus servicios.</p>
-        </div>
-      </div>
-
-      <!-- Banner Llamada Gratuita -->
-      <div class="clarity-banner reveal">
-        <div>
-          <span class="kicker" style="margin-bottom: 8px;">Primer paso sin compromiso</span>
-          <h3>¿Querés que miremos tu marca en una <em>llamada gratuita de 30 min</em>?</h3>
-          <p>
-            En media hora revisamos tu punto de partida, detectamos qué está frenando tu tracción orgánica y vemos si el programa 1:1 encaja con lo que buscás.
-          </p>
-        </div>
-        <div class="clarity-banner-action">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
-            Reservar en Calendly <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- SOBRE FE -->
   <section id="sobre-mi" class="bg-marron">
     <div class="container">
       <div class="about-grid">
         <img src="foto-sobre-mi.jpg" alt="Fernanda Lacuadra" class="reveal">
-        <div class="reveal reveal-delay-1">
+        <div class="reveal">
           <span class="kicker">Sobre mí</span>
           <h2>Hola, soy <em>Fernanda Lacuadra</em></h2>
+
+          <div class="about-pills">
+            <span class="about-pill pill-oliva">Lic. en Comunicación Social</span>
+            <span class="about-pill pill-azul">Argentina · Viviendo en Uruguay</span>
+            <span class="about-pill pill-rosa">Casa creativa &amp; escritura</span>
+          </div>
+
           <p class="lead" style="margin-bottom: 18px;">
-            Soy <strong>Licenciada en Comunicación Social</strong>, argentina, vivo en Uruguay y emprendo desde el 2015. Hace más de 7 años que acompaño marcas y proyectos a construir una firma propia y vender sus servicios desde contenidos orgánicos.
+            Soy <strong>Licenciada en Comunicación Social</strong>, argentina, vivo en Uruguay y emprendo desde el 2015. Hace más de 7 años que acompaño marcas y proyectos —ya van más de 600— a vender sus servicios desde su propia firma solo con contenidos orgánicos.
           </p>
-          <p style="font-size: 16px; opacity: 0.9; margin-bottom: 28px;">
-            Mi formación en comunicación y mi experiencia en dirección creativa y escritura me permiten ir a la raíz de lo que hacés —lejos de fórmulas vacías— para ayudarte a ordenar tu marca, construir influencia real y sostener ventas con coherencia.
+          <p style="font-size: 16px; opacity: 0.9;">
+            Desde el 2023 vivo 100% de mis proyectos: la consultoría de marca personal, mi columna semanal en prensa, el diseño de experiencias y la dirección creativa. Mi formación en comunicación me permite ir a la raíz de lo que hacés —lejos de fórmulas vacías— para ayudarte a construir una marca con firma e influencia real.
           </p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong>+600</strong>
+              <span>Marcas acompañadas en más de 7 años</span>
+            </div>
+            <div class="stat-item">
+              <strong>Desde 2023</strong>
+              <span>Viviendo 100% de mis proyectos</span>
+            </div>
+            <div class="stat-item">
+              <strong>Lic. en Com. Social</strong>
+              <span>Formación universitaria y criterio editorial</span>
+            </div>
+          </div>
+
           <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
-            Agendar llamada gratuita (30 min) <span class="arrow">→</span>
+            Agendar llamada gratuita (30 min) →
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CIERRE / CONTACTO -->
-  <section id="aplicar">
-    <div class="container">
-      <div class="apply-box reveal">
-        <div style="text-align: center;">
-          <span class="kicker">Empecemos por conversar</span>
-          <h2>Agendá tu llamada o <em>escribime</em></h2>
-          <p class="lead" style="margin-top: 8px;">
-            El paso más directo es reservar tu llamada gratuita de 30 minutos en Calendly. Si preferís mandarme un mensaje primero, dejame tus datos acá.
-          </p>
-          <div class="call-pill-badge">
-            <span>✓</span>
-            <span>Llamada gratuita de 30 min · Cupos limitados</span>
-          </div>
-        </div>
-
-        <form class="form-grid" action="https://calendly.com/fela-socialmedia/30min?month=2026-12" method="get" target="_blank">
-          <div class="form-group">
-            <label for="nombre">Tu nombre</label>
-            <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamás?" required>
-          </div>
-          <div class="form-group">
-            <label for="instagram">Tu Instagram o web</label>
-            <input type="text" id="instagram" name="instagram" placeholder="@tuusuario o felacuadra.com" required>
-          </div>
-          <div class="form-group full">
-            <label for="objetivo">¿Qué querés ordenar o lograr con tus servicios?</label>
-            <textarea id="objetivo" name="objetivo" rows="3" placeholder="Contame brevemente qué vendés y qué sentís que está frenando tus ventas orgánicas..."></textarea>
-          </div>
-          <div class="form-group full" style="margin-top: 6px;">
-            <button type="submit" class="btn" style="width: 100%;">
-              Ir a agendar llamada gratuita de 30 min <span class="arrow">→</span>
-            </button>
-          </div>
-        </form>
-
-        <p class="form-secondary-note">
-          También podés escribirme directo por <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20consultar%20por%20la%20consultor%C3%ADa%201:1%20y%20la%20llamada%20gratuita." target="_blank" rel="noopener">WhatsApp con CRECER</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="bg-oliva">
-    <div class="container">
-      <div class="reveal" style="text-align: center; max-width: 680px; margin: 0 auto;">
-        <span class="kicker">Preguntas frecuentes</span>
-        <h2>Dudas comunes antes de <em>empezar</em></h2>
-      </div>
-
-      <div class="faq-list">
-        <details class="reveal">
-          <summary>¿En qué consiste la llamada gratuita de 30 minutos?</summary>
-          <p>
-            Es una charla breve y directa para conocer tu proyecto, ver cómo estás comunicando hoy tus servicios, detectar qué está frenando tu tracción orgánica y evaluar juntas si la consultoría 1:1 de 5 semanas es el paso adecuado para vos.
-          </p>
-        </details>
-
-        <details class="reveal reveal-delay-1">
-          <summary>¿Necesito tener muchísimos seguidores o hacer pauta para que funcione?</summary>
-          <p>
-            No. El foco está puesto en construir tu propia firma, un hilo conductor claro y contenidos orgánicos con intención estratégica para atraer a las personas correctas y generar confianza real antes de cerrar.
-          </p>
-        </details>
-
-        <details class="reveal reveal-delay-2">
-          <summary>¿Cómo es la dinámica de trabajo durante las 5 semanas?</summary>
-          <p>
-            Es un acompañamiento 1:1 cercano y práctico, con sesiones estratégicas, revisión de tus piezas y definición de pasos concretos para que lo que trabajamos se traduzca en claridad y movimiento comercial en tu negocio.
-          </p>
-        </details>
-
-        <details class="reveal reveal-delay-3">
-          <summary>¿Cuál es la inversión de la consultoría 1:1?</summary>
-          <p>
-            La inversión del programa completo de 5 semanas es de USD 1.699. Primero podés agendar la llamada gratuita de 30 minutos para revisar tu caso juntas.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CINTA INFERIOR OLIVA -->
-  <div class="ticker-ribbon ribbon-oliva" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-item">Consultoría 1:1 · <em>5 Semanas</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Tu <em>propia firma</em> en orgánico</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de 30 min</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Dirección creativa</em> &amp; estrategia</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Fe Lacuadra</span>
-      <span class="ticker-sep">★</span>
-    </div>
-    <div class="ticker-track">
-      <span class="ticker-item">Consultoría 1:1 · <em>5 Semanas</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Tu <em>propia firma</em> en orgánico</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de 30 min</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Dirección creativa</em> &amp; estrategia</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Fe Lacuadra</span>
-      <span class="ticker-sep">★</span>
-    </div>
-  </div>
-
-  <!-- FOOTER EDITORIAL MULTICOLUMNA -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
         <div>
-          <a href="https://felacuadra.com" class="footer-logo">Fe <em>Lacuadra</em></a>
+          <a href="#" class="footer-logo">Fe <em>Lacuadra</em></a>
           <p class="footer-tagline">
-            Consultoría de Marca 1:1, dirección creativa y comunicación orgánica para vender tus servicios desde tu propia firma.
+            Lic. en Comunicación Social, marca personal y escritura para vender servicios desde tu propia firma con contenidos orgánicos.
           </p>
           <div class="footer-socials">
             <a href="https://instagram.com/fe.lacuadra" target="_blank" rel="noopener">Instagram</a>
@@ -1711,47 +1226,38 @@
         </div>
 
         <div class="footer-col">
-          <h4>El programa</h4>
+          <h4>Mapa del sitio</h4>
           <ul>
-            <li><a href="#recorrido">Recorrido de 5 semanas</a></li>
-            <li><a href="#testimonios">Historias reales</a></li>
-            <li><a href="#programa">Qué incluye (USD 1.699)</a></li>
-            <li><a href="#sobre-mi">Sobre Fe Lacuadra</a></li>
+            <li><a href="#experiencias">Experiencias</a></li>
+            <li><a href="#columna">Columna en La Colonia</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Empezar</h4>
+          <h4>Más de Fe</h4>
           <ul>
+            <li><a href="https://diagnostico.felacuadra.com/" target="_blank" rel="noopener">Diagnóstico de marca</a></li>
+            <li><a href="https://consultoria.felacuadra.com/" target="_blank" rel="noopener">Consultoría 1:1 (5 semanas)</a></li>
             <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">Llamada gratuita (30 min)</a></li>
-            <li><a href="https://felacuadra.com" target="_blank" rel="noopener">Sitio principal</a></li>
-            <li><a href="#aplicar">Dejar una consulta</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contacto directo</h4>
+          <h4>Conversemos</h4>
           <p class="footer-contact-text">
             Reservá tu llamada gratuita de 30 minutos para revisar tu marca o escribinos por WhatsApp.
           </p>
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="footer-wa-link">
-            Agendar llamada →
+          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20Vengo%20de%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20proyecto." target="_blank" rel="noopener" class="footer-wa-link">
+            Escribir por WhatsApp →
           </a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Fe Lacuadra · Lic. en Comunicación Social · Todos los derechos reservados</span>
-        <span>Uruguay · 100% online</span>
-      </div>
-
-      <div class="footer-credit-wrap">
-        <a href="https://felacuadra.com" class="fela-credit-pill" target="_blank" rel="noopener">
-          <span>Hecho con</span>
-          <span class="fela-credit-heart" aria-hidden="true">♥</span>
-          <span>por</span>
-          <span class="fela-credit-brand">Fe Lacuadra</span>
-        </a>
+        <span class="footer-dev">Desarrollado por <strong>FeLa &amp; Co.</strong></span>
       </div>
     </div>
   </footer>
