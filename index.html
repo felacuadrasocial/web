@@ -62,7 +62,7 @@
   }
 
   .hero {
-    padding: 36px 0 28px;
+    padding: 34px 0 28px;
     text-align: center;
     animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -80,55 +80,75 @@
   }
   .hero img:hover { transform: scale(1.04); }
 
+  .greeting {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 26px;
+    color: var(--magenta);
+    margin-bottom: 6px;
+  }
+
   h1 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(40px, 9vw, 58px);
+    font-size: clamp(38px, 8.8vw, 56px);
     line-height: 1.02;
     text-transform: uppercase;
+    margin-bottom: 12px;
   }
   h1 em { color: var(--magenta); font-style: italic; }
+
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 520px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
 
   /* Botonera principal */
   .links {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    margin: 12px 0 56px;
+    margin: 14px 0 56px;
   }
 
-  .link-btn {
+  .link-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--marron);
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .link-card:nth-child(1) { animation-delay: 0.06s; }
+  .link-card:nth-child(2) { animation-delay: 0.12s; }
+  .link-card:nth-child(3) { animation-delay: 0.18s; }
+  .link-card:nth-child(4) { animation-delay: 0.24s; }
+
+  .link-card.primary {
+    background-color: var(--magenta);
+    color: var(--crema);
+  }
+  .link-card.soft {
+    background-color: var(--rosa-claro);
+  }
+
+  .link-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--marron);
+  }
+
+  .link-main {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 14px;
     text-decoration: none;
-    color: var(--marron);
-    background-color: #FFFFFF;
-    border: 1.5px solid var(--marron);
-    border-radius: 18px;
+    color: inherit;
     padding: 20px 22px;
-    box-shadow: 5px 5px 0 var(--marron);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.22s ease;
-    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .link-btn:nth-child(1) { animation-delay: 0.06s; }
-  .link-btn:nth-child(2) { animation-delay: 0.12s; }
-  .link-btn:nth-child(3) { animation-delay: 0.18s; }
-  .link-btn:nth-child(4) { animation-delay: 0.24s; }
-
-  .link-btn.primary {
-    background-color: var(--magenta);
-    color: var(--crema);
-    box-shadow: 5px 5px 0 var(--marron);
-  }
-  .link-btn.soft {
-    background-color: var(--rosa-claro);
-  }
-
-  .link-btn:hover, .link-btn:active {
-    transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 var(--marron);
   }
 
   .link-title {
@@ -139,8 +159,8 @@
   }
   .link-sub {
     font-size: 12.5px;
-    opacity: 0.85;
-    margin-top: 3px;
+    opacity: 0.88;
+    margin-top: 4px;
     display: block;
   }
   .link-arrow {
@@ -149,7 +169,48 @@
     flex-shrink: 0;
     transition: transform 0.2s ease;
   }
-  .link-btn:hover .link-arrow { transform: translateX(4px); }
+  .link-main:hover .link-arrow { transform: translateX(4px); }
+
+  /* Detalle desplegable adentro del mismo botón */
+  details.program-detail {
+    border-top: 1px solid rgba(84, 48, 28, 0.18);
+  }
+  .link-card.primary details.program-detail {
+    border-top-color: rgba(250, 245, 237, 0.28);
+  }
+
+  details.program-detail summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 22px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.92;
+  }
+  details.program-detail summary::-webkit-details-marker { display: none; }
+  details.program-detail summary::after { content: "+"; font-size: 16px; }
+  details.program-detail[open] summary::after { content: "−"; }
+
+  .detail-body {
+    padding: 0 22px 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .detail-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .detail-body li::before {
+    content: "→ ";
+    font-weight: 700;
+  }
 
   /* Sobre mí */
   .about {
@@ -176,15 +237,17 @@
     font-weight: normal;
     font-size: 38px;
     line-height: 1.05;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .about h2 em { color: var(--rosa-claro); font-style: italic; }
 
   .about p {
     font-size: 15.5px;
-    line-height: 1.65;
-    opacity: 0.94;
+    line-height: 1.68;
+    opacity: 0.95;
+    margin-bottom: 14px;
   }
+  .about p:last-child { margin-bottom: 0; }
 
   /* Pie de página */
   footer {
@@ -196,7 +259,7 @@
     flex-wrap: wrap;
     gap: 12px;
     font-size: 13px;
-    opacity: 0.8;
+    opacity: 0.85;
   }
   footer a { color: var(--marron); text-decoration: none; font-weight: 700; }
 
@@ -219,48 +282,91 @@
 
     <section class="hero">
       <img src="foto-hero.jpg" alt="Fe Lacuadra">
+      <p class="greeting">Hiii, soy Fe Lacuadra 🤍</p>
       <h1>Signature Brand,<br><em>Free Life</em></h1>
+      <p class="hero-sub">¿Por dónde querés empezar hoy? Todo lo que está abierto está acá mismo.</p>
     </section>
 
     <nav class="links" aria-label="Accesos principales">
-      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-btn primary">
-        <span>
-          <span class="link-title">LIVECLASS 22 de diciembre · Agendar</span>
-          <span class="link-sub">Llamada / cupo directo</span>
-        </span>
-        <span class="link-arrow">→</span>
-      </a>
+      <div class="link-card primary">
+        <a href="https://liveclass.felacuadra.com" target="_blank" rel="noopener" class="link-main">
+          <span>
+            <span class="link-title">LIVECLASS · 22 de diciembre</span>
+            <span class="link-sub">Clase en vivo · Entrar a liveclass.felacuadra.com</span>
+          </span>
+          <span class="link-arrow">→</span>
+        </a>
+        <details class="program-detail">
+          <summary>Ver detalle</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Evento en vivo el 22 de diciembre.</li>
+              <li>Firma, criterio y escala orgánica sin vivir pegada al celular.</li>
+              <li>Acceso directo desde la web oficial de la clase.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-btn soft">
-        <span>
-          <span class="link-title">MASTERMIND LA FIRMA</span>
-          <span class="link-sub">Grupo en curso · Próximo en febrero (precio especial)</span>
-        </span>
-        <span class="link-arrow">→</span>
-      </a>
+      <div class="link-card soft">
+        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
+          <span>
+            <span class="link-title">MASTERMIND LA FIRMA</span>
+            <span class="link-sub">Grupo en curso · Próximo inicio en febrero (precio especial)</span>
+          </span>
+          <span class="link-arrow">→</span>
+        </a>
+        <details class="program-detail">
+          <summary>Ver detalle</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Formato grupal · 3 meses con reuniones semanales.</li>
+              <li>Cohorte actual en curso; próximo ingreso en febrero.</li>
+              <li>Precio especial activo para asegurar lugar.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-btn">
-        <span>
-          <span class="link-title">VIP LA FIRMA · 1:1</span>
-          <span class="link-sub">3 meses · Inicio a coordinar</span>
-        </span>
-        <span class="link-arrow">→</span>
-      </a>
+      <div class="link-card">
+        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
+          <span>
+            <span class="link-title">VIP LA FIRMA · 1:1</span>
+            <span class="link-sub">3 meses · Sesiones cada 15 días · Inicio a coordinar</span>
+          </span>
+          <span class="link-arrow">→</span>
+        </a>
+        <details class="program-detail">
+          <summary>Ver detalle</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Acompañamiento privado 1:1 de 3 meses.</li>
+              <li>Sesiones cada 15 días + consultoría por WhatsApp de lunes a viernes.</li>
+              <li>Inicio según disponibilidad mutua de días y horarios.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <a href="https://instagram.com/felacuadra" target="_blank" rel="noopener" class="link-btn">
-        <span>
-          <span class="link-title">Instagram @felacuadra</span>
-          <span class="link-sub">Contenido y mensajes</span>
-        </span>
-        <span class="link-arrow">→</span>
-      </a>
+      <div class="link-card">
+        <a href="https://instagram.com/fe.lacuadra" target="_blank" rel="noopener" class="link-main">
+          <span>
+            <span class="link-title">Instagram @fe.lacuadra</span>
+            <span class="link-sub">Contenido diario, reels y mensajes directos</span>
+          </span>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
     </nav>
 
     <section id="sobre-mi" class="about">
       <span class="about-kicker">Sobre mí</span>
       <h2>Soy <em>Fe Lacuadra</em></h2>
       <p>
-        Lic. en Comunicación Social y consultora de marca. Desde el 2015 trabajo exclusivamente con mujeres uniendo influencia, firma y servicios high ticket para que el tiempo y el dinero estén en tus manos.
+        Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Hace más de 10 años trabajo online y hace más de 7 ayudo a mujeres con recorrido a vender mejor desde su marca y su contenido orgánico.
+      </p>
+      <p>
+        Hoy vivo relajada, con tiempo para mí y margen para elegir qué hacer —ese estilo de vida en el que muchos piensan que soy desocupada y heredera pero es obra de haber creado una marca personal con estructura y dirección que multiplica ventas high ticket sin que esté todo el día con el celular en la mano. Es exactamente lo que ayudo a lograr a mis clientas desde mi enfoque <strong>SIGNATURE BRAND, FREE LIFE</strong>.
       </p>
     </section>
 
