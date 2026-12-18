@@ -197,19 +197,49 @@
   details.program-detail[open] summary::after { content: "−"; }
 
   .detail-body {
-    padding: 0 22px 18px;
+    padding: 4px 22px 20px;
     font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.58;
   }
+
+  .detail-headline {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .detail-lead {
+    margin-bottom: 12px;
+    opacity: 0.95;
+  }
+
   .detail-body ul {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
+    margin-bottom: 14px;
   }
-  .detail-body li::before {
-    content: "→ ";
+  .detail-body li strong {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+
+  .detail-price-pill {
+    display: inline-block;
+    background-color: var(--marron);
+    color: var(--crema);
+    font-size: 12.5px;
     font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+  .link-card.primary .detail-price-pill {
+    background-color: var(--crema);
+    color: var(--marron);
   }
 
   /* Sobre mí */
@@ -359,11 +389,13 @@
         <details class="program-detail">
           <summary>Ver detalle</summary>
           <div class="detail-body">
+            <p class="detail-headline">La previa para escalar sin correr</p>
+            <p class="detail-lead">Te revelo mi metodología para multiplicar ventas high ticket en orgánico y de forma relajada.</p>
             <ul>
-              <li>Evento en vivo el 22 de diciembre.</li>
-              <li>Te revelo mi metodología para multiplicar ventas high ticket en orgánico y de forma relajada.</li>
-              <li>Acceso directo desde la web oficial de la clase.</li>
+              <li><strong>En vivo</strong> 22 de diciembre.</li>
+              <li><strong>Enfoque</strong> Cómo leer lo que ya funciona y convertir tu marca en imán.</li>
             </ul>
+            <span class="detail-price-pill">Acceso directo · liveclass.felacuadra.com</span>
           </div>
         </details>
       </div>
@@ -372,18 +404,21 @@
         <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
           <span>
             <span class="link-title">MASTERMIND LA FIRMA</span>
-            <span class="link-sub">Grupo en curso · Próximo inicio en febrero (precio especial)</span>
+            <span class="link-sub">3 meses · $2.697 · Grupo en curso, próximo en febrero</span>
           </span>
           <span class="link-arrow">→</span>
         </a>
-        <details class="program-detail">
+        <details class="program-detail" open>
           <summary>Ver detalle</summary>
           <div class="detail-body">
+            <p class="detail-headline">Ya vendés high ticket. Ahora, multiplicá esas ventas.</p>
+            <p class="detail-lead">Cohorte grupal de 3 meses con reuniones semanales en vivo para mujeres con recorrido.</p>
             <ul>
-              <li>Formato grupal · 3 meses con reuniones semanales en vivo.</li>
-              <li>Ordenamos tu marca, tu contenido orgánico y tus ofertas para vender high ticket con calma y sin vivir pegada al celular.</li>
-              <li>Cohorte actual en curso; próximo ingreso en febrero con precio especial activo.</li>
+              <li><strong>Detectamos</strong> los patrones que ya te hacen vender en orgánico.</li>
+              <li><strong>Armamos</strong> las estructuras que sostienen el volumen sin quemarte.</li>
+              <li><strong>Vendés</strong> desde tu influencia real, con mesa de pares y dirección.</li>
             </ul>
+            <span class="detail-price-pill">$2.697 · 3 meses · Febrero (precio especial)</span>
           </div>
         </details>
       </div>
@@ -392,18 +427,21 @@
         <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
           <span>
             <span class="link-title">VIP LA FIRMA · 1:1</span>
-            <span class="link-sub">3 meses · Sesiones cada 15 días · Inicio a coordinar</span>
+            <span class="link-sub">3 meses · $4.697 · Sesiones cada 15 días</span>
           </span>
           <span class="link-arrow">→</span>
         </a>
-        <details class="program-detail">
+        <details class="program-detail" open>
           <summary>Ver detalle</summary>
           <div class="detail-body">
+            <p class="detail-headline">Tu firma a fondo, multiplicando en privado.</p>
+            <p class="detail-lead">Acompañamiento 1:1 de 3 meses (sesiones cada 15 días + WhatsApp de lunes a viernes) para escalar tu high ticket.</p>
             <ul>
-              <li>Dirección estratégica y creativa privada 1:1 durante 3 meses.</li>
-              <li>Bajamos mi metodología a tu negocio para multiplicar tus ventas high ticket en orgánico, con estructura y margen para tu vida.</li>
-              <li>Sesiones cada 15 días + WhatsApp de lunes a viernes (inicio según disponibilidad).</li>
+              <li><strong>Encontramos</strong> tus patrones de conversión y los cuellos de botella ocultos.</li>
+              <li><strong>Generamos</strong> estructuras a medida para que tu marca escale sin tu presencia constante.</li>
+              <li><strong>Vendés</strong> desde tu influencia, con inicio según disponibilidad mutua.</li>
             </ul>
+            <span class="detail-price-pill">$4.697 · 3 meses · 1:1</span>
           </div>
         </details>
       </div>
@@ -443,8 +481,8 @@
           <h4>Programas</h4>
           <ul>
             <li><a href="https://liveclass.felacuadra.com" target="_blank" rel="noopener">LIVECLASS 22 de diciembre</a></li>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">MASTERMIND LA FIRMA</a></li>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">VIP LA FIRMA · 1:1</a></li>
+            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">MASTERMIND LA FIRMA · $2.697 USD </a></li>
+            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">VIP LA FIRMA · $4.697 USD</a></li>
           </ul>
         </div>
 
