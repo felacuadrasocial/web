@@ -12,7 +12,6 @@
     --magenta: #BA4D99;
     --magenta-deep: #96397A;
     --rosa-claro: #FFE4F7;
-    --rosa-suave: #FFF0FA;
     --crema: #FAF5ED;
     --marron: #54301C;
     --marron-oscuro: #3D2113;
@@ -41,8 +40,8 @@
     inset: -20%;
     z-index: -2;
     background:
-      radial-gradient(circle at 15% 10%, rgba(255, 228, 247, 0.9), transparent 42%),
-      radial-gradient(circle at 86% 24%, rgba(181, 185, 84, 0.16), transparent 38%),
+      radial-gradient(circle at 15% 10%, rgba(255, 228, 247, 0.92), transparent 42%),
+      radial-gradient(circle at 86% 24%, rgba(181, 185, 84, 0.17), transparent 38%),
       radial-gradient(circle at 50% 90%, rgba(186, 77, 153, 0.12), transparent 46%);
     pointer-events: none;
   }
@@ -56,7 +55,7 @@
   }
 
   .container {
-    max-width: 960px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 0 24px;
   }
@@ -90,7 +89,7 @@
   .nav-links a {
     color: var(--marron);
     text-decoration: none;
-    opacity: 0.82;
+    opacity: 0.84;
   }
   .nav-links a:hover { color: var(--magenta); opacity: 1; }
 
@@ -99,7 +98,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 14px 26px;
+    padding: 15px 28px;
     border-radius: 999px;
     text-decoration: none;
     font-size: 11.5px;
@@ -112,7 +111,7 @@
   .btn-primary {
     background: linear-gradient(135deg, var(--magenta), var(--magenta-deep));
     color: var(--crema);
-    box-shadow: 0 16px 34px -14px rgba(186, 77, 153, 0.65);
+    box-shadow: 0 18px 36px -14px rgba(186, 77, 153, 0.68);
   }
   .btn-primary:hover { transform: translateY(-2px); }
 
@@ -126,13 +125,13 @@
   .btn-ghost {
     border: 1.5px solid var(--marron);
     color: var(--marron);
-    background: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.68);
   }
   .btn-ghost:hover { background: var(--rosa-claro); }
 
   /* Hero */
   .hero {
-    padding: 72px 0 64px;
+    padding: 76px 0 60px;
     text-align: center;
   }
   .kicker {
@@ -147,19 +146,19 @@
   h1 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(54px, 9vw, 92px);
-    line-height: 0.94;
+    font-size: clamp(56px, 9.5vw, 96px);
+    line-height: 0.93;
     letter-spacing: -0.02em;
     margin-bottom: 24px;
   }
   h1 em { color: var(--magenta); font-style: italic; }
 
   .hero-lead {
-    max-width: 640px;
+    max-width: 680px;
     margin: 0 auto 34px;
-    font-size: 18px;
+    font-size: 18.5px;
     line-height: 1.62;
-    opacity: 0.9;
+    opacity: 0.92;
   }
   .hero-cta {
     display: flex;
@@ -170,7 +169,7 @@
 
   /* Marquee */
   .marquee {
-    margin: 12px 0 72px;
+    margin: 18px 0 68px;
     padding: 14px 0;
     border-top: 1px solid var(--marron-soft);
     border-bottom: 1px solid var(--marron-soft);
@@ -193,16 +192,16 @@
   .marquee-track .star { color: var(--magenta); font-size: 15px; }
 
   section { padding: 48px 0; }
-  .section-head { margin-bottom: 32px; max-width: 660px; }
+  .section-head { margin-bottom: 32px; max-width: 700px; }
   .section-head h2 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(38px, 6vw, 56px);
-    line-height: 1.02;
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.01;
     margin-bottom: 12px;
   }
   .section-head h2 em { color: var(--magenta); font-style: italic; }
-  .section-head p { font-size: 15.5px; line-height: 1.65; opacity: 0.86; }
+  .section-head p { font-size: 16px; line-height: 1.65; opacity: 0.88; }
 
   /* Par / Impar */
   .two-col {
@@ -211,22 +210,22 @@
     gap: 22px;
   }
   .card {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.84);
     border: 1px solid var(--marron-soft);
     border-radius: 24px;
-    padding: 32px 28px;
+    padding: 34px 30px;
   }
   .card.accent {
     background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border-color: rgba(186, 77, 153, 0.32);
+    border-color: rgba(186, 77, 153, 0.35);
   }
   .card h3 {
     font-family: var(--serif);
-    font-size: 32px;
+    font-size: 33px;
     font-weight: normal;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
-  .card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.55; }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 15px; line-height: 1.56; }
   .card li { padding-left: 20px; position: relative; }
   .card li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
 
@@ -237,13 +236,10 @@
     gap: 20px;
   }
   .rhythm-card {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--marron-soft);
     border-radius: 24px;
-    padding: 30px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 32px 26px;
   }
   .rhythm-tag {
     font-size: 10.5px;
@@ -252,34 +248,35 @@
     text-transform: uppercase;
     color: var(--magenta);
     margin-bottom: 12px;
+    display: block;
   }
   .rhythm-card h3 {
     font-family: var(--serif);
-    font-size: 32px;
+    font-size: 33px;
     font-weight: normal;
-    line-height: 1.05;
+    line-height: 1.04;
     margin-bottom: 12px;
   }
-  .rhythm-card p { font-size: 14.5px; line-height: 1.62; opacity: 0.88; }
+  .rhythm-card p { font-size: 14.5px; line-height: 1.64; opacity: 0.9; }
 
   /* Metodología casa creativa */
   .method-band {
     background: linear-gradient(155deg, var(--marron) 0%, var(--marron-oscuro) 100%);
     color: var(--crema);
     border-radius: 32px;
-    padding: 54px 40px;
-    margin: 36px 0;
+    padding: 58px 40px;
+    margin: 34px 0;
   }
   .method-band .kicker { color: var(--oliva); }
   .method-band h2 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(38px, 6vw, 54px);
+    font-size: clamp(38px, 6vw, 56px);
     line-height: 1.02;
     margin-bottom: 14px;
   }
   .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
-  .method-band > p { max-width: 620px; font-size: 15.5px; line-height: 1.65; opacity: 0.9; margin-bottom: 32px; }
+  .method-band > p { max-width: 680px; font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
 
   .pillars {
     display: grid;
@@ -290,11 +287,52 @@
     background: rgba(250, 245, 237, 0.08);
     border: 1px solid rgba(250, 245, 237, 0.18);
     border-radius: 20px;
-    padding: 20px 16px;
+    padding: 22px 16px;
   }
   .pillar span { display: block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--oliva); margin-bottom: 8px; }
-  .pillar strong { font-family: var(--serif); font-size: 25px; font-weight: normal; display: block; margin-bottom: 6px; }
-  .pillar p { font-size: 12.5px; line-height: 1.5; opacity: 0.84; }
+  .pillar strong { font-family: var(--serif); font-size: 25px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; }
+  .pillar p { font-size: 13px; line-height: 1.52; opacity: 0.86; }
+
+  /* Meet the Founder */
+  .founder-band {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--marron-soft);
+    border-radius: 32px;
+    padding: 40px;
+    margin: 34px 0;
+  }
+  .founder-photo {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--marron-soft);
+    box-shadow: 0 22px 44px -22px rgba(84, 48, 28, 0.35);
+  }
+  .founder-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .founder-copy h2 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(38px, 5.5vw, 52px);
+    line-height: 1.02;
+    margin-bottom: 16px;
+  }
+  .founder-copy h2 em { color: var(--magenta); font-style: italic; }
+  .founder-copy p {
+    font-size: 15.5px;
+    line-height: 1.72;
+    margin-bottom: 14px;
+    opacity: 0.92;
+  }
+  .founder-copy p:last-child { margin-bottom: 0; }
 
   /* Testimonios */
   .testimonials-grid {
@@ -303,10 +341,10 @@
     gap: 20px;
   }
   .quote-card {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--marron-soft);
     border-radius: 24px;
-    padding: 28px 24px;
+    padding: 30px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -318,7 +356,7 @@
     line-height: 1.18;
     font-style: italic;
   }
-  .quote-meta { font-size: 12px; opacity: 0.78; }
+  .quote-meta { font-size: 12px; opacity: 0.8; }
   .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 10.5px; color: var(--magenta); margin-bottom: 3px; }
 
   /* Cierre / Aplicación */
@@ -326,19 +364,19 @@
     background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
     border: 1px solid rgba(186, 77, 153, 0.35);
     border-radius: 32px;
-    padding: 52px 36px;
+    padding: 56px 36px;
     text-align: center;
-    margin: 36px 0 64px;
+    margin: 38px 0 64px;
   }
   .apply-box h2 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(40px, 6.5vw, 60px);
+    font-size: clamp(42px, 6.5vw, 62px);
     line-height: 1;
     margin-bottom: 14px;
   }
   .apply-box h2 em { color: var(--magenta); font-style: italic; }
-  .apply-box p { max-width: 560px; margin: 0 auto 26px; font-size: 15.5px; line-height: 1.65; }
+  .apply-box p { max-width: 600px; margin: 0 auto 26px; font-size: 16px; line-height: 1.65; }
   .meta-line {
     display: inline-flex;
     flex-wrap: wrap;
@@ -368,11 +406,11 @@
     opacity: 0.72;
   }
 
-  @media (max-width: 820px) {
-    .two-col, .rhythm-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  @media (max-width: 860px) {
+    .two-col, .rhythm-grid, .testimonials-grid, .founder-band { grid-template-columns: 1fr; }
     .pillars { grid-template-columns: 1fr 1fr; }
     .nav-links a:not(.btn-pill) { display: none; }
-    .method-band { padding: 38px 24px; }
+    .method-band, .founder-band { padding: 34px 22px; }
   }
 
   @keyframes scroll {
@@ -389,61 +427,61 @@
       <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
       <nav class="nav-links">
         <a href="#dinamica">Dinámica</a>
-        <a href="#metodologia">Metodología</a>
-        <a href="#testimonios">Testimonios</a>
+        <a href="#metodologia">Casa Creativa</a>
+        <a href="#founder">Meet the Founder</a>
         <a href="#aplicar" class="btn-pill btn-dark">Aplicar</a>
       </nav>
     </header>
 
     <section class="hero">
-      <span class="kicker">Mesa de crecimiento · 5 meses · 7 lugares</span>
-      <h1>Mastermind<br><em>La Firma</em></h1>
+      <span class="kicker">Solo 7 lugares · 3 meses · Admisión directa</span>
+      <h1>Tu firma manda.<br>Tu influencia <em>cobra.</em></h1>
       <p class="hero-lead">
-        No es un curso más para llenar notas. Es una mesa de trabajo para mujeres que ya venden high ticket, tienen criterio y quieren multiplicar su facturación orgánica desde la influencia, la dirección y la calma.
+        El mercado ya está lleno de mujeres que saben vender high ticket; la diferencia entre las que se agotan y las que multiplican en calma está en el lugar donde toman decisiones. Mastermind LA FIRMA es la mesa donde tu marca cobra peso real —y donde quedarse afuera sale caro.
       </p>
       <div class="hero-cta">
-        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Aplicar a la mesa →</a>
+        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Asegurar mi lugar →</a>
         <a href="#dinamica" class="btn-pill btn-ghost">Ver cómo funciona cada semana</a>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Ventas orgánicas <em>con dirección</em></span><span class="star">★</span>
-        <span>Hot Seats <em>sin relleno</em></span><span class="star">★</span>
-        <span>Influencia real · <em>Signature Brand, Free Life</em></span><span class="star">★</span>
-        <span>Casa Creativa <em>La Firma</em></span><span class="star">★</span>
+        <span>Firma, influencia y <em>ventas high ticket</em></span><span class="star">★</span>
+        <span>Solo 7 lugares · <em>No te quedes mirando</em></span><span class="star">★</span>
+        <span>Ecosistema de experiencias <em>curadas</em></span><span class="star">★</span>
+        <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
       </div>
       <div class="marquee-track">
-        <span>Ventas orgánicas <em>con dirección</em></span><span class="star">★</span>
-        <span>Hot Seats <em>sin relleno</em></span><span class="star">★</span>
-        <span>Influencia real · <em>Signature Brand, Free Life</em></span><span class="star">★</span>
-        <span>Casa Creativa <em>La Firma</em></span><span class="star">★</span>
+        <span>Firma, influencia y <em>ventas high ticket</em></span><span class="star">★</span>
+        <span>Solo 7 lugares · <em>No te quedes mirando</em></span><span class="star">★</span>
+        <span>Ecosistema de experiencias <em>curadas</em></span><span class="star">★</span>
+        <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
       </div>
     </div>
 
     <section>
       <div class="section-head">
-        <span class="kicker">De par a par</span>
-        <h2>Un espacio a la altura de <em>lo que ya construiste</em></h2>
-        <p>Cuando ya sabés vender, el freno no es la falta de ganas: es sostener volumen sin convertir tu vida en una guardia permanente.</p>
+        <span class="kicker">Criterio &amp; poder</span>
+        <h2>Ya demostraste que sabés cerrar. <em>Ahora toca reinar tu carril.</em></h2>
+        <p>Durante 3 meses trabajamos sobre lo que mueve la aguja de verdad: convicción de marca, tracción orgánica sin perseguir y una mesa de mujeres que juegan en serio.</p>
       </div>
       <div class="two-col">
         <div class="card accent">
-          <h3>Es para vos si…</h3>
+          <h3>Tomás asiento acá si…</h3>
           <ul>
-            <li>Ya vendés ofertas high ticket y querés escalar ese motor sin depender de pauta agresiva.</li>
-            <li>Querés decisiones afiladas sobre tu oferta, tu narrativa y tus ángulos de cierre.</li>
-            <li>Buscás una mesa chica donde te miren el negocio con honestidad quirúrgica.</li>
-            <li>Valorás el tiempo libre y la elegancia operativa tanto como el número final.</li>
+            <li>Ya vendés high ticket y querés que tu firma pesque sola en orgánico, sin mendigar atención.</li>
+            <li>Sabés que el siguiente salto no es trabajar más horas, sino afinar el ángulo desde el que te eligen.</li>
+            <li>Querés que revisen tu oferta, tus DMs y tu narrativa con lucidez quirúrgica.</li>
+            <li>No negociás tu libertad ni tu tiempo mientras escalás facturación.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>No es el lugar si…</h3>
+          <h3>Dejás pasar esta ronda si…</h3>
           <ul>
-            <li>Estás armando tu primera oferta desde cero o necesitás validación básica.</li>
-            <li>Buscás fórmulas copiadas, plantillas mágicas o estar pendiente del algoritmo todo el día.</li>
-            <li>Querés acumular grabaciones sin ejecutar ni abrir tu negocio a conversación real.</li>
+            <li>Todavía estás probando qué vender o necesitás validación desde cero.</li>
+            <li>Preferís fórmulas copiadas y checklists antes que criterio propio.</li>
+            <li>Te resulta cómodo seguir sosteniendo picos de estrés con tal de no exponerte a un nivel mayor.</li>
           </ul>
         </div>
       </div>
@@ -452,30 +490,24 @@
     <section id="dinamica">
       <div class="section-head">
         <span class="kicker">Cadencia semanal</span>
-        <h2>Qué pasa <em>cada semana</em> adentro</h2>
-        <p>Enfoque total en resultados: diagnóstico, criterio comercial y piezas listas para mover aguja.</p>
+        <h2>Cada semana tiene <em>consecuencia</em></h2>
+        <p>Cero relleno, cero teoría decorativa. Todo se traduce en ventas orgánicas, presencia magnética y decisiones limpias.</p>
       </div>
       <div class="rhythm-grid">
         <div class="rhythm-card">
-          <div>
-            <span class="rhythm-tag">Revisión en vivo</span>
-            <h3>Hot Seats</h3>
-            <p>Abrimos casos reales de la mesa: embudos orgánicos, objeciones en DM, estructura de propuestas y ajustes de posicionamiento sin rodeos.</p>
-          </div>
+          <span class="rhythm-tag">Mesa en vivo</span>
+          <h3>Hot Seats</h3>
+          <p>Ponemos tu negocio sobre la mesa: cortes de oferta, fricciones en ventas orgánicas, lectura de objeciones y ajustes exactos para acelerar cierres.</p>
         </div>
         <div class="rhythm-card">
-          <div>
-            <span class="rhythm-tag">Ejecución &amp; cierre</span>
-            <h3>Entrenamientos de ventas</h3>
-            <p>Conversaciones de alto valor, lectura de señales de compra, arquitectura de lanzamientos orgánicos y cómo multiplicar ticket sin quemar relación.</p>
-          </div>
+          <span class="rhythm-tag">Tracción &amp; cierre</span>
+          <h3>Ventas e influencia</h3>
+          <p>Entrenamientos para convertir autoridad en conversaciones high ticket reales, sosteniendo margen y deseo sin quemar tu comunidad.</p>
         </div>
         <div class="rhythm-card">
-          <div>
-            <span class="rhythm-tag">Identidad &amp; tracción</span>
-            <h3>Contenido &amp; branding</h3>
-            <p>Piezas con filo editorial, reels y carruseles pensados para construir autoridad e influencia sostenida, no ruido diario.</p>
-          </div>
+          <span class="rhythm-tag">Deseo &amp; dirección</span>
+          <h3>Contenido &amp; branding</h3>
+          <p>Piezas con filo editorial, reels y posicionamiento que elevan tu estatus percibido y hacen que las clientas correctas lleguen ya convencidas.</p>
         </div>
       </div>
     </section>
@@ -483,64 +515,82 @@
     <section id="metodologia">
       <div class="method-band">
         <span class="kicker">Metodología</span>
-        <h2>Mi sistema de <em>Casa Creativa</em></h2>
-        <p>La influencia orgánica escala cuando todo responde a una misma arquitectura. Trabajamos estos cinco ejes hasta que tu marca opere con coherencia propia.</p>
+        <h2>Casa Creativa: <em>firma, influencia y ventas</em></h2>
+        <p>Las ventas high ticket en orgánico explotan cuando tu marca deja de sonar a "servicio" y se vuelve un mundo deseable. Estos cinco ejes sostienen ese efecto:</p>
         <div class="pillars">
           <div class="pillar">
             <span>01</span>
             <strong>Personalidad</strong>
-            <p>El carácter que te hace reconocible antes de explicar qué hacés.</p>
+            <p>El filo humano y de carácter que te hace inconfundible en segundos.</p>
           </div>
           <div class="pillar">
             <span>02</span>
             <strong>Concepto</strong>
-            <p>El ángulo propio que separa tu propuesta del resto del mercado.</p>
+            <p>La tesis comercial que redefine tu categoría y sube tu ticket.</p>
           </div>
           <div class="pillar">
             <span>03</span>
             <strong>Atmósfera</strong>
-            <p>La estética y el tono que predisponen a comprar con confianza.</p>
+            <p>La estética, el ritmo y el clima que predisponen a comprar sin fricción.</p>
           </div>
           <div class="pillar">
             <span>04</span>
-            <strong>Casa creativa</strong>
-            <p>El ecosistema donde conviven tus piezas, tu comunidad y tu venta.</p>
+            <strong>Ecosistema de experiencias curadas</strong>
+            <p>Cada pieza, encuentro y momento está curado para amplificar tu influencia y llevarla a cierres high ticket.</p>
           </div>
           <div class="pillar">
             <span>05</span>
             <strong>Hilo conductor</strong>
-            <p>La narrativa que conecta cada historia con tu siguiente cierre.</p>
+            <p>La línea invisible que une historias, deseo y conversión en una misma dirección.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="founder-band">
+        <div class="founder-photo">
+          <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Meet the Founder">
+        </div>
+        <div class="founder-copy">
+          <span class="kicker">Meet the Founder</span>
+          <h2>La que parece <em>heredera</em> (pero armó el imperio)</h2>
+          <p>
+            Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Llevo más de 10 años trabajando online y más de 7 acompañando a mujeres con recorrido a vender mejor desde su firma y su contenido orgánico.
+          </p>
+          <p>
+            Más de una vez me miraron como si fuera desocupada o heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es mucho más incómoda para el cliché: construí una marca con criterio, influencia real y ventas high ticket que no dependen de correr. Eso es <strong>Signature Brand, Free Life</strong> —y es lo que venimos a instalar en tu mesa.
+          </p>
         </div>
       </div>
     </section>
 
     <section id="testimonios">
       <div class="section-head">
-        <span class="kicker">Voces &amp; recorrido</span>
-        <h2>Lo que pasa cuando <em>hay dirección</em></h2>
-        <p>Reemplazá estos bloques por tus testimonios reales, capturas o casos de clientas con permiso.</p>
+        <span class="kicker">Prueba en mesa</span>
+        <h2>Lo que ocurre cuando <em>dejás de improvisar</em></h2>
+        <p>Completá con tus testimonios reales, nombres y contextos de clientas antes de publicar.</p>
       </div>
       <div class="testimonials-grid">
         <article class="quote-card">
-          <blockquote>“Dejé de publicar por inercia y empecé a ordenar cada pieza hacia la misma conversación de venta.”</blockquote>
+          <blockquote>“Dejé de pelear por atención y empecé a atraer conversaciones high ticket ya alineadas con mi precio.”</blockquote>
           <div class="quote-meta">
             <strong>Testimonio · Consultora</strong>
-            <span>Reemplazar por nombre y contexto real</span>
+            <span>Nombre / rubro real</span>
           </div>
         </article>
         <article class="quote-card">
-          <blockquote>“Un Hot Seat con Fe vale más que tres meses mirando clases sueltas: ves el corte exacto.”</blockquote>
+          <blockquote>“Los Hot Seats me ahorraron meses de ensayo y error: salí con el corte exacto para vender.”</blockquote>
           <div class="quote-meta">
             <strong>Testimonio · Mentora</strong>
-            <span>Reemplazar por nombre y contexto real</span>
+            <span>Nombre / rubro real</span>
           </div>
         </article>
         <article class="quote-card">
-          <blockquote>“Volví a disfrutar mi marca y a tener margen real de tiempo sin bajar el nivel de mis clientes.”</blockquote>
+          <blockquote>“Recuperé mi tiempo y mi marca se ve al nivel de lo que realmente cobro.”</blockquote>
           <div class="quote-meta">
             <strong>Testimonio · Fundadora</strong>
-            <span>Reemplazar por nombre y contexto real</span>
+            <span>Nombre / rubro real</span>
           </div>
         </article>
       </div>
@@ -548,16 +598,16 @@
 
     <section id="aplicar">
       <div class="apply-box">
-        <span class="kicker">Admisión por conversación</span>
-        <h2>Reservá tu lugar en <em>La Firma</em></h2>
-        <p>Revisamos tu momento actual, tu oferta high ticket y si esta cohorte de 5 meses es el movimiento correcto para tu próximo salto.</p>
+        <span class="kicker">7 lugares · Sin lista de espera eterna</span>
+        <h2>Esta mesa se llena <em>con o sin vos</em></h2>
+        <p>Si ya estás lista para convertir tu firma en un imán orgánico de ventas high ticket durante 3 meses, agendá tu entrevista y vemos si entrás.</p>
         <div class="meta-line">
-          <span>5 meses</span>
+          <span>3 meses</span>
           <span>$3.497</span>
           <span>Solo 7 lugares</span>
         </div>
         <div class="hero-cta">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Agendar entrevista de admisión →</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Aplicar ahora →</a>
           <a href="https://felacuadra.com" class="btn-pill btn-ghost">Volver a accesos</a>
         </div>
       </div>
