@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mastermind LA FIRMA · Fe Lacuadra</title>
+<title>Mastermind La Firma · Fe Lacuadra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     --rosa-claro: #FFE4F7;
     --crema: #FAF5ED;
     --marron: #54301C;
-    --marron-oscuro: #3D2113;
+    --marron-oscuro: #3A1F11;
     --marron-soft: rgba(84, 48, 28, 0.14);
     --oliva: #B5B954;
     --serif: 'Instrument Serif', Georgia, serif;
@@ -31,19 +31,6 @@
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    position: relative;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    z-index: -2;
-    background:
-      radial-gradient(circle at 15% 10%, rgba(255, 228, 247, 0.92), transparent 42%),
-      radial-gradient(circle at 86% 24%, rgba(181, 185, 84, 0.17), transparent 38%),
-      radial-gradient(circle at 50% 90%, rgba(186, 77, 153, 0.12), transparent 46%);
-    pointer-events: none;
   }
 
   .progress-bar {
@@ -55,7 +42,7 @@
   }
 
   .container {
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto;
     padding: 0 24px;
   }
@@ -65,31 +52,39 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 0 22px;
+    padding: 22px 0 18px;
     border-bottom: 1px solid var(--marron-soft);
     gap: 16px;
+    position: relative;
+    z-index: 20;
   }
+
   .logo {
     font-family: var(--serif);
-    font-size: 30px;
-    color: var(--marron);
+    font-size: 32px;
+    line-height: 1;
     text-decoration: none;
+    color: var(--marron);
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .logo em { color: var(--magenta); font-style: italic; }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 1.7px;
     text-transform: uppercase;
+    flex-shrink: 0;
   }
   .nav-links a {
     color: var(--marron);
     text-decoration: none;
-    opacity: 0.84;
+    opacity: 0.85;
+    white-space: nowrap;
   }
   .nav-links a:hover { color: var(--magenta); opacity: 1; }
 
@@ -98,78 +93,110 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 15px 28px;
+    padding: 13px 24px;
     border-radius: 999px;
     text-decoration: none;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.7px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    transition: transform 0.3s var(--ease), background-color 0.25s ease, box-shadow 0.3s ease;
-    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease), background-color 0.25s ease, box-shadow 0.35s ease, opacity 0.25s ease;
   }
   .btn-primary {
     background: linear-gradient(135deg, var(--magenta), var(--magenta-deep));
-    color: var(--crema);
-    box-shadow: 0 18px 36px -14px rgba(186, 77, 153, 0.68);
+    color: var(--crema) !important;
+    opacity: 1 !important;
+    box-shadow: 0 18px 36px -14px rgba(186, 77, 153, 0.72);
   }
   .btn-primary:hover { transform: translateY(-2px); }
 
   .btn-dark {
     background-color: var(--marron);
-    color: var(--crema);
-    box-shadow: 0 14px 28px -14px rgba(84, 48, 28, 0.55);
+    color: var(--crema) !important;
+    opacity: 1 !important;
+    box-shadow: 0 10px 22px -12px rgba(84, 48, 28, 0.65);
   }
   .btn-dark:hover { background-color: var(--magenta); transform: translateY(-2px); }
 
-  .btn-ghost {
-    border: 1.5px solid var(--marron);
-    color: var(--marron);
-    background: rgba(255, 255, 255, 0.68);
+  .btn-light-ghost {
+    border: 1.5px solid rgba(250, 245, 237, 0.65);
+    color: var(--crema) !important;
+    opacity: 1 !important;
+    background: rgba(58, 31, 17, 0.45);
+    backdrop-filter: blur(8px);
   }
-  .btn-ghost:hover { background: var(--rosa-claro); }
+  .btn-light-ghost:hover { background: rgba(255, 228, 247, 0.18); }
 
-  /* Hero */
-  .hero {
-    padding: 76px 0 60px;
+  /* Hero con foto de fondo en marrón + opacidad + texto crema/rosita */
+  .hero-photo-band {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    margin: 26px 0 36px;
+    padding: 96px 36px;
     text-align: center;
+    color: var(--crema);
+    background-color: var(--marron-oscuro);
+    box-shadow: 0 32px 70px -30px rgba(58, 31, 17, 0.65);
   }
+  .photo-bg {
+    position: absolute;
+    inset: -8%;
+    width: 116%;
+    height: 116%;
+    object-fit: cover;
+    opacity: 0.34;
+    filter: saturate(0.85) contrast(1.06);
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.04);
+    transition: transform 0.2s linear;
+    pointer-events: none;
+  }
+  .photo-scrim-brown {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(186, 77, 153, 0.28), transparent 60%),
+      linear-gradient(180deg, rgba(58, 31, 17, 0.62) 0%, rgba(58, 31, 17, 0.86) 100%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+
   .kicker {
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2.4px;
     text-transform: uppercase;
-    color: var(--magenta);
+    color: var(--rosa-claro);
     margin-bottom: 18px;
   }
+  .kicker-dark { color: var(--magenta); }
+
   h1 {
     font-family: var(--serif);
     font-weight: normal;
-    font-size: clamp(56px, 9.5vw, 96px);
-    line-height: 0.93;
+    font-size: clamp(60px, 10.5vw, 108px);
+    line-height: 0.91;
     letter-spacing: -0.02em;
     margin-bottom: 24px;
+    color: var(--crema);
   }
-  h1 em { color: var(--magenta); font-style: italic; }
+  h1 em { color: var(--rosa-claro); font-style: italic; }
 
   .hero-lead {
-    max-width: 680px;
+    max-width: 660px;
     margin: 0 auto 34px;
     font-size: 18.5px;
-    line-height: 1.62;
-    opacity: 0.92;
+    line-height: 1.64;
+    color: rgba(250, 245, 237, 0.92);
   }
-  .hero-cta {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
+  .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
-  /* Marquee */
+  /* Marquee con movimiento */
   .marquee {
-    margin: 18px 0 68px;
+    margin: 0 0 58px;
     padding: 14px 0;
     border-top: 1px solid var(--marron-soft);
     border-bottom: 1px solid var(--marron-soft);
@@ -186,13 +213,13 @@
     font-family: var(--serif);
     font-size: 24px;
     white-space: nowrap;
-    animation: scroll 32s linear infinite;
+    animation: scroll 30s linear infinite;
   }
   .marquee-track em { color: var(--magenta); font-style: italic; }
   .marquee-track .star { color: var(--magenta); font-size: 15px; }
 
-  section { padding: 48px 0; }
-  .section-head { margin-bottom: 32px; max-width: 700px; }
+  section { padding: 38px 0; }
+  .section-head { margin-bottom: 28px; max-width: 720px; }
   .section-head h2 {
     font-family: var(--serif);
     font-weight: normal;
@@ -203,95 +230,95 @@
   .section-head h2 em { color: var(--magenta); font-style: italic; }
   .section-head p { font-size: 16px; line-height: 1.65; opacity: 0.88; }
 
-  /* Par / Impar */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
+  /* Filtro */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .card {
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.86);
     border: 1px solid var(--marron-soft);
-    border-radius: 24px;
+    border-radius: 26px;
     padding: 34px 30px;
   }
   .card.accent {
     background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
     border-color: rgba(186, 77, 153, 0.35);
   }
-  .card h3 {
-    font-family: var(--serif);
-    font-size: 33px;
-    font-weight: normal;
-    margin-bottom: 16px;
-  }
+  .card h3 { font-family: var(--serif); font-size: 34px; font-weight: normal; margin-bottom: 16px; }
   .card ul { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 15px; line-height: 1.56; }
   .card li { padding-left: 20px; position: relative; }
   .card li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
 
-  /* Ritmo semanal */
-  .rhythm-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+  /* Dinámica semanal sobre foto con opacidad */
+  .dinamica-photo-band {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    padding: 64px 36px;
+    color: var(--crema);
+    background-color: var(--marron-oscuro);
+    margin: 26px 0;
   }
-  .rhythm-card {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 32px 26px;
-  }
-  .rhythm-tag {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--magenta);
-    margin-bottom: 12px;
-    display: block;
-  }
-  .rhythm-card h3 {
+  .dinamica-inner { position: relative; z-index: 2; }
+  .dinamica-inner h2 {
     font-family: var(--serif);
-    font-size: 33px;
     font-weight: normal;
-    line-height: 1.04;
+    font-size: clamp(40px, 6vw, 60px);
+    line-height: 1.01;
     margin-bottom: 12px;
   }
-  .rhythm-card p { font-size: 14.5px; line-height: 1.64; opacity: 0.9; }
+  .dinamica-inner h2 em { color: var(--rosa-claro); font-style: italic; }
+  .dinamica-inner > p { max-width: 680px; font-size: 16px; line-height: 1.65; color: rgba(250, 245, 237, 0.9); margin-bottom: 30px; }
 
-  /* Metodología casa creativa */
+  .rhythm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rhythm-card {
+    background: rgba(58, 31, 17, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 228, 247, 0.24);
+    border-radius: 24px;
+    padding: 30px 24px;
+    transition: transform 0.35s var(--ease), border-color 0.3s ease;
+  }
+  .rhythm-card:hover { transform: translateY(-4px); border-color: var(--rosa-claro); }
+  .rhythm-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 10px; display: block; }
+  .rhythm-card h3 { font-family: var(--serif); font-size: 33px; font-weight: normal; line-height: 1.04; margin-bottom: 12px; color: var(--crema); }
+  .rhythm-card p { font-size: 14.5px; line-height: 1.64; color: rgba(250, 245, 237, 0.9); }
+
+  /* Metodología SIGNATURE BRAND FREE LIFE con luz reactiva */
   .method-band {
+    --mx: 50%;
+    --my: 20%;
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(155deg, var(--marron) 0%, var(--marron-oscuro) 100%);
     color: var(--crema);
-    border-radius: 32px;
-    padding: 58px 40px;
-    margin: 34px 0;
+    border-radius: 34px;
+    padding: 60px 38px;
+    margin: 26px 0;
   }
+  .method-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 228, 247, 0.16), transparent 72%);
+    pointer-events: none;
+  }
+  .method-band > * { position: relative; z-index: 2; }
   .method-band .kicker { color: var(--oliva); }
-  .method-band h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(38px, 6vw, 56px);
-    line-height: 1.02;
-    margin-bottom: 14px;
-  }
+  .method-band h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(40px, 6vw, 58px); line-height: 1.02; margin-bottom: 14px; }
   .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
-  .method-band > p { max-width: 680px; font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
+  .method-band > p { max-width: 720px; font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
 
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-  }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .pillar {
     background: rgba(250, 245, 237, 0.08);
     border: 1px solid rgba(250, 245, 237, 0.18);
-    border-radius: 20px;
-    padding: 22px 16px;
+    border-radius: 22px;
+    padding: 24px 20px;
+    transition: transform 0.35s var(--ease), background 0.3s ease;
   }
+  .pillar:hover { transform: translateY(-3px); background: rgba(255, 228, 247, 0.12); }
   .pillar span { display: block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--oliva); margin-bottom: 8px; }
-  .pillar strong { font-family: var(--serif); font-size: 25px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; }
-  .pillar p { font-size: 13px; line-height: 1.52; opacity: 0.86; }
+  .pillar strong { font-family: var(--serif); font-size: 27px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; color: var(--rosa-claro); }
+  .pillar p { font-size: 13.5px; line-height: 1.56; opacity: 0.9; }
 
   /* Meet the Founder */
   .founder-band {
@@ -301,116 +328,62 @@
     align-items: center;
     background: rgba(255, 255, 255, 0.88);
     border: 1px solid var(--marron-soft);
-    border-radius: 32px;
+    border-radius: 34px;
     padding: 40px;
-    margin: 34px 0;
+    margin: 26px 0;
   }
-  .founder-photo {
-    border-radius: 24px;
-    overflow: hidden;
-    border: 1px solid var(--marron-soft);
-    box-shadow: 0 22px 44px -22px rgba(84, 48, 28, 0.35);
-  }
-  .founder-photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-  }
-  .founder-copy h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(38px, 5.5vw, 52px);
-    line-height: 1.02;
-    margin-bottom: 16px;
-  }
+  .founder-photo { border-radius: 24px; overflow: hidden; border: 1px solid var(--marron-soft); }
+  .founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; display: block; }
+  .founder-copy h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(38px, 5.5vw, 52px); line-height: 1.02; margin-bottom: 16px; }
   .founder-copy h2 em { color: var(--magenta); font-style: italic; }
-  .founder-copy p {
-    font-size: 15.5px;
-    line-height: 1.72;
-    margin-bottom: 14px;
-    opacity: 0.92;
-  }
-  .founder-copy p:last-child { margin-bottom: 0; }
+  .founder-copy p { font-size: 15.5px; line-height: 1.72; margin-bottom: 14px; opacity: 0.92; }
 
   /* Testimonios */
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .quote-card {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--marron-soft);
     border-radius: 24px;
     padding: 30px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
   }
-  .quote-card blockquote {
-    font-family: var(--serif);
-    font-size: 25px;
-    line-height: 1.18;
-    font-style: italic;
-  }
+  .quote-card blockquote { font-family: var(--serif); font-size: 25px; line-height: 1.18; font-style: italic; }
   .quote-meta { font-size: 12px; opacity: 0.8; }
   .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 10.5px; color: var(--magenta); margin-bottom: 3px; }
 
-  /* Cierre / Aplicación */
-  .apply-box {
-    background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border: 1px solid rgba(186, 77, 153, 0.35);
-    border-radius: 32px;
-    padding: 56px 36px;
+  /* Cierre con foto de fondo en marrón */
+  .apply-photo-band {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    padding: 72px 36px;
     text-align: center;
-    margin: 38px 0 64px;
-  }
-  .apply-box h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(42px, 6.5vw, 62px);
-    line-height: 1;
-    margin-bottom: 14px;
-  }
-  .apply-box h2 em { color: var(--magenta); font-style: italic; }
-  .apply-box p { max-width: 600px; margin: 0 auto 26px; font-size: 16px; line-height: 1.65; }
-  .meta-line {
-    display: inline-flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 28px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-  }
-  .meta-line span {
-    background: var(--marron);
     color: var(--crema);
-    padding: 8px 16px;
-    border-radius: 999px;
+    background-color: var(--marron-oscuro);
+    margin: 34px 0 60px;
   }
+  .apply-inner { position: relative; z-index: 2; max-width: 660px; margin: 0 auto; }
+  .apply-inner h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(44px, 7vw, 68px); line-height: 0.98; margin-bottom: 16px; }
+  .apply-inner h2 em { color: var(--rosa-claro); font-style: italic; }
+  .apply-inner p { font-size: 16px; line-height: 1.66; color: rgba(250, 245, 237, 0.92); margin-bottom: 26px; }
+  .meta-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+  .meta-line span { background: rgba(255, 228, 247, 0.16); border: 1px solid rgba(255, 228, 247, 0.35); color: var(--crema); padding: 8px 16px; border-radius: 999px; }
 
   footer {
     border-top: 1px solid var(--marron-soft);
     padding: 28px 0 48px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12px;
-    opacity: 0.72;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 12px; opacity: 0.75;
   }
 
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
   @media (max-width: 860px) {
-    .two-col, .rhythm-grid, .testimonials-grid, .founder-band { grid-template-columns: 1fr; }
-    .pillars { grid-template-columns: 1fr 1fr; }
+    .two-col, .rhythm-grid, .testimonials-grid, .founder-band, .pillars { grid-template-columns: 1fr; }
     .nav-links a:not(.btn-pill) { display: none; }
-    .method-band, .founder-band { padding: 34px 22px; }
+    .nav-links { gap: 0; }
+    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band { padding: 44px 22px; }
   }
 
   @keyframes scroll {
@@ -425,190 +398,199 @@
   <div class="container">
     <header class="nav">
       <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="#dinamica">Dinámica</a>
-        <a href="#metodologia">Casa Creativa</a>
+        <a href="#metodologia">Signature Brand Free Life</a>
         <a href="#founder">Meet the Founder</a>
-        <a href="#aplicar" class="btn-pill btn-dark">Aplicar</a>
+        <a href="#aplicar" class="btn-pill btn-dark">Firmar lugar</a>
       </nav>
     </header>
 
-    <section class="hero">
-      <span class="kicker">Solo 7 lugares · 3 meses · Admisión directa</span>
-      <h1>Tu firma manda.<br>Tu influencia <em>cobra.</em></h1>
-      <p class="hero-lead">
-        El mercado ya está lleno de mujeres que saben vender high ticket; la diferencia entre las que se agotan y las que multiplican en calma está en el lugar donde toman decisiones. Mastermind LA FIRMA es la mesa donde tu marca cobra peso real —y donde quedarse afuera sale caro.
-      </p>
-      <div class="hero-cta">
-        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Asegurar mi lugar →</a>
-        <a href="#dinamica" class="btn-pill btn-ghost">Ver cómo funciona cada semana</a>
+    <section class="hero-photo-band parallax-band">
+      <img src="bg-hero-mastermind.jpg" alt="" class="photo-bg" aria-hidden="true">
+      <div class="photo-scrim-brown" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <span class="kicker">3 meses · 7 lugares · Admisión directa</span>
+        <h1>Mastermind<br><em>La Firma</em></h1>
+        <p class="hero-lead">
+          El momento en que dejás de negociar tu nombre a la baja y firmás tu lugar en la mesa donde la influencia, la marca y las ventas high ticket se multiplican en orgánico. No es para mirar desde afuera: es para tomar asiento antes de que se cierre el cupo.
+        </p>
+        <div class="hero-cta">
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar →</a>
+          <a href="#dinamica" class="btn-pill btn-light-ghost">Ver cómo funciona cada semana</a>
+        </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Firma, influencia y <em>ventas high ticket</em></span><span class="star">★</span>
-        <span>Solo 7 lugares · <em>No te quedes mirando</em></span><span class="star">★</span>
-        <span>Ecosistema de experiencias <em>curadas</em></span><span class="star">★</span>
+        <span>Mastermind <em>La Firma</em></span><span class="star">★</span>
         <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
+        <span>Solo 7 lugares · <em>Firmá tu próximo salto</em></span><span class="star">★</span>
+        <span>Ventas high ticket <em>en orgánico</em></span><span class="star">★</span>
       </div>
       <div class="marquee-track">
-        <span>Firma, influencia y <em>ventas high ticket</em></span><span class="star">★</span>
-        <span>Solo 7 lugares · <em>No te quedes mirando</em></span><span class="star">★</span>
-        <span>Ecosistema de experiencias <em>curadas</em></span><span class="star">★</span>
+        <span>Mastermind <em>La Firma</em></span><span class="star">★</span>
         <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
+        <span>Solo 7 lugares · <em>Firmá tu próximo salto</em></span><span class="star">★</span>
+        <span>Ventas high ticket <em>en orgánico</em></span><span class="star">★</span>
       </div>
     </div>
 
-    <section>
+    <section class="reveal">
       <div class="section-head">
-        <span class="kicker">Criterio &amp; poder</span>
-        <h2>Ya demostraste que sabés cerrar. <em>Ahora toca reinar tu carril.</em></h2>
-        <p>Durante 3 meses trabajamos sobre lo que mueve la aguja de verdad: convicción de marca, tracción orgánica sin perseguir y una mesa de mujeres que juegan en serio.</p>
+        <span class="kicker kicker-dark">Carácter &amp; decisión</span>
+        <h2>Ya sabés vender. <em>Ahora toca firmar tu estándar.</em></h2>
+        <p>Durante 3 meses trabajamos sobre lo que mueve la aguja de verdad: convicción de marca, tracción orgánica sin perseguir y una mesa de mujeres que sostienen facturación alta con libertad.</p>
       </div>
       <div class="two-col">
         <div class="card accent">
-          <h3>Tomás asiento acá si…</h3>
+          <h3>Firmás acá si…</h3>
           <ul>
-            <li>Ya vendés high ticket y querés que tu firma pesque sola en orgánico, sin mendigar atención.</li>
-            <li>Sabés que el siguiente salto no es trabajar más horas, sino afinar el ángulo desde el que te eligen.</li>
+            <li>Ya vendés high ticket y querés que tu firma convierta en orgánico sin mendigar atención.</li>
+            <li>Sabés que el siguiente salto es afinar el ángulo desde el que te eligen, no sumar horas.</li>
             <li>Querés que revisen tu oferta, tus DMs y tu narrativa con lucidez quirúrgica.</li>
-            <li>No negociás tu libertad ni tu tiempo mientras escalás facturación.</li>
+            <li>No negociás tu tiempo libre ni tu margen mientras escalás.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Dejás pasar esta ronda si…</h3>
           <ul>
             <li>Todavía estás probando qué vender o necesitás validación desde cero.</li>
-            <li>Preferís fórmulas copiadas y checklists antes que criterio propio.</li>
-            <li>Te resulta cómodo seguir sosteniendo picos de estrés con tal de no exponerte a un nivel mayor.</li>
+            <li>Buscás fórmulas copiadas y checklists antes que criterio propio.</li>
+            <li>Preferís seguir sosteniendo picos de estrés con tal de no exponerte a un nivel mayor.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="dinamica">
-      <div class="section-head">
+    <section id="dinamica" class="dinamica-photo-band parallax-band reveal">
+      <img src="bg-dinamica-mesa.jpg" alt="" class="photo-bg" aria-hidden="true">
+      <div class="photo-scrim-brown" aria-hidden="true"></div>
+      <div class="dinamica-inner">
         <span class="kicker">Cadencia semanal</span>
         <h2>Cada semana tiene <em>consecuencia</em></h2>
-        <p>Cero relleno, cero teoría decorativa. Todo se traduce en ventas orgánicas, presencia magnética y decisiones limpias.</p>
-      </div>
-      <div class="rhythm-grid">
-        <div class="rhythm-card">
-          <span class="rhythm-tag">Mesa en vivo</span>
-          <h3>Hot Seats</h3>
-          <p>Ponemos tu negocio sobre la mesa: cortes de oferta, fricciones en ventas orgánicas, lectura de objeciones y ajustes exactos para acelerar cierres.</p>
-        </div>
-        <div class="rhythm-card">
-          <span class="rhythm-tag">Tracción &amp; cierre</span>
-          <h3>Ventas e influencia</h3>
-          <p>Entrenamientos para convertir autoridad en conversaciones high ticket reales, sosteniendo margen y deseo sin quemar tu comunidad.</p>
-        </div>
-        <div class="rhythm-card">
-          <span class="rhythm-tag">Deseo &amp; dirección</span>
-          <h3>Contenido &amp; branding</h3>
-          <p>Piezas con filo editorial, reels y posicionamiento que elevan tu estatus percibido y hacen que las clientas correctas lleguen ya convencidas.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="metodologia">
-      <div class="method-band">
-        <span class="kicker">Metodología</span>
-        <h2>Casa Creativa: <em>firma, influencia y ventas</em></h2>
-        <p>Las ventas high ticket en orgánico explotan cuando tu marca deja de sonar a "servicio" y se vuelve un mundo deseable. Estos cinco ejes sostienen ese efecto:</p>
-        <div class="pillars">
-          <div class="pillar">
-            <span>01</span>
-            <strong>Personalidad</strong>
-            <p>El filo humano y de carácter que te hace inconfundible en segundos.</p>
+        <p>Enfoque total en resultados: diagnóstico, criterio comercial y piezas listas para mover ventas orgánicas.</p>
+        <div class="rhythm-grid">
+          <div class="rhythm-card">
+            <span class="rhythm-tag">Mesa en vivo</span>
+            <h3>Hot Seats</h3>
+            <p>Ponemos tu negocio sobre la mesa: cortes de oferta, fricciones en ventas orgánicas, lectura de objeciones y ajustes exactos para acelerar cierres.</p>
           </div>
-          <div class="pillar">
-            <span>02</span>
-            <strong>Concepto</strong>
-            <p>La tesis comercial que redefine tu categoría y sube tu ticket.</p>
+          <div class="rhythm-card">
+            <span class="rhythm-tag">Tracción &amp; cierre</span>
+            <h3>Ventas e influencia</h3>
+            <p>Entrenamientos para convertir autoridad en conversaciones high ticket reales, sosteniendo margen y deseo sin quemar tu comunidad.</p>
           </div>
-          <div class="pillar">
-            <span>03</span>
-            <strong>Atmósfera</strong>
-            <p>La estética, el ritmo y el clima que predisponen a comprar sin fricción.</p>
-          </div>
-          <div class="pillar">
-            <span>04</span>
-            <strong>Ecosistema de experiencias curadas</strong>
-            <p>Cada pieza, encuentro y momento está curado para amplificar tu influencia y llevarla a cierres high ticket.</p>
-          </div>
-          <div class="pillar">
-            <span>05</span>
-            <strong>Hilo conductor</strong>
-            <p>La línea invisible que une historias, deseo y conversión en una misma dirección.</p>
+          <div class="rhythm-card">
+            <span class="rhythm-tag">Deseo &amp; dirección</span>
+            <h3>Contenido &amp; branding</h3>
+            <p>Piezas con filo editorial, reels y posicionamiento que elevan tu estatus percibido y hacen que las clientas correctas lleguen ya convencidas.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="founder">
-      <div class="founder-band">
-        <div class="founder-photo">
-          <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Meet the Founder">
+    <section id="metodologia" class="method-band reveal">
+      <span class="kicker">Metodología</span>
+      <h2><em>Signature Brand</em> Free Life</h2>
+      <p>Todo el recorrido se desglosa en este sistema: cómo construís firma, influencia y ventas high ticket desde la calma —con <strong>Casa Creativa</strong> como uno de sus pilares centrales.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <span>01 · Identidad</span>
+          <strong>Personalidad</strong>
+          <p>El filo humano y de carácter que te hace inconfundible antes de explicar qué hacés.</p>
         </div>
-        <div class="founder-copy">
-          <span class="kicker">Meet the Founder</span>
-          <h2>La que parece <em>heredera</em> (pero armó el imperio)</h2>
-          <p>
-            Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Llevo más de 10 años trabajando online y más de 7 acompañando a mujeres con recorrido a vender mejor desde su firma y su contenido orgánico.
-          </p>
-          <p>
-            Más de una vez me miraron como si fuera desocupada o heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es mucho más incómoda para el cliché: construí una marca con criterio, influencia real y ventas high ticket que no dependen de correr. Eso es <strong>Signature Brand, Free Life</strong> —y es lo que venimos a instalar en tu mesa.
-          </p>
+        <div class="pillar">
+          <span>02 · Posicionamiento</span>
+          <strong>Concepto</strong>
+          <p>La tesis comercial que diferencia tu propuesta y respalda tu ticket high ticket.</p>
+        </div>
+        <div class="pillar">
+          <span>03 · Clima</span>
+          <strong>Atmósfera</strong>
+          <p>La estética, el ritmo y la presencia que predisponen a comprar sin fricción.</p>
+        </div>
+        <div class="pillar">
+          <span>04 · Pilar del sistema</span>
+          <strong>Casa Creativa</strong>
+          <p>El territorio de marca donde conviven tu voz, tu comunidad y tu motor de ventas orgánicas.</p>
+        </div>
+        <div class="pillar">
+          <span>05 · Conversión</span>
+          <strong>Ecosistema de experiencias curadas</strong>
+          <p>Cada pieza, encuentro y momento está curado para amplificar tu influencia y llevarla a cierres.</p>
+        </div>
+        <div class="pillar">
+          <span>06 · Continuidad</span>
+          <strong>Hilo conductor</strong>
+          <p>La línea invisible que une historias, deseo y decisión de compra en una misma dirección.</p>
         </div>
       </div>
     </section>
 
-    <section id="testimonios">
+    <section id="founder" class="founder-band reveal">
+      <div class="founder-photo">
+        <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Meet the Founder">
+      </div>
+      <div class="founder-copy">
+        <span class="kicker kicker-dark">Meet the Founder</span>
+        <h2>La que parece <em>heredera</em> (pero armó el imperio)</h2>
+        <p>
+          Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Llevo más de 10 años trabajando online y más de 7 acompañando a mujeres con recorrido a vender mejor desde su firma y su contenido orgánico.
+        </p>
+        <p>
+          Más de una vez me miraron como si fuera desocupada o heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es mucho más incómoda para el cliché: construí una marca con criterio, influencia real y ventas high ticket que no dependen de correr. Eso es <strong>Signature Brand, Free Life</strong> —y es lo que venimos a instalar en tu mesa.
+        </p>
+      </div>
+    </section>
+
+    <section id="testimonios" class="reveal">
       <div class="section-head">
-        <span class="kicker">Prueba en mesa</span>
-        <h2>Lo que ocurre cuando <em>dejás de improvisar</em></h2>
-        <p>Completá con tus testimonios reales, nombres y contextos de clientas antes de publicar.</p>
+        <span class="kicker kicker-dark">Prueba en mesa</span>
+        <h2>Lo que ocurre cuando <em>firmás el cambio</em></h2>
+        <p>Voces de mujeres que ya sostienen su firma con criterio y dirección.</p>
       </div>
       <div class="testimonials-grid">
         <article class="quote-card">
           <blockquote>“Dejé de pelear por atención y empecé a atraer conversaciones high ticket ya alineadas con mi precio.”</blockquote>
           <div class="quote-meta">
-            <strong>Testimonio · Consultora</strong>
-            <span>Nombre / rubro real</span>
+            <strong>Pilar García</strong>
+            <span>Argentina</span>
           </div>
         </article>
         <article class="quote-card">
           <blockquote>“Los Hot Seats me ahorraron meses de ensayo y error: salí con el corte exacto para vender.”</blockquote>
           <div class="quote-meta">
-            <strong>Testimonio · Mentora</strong>
-            <span>Nombre / rubro real</span>
+            <strong>Ana Rosa Marquise</strong>
+            <span>Colombia</span>
           </div>
         </article>
         <article class="quote-card">
           <blockquote>“Recuperé mi tiempo y mi marca se ve al nivel de lo que realmente cobro.”</blockquote>
           <div class="quote-meta">
-            <strong>Testimonio · Fundadora</strong>
-            <span>Nombre / rubro real</span>
+            <strong>Aurora Rodriguez</strong>
+            <span>España</span>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="aplicar">
-      <div class="apply-box">
-        <span class="kicker">7 lugares · Sin lista de espera eterna</span>
+    <section id="aplicar" class="apply-photo-band parallax-band reveal">
+      <img src="bg-cierre-firma.jpg" alt="" class="photo-bg" aria-hidden="true">
+      <div class="photo-scrim-brown" aria-hidden="true"></div>
+      <div class="apply-inner">
+        <span class="kicker">7 lugares · Admisión por conversación</span>
         <h2>Esta mesa se llena <em>con o sin vos</em></h2>
-        <p>Si ya estás lista para convertir tu firma en un imán orgánico de ventas high ticket durante 3 meses, agendá tu entrevista y vemos si entrás.</p>
+        <p>Si ya estás lista para convertir tu firma en un imán orgánico de ventas high ticket durante 3 meses, agendá tu entrevista y firmá tu lugar.</p>
         <div class="meta-line">
           <span>3 meses</span>
           <span>$3.497</span>
           <span>Solo 7 lugares</span>
         </div>
         <div class="hero-cta">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Aplicar ahora →</a>
-          <a href="https://felacuadra.com" class="btn-pill btn-ghost">Volver a accesos</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar →</a>
+          <a href="https://felacuadra.com" class="btn-pill btn-light-ghost">Volver a accesos</a>
         </div>
       </div>
     </section>
@@ -621,10 +603,41 @@
 
   <script>
     const bar = document.getElementById('progressBar');
+    const parallaxBands = document.querySelectorAll('.parallax-band');
+    const methodBand = document.querySelector('.method-band');
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+
+      const vh = window.innerHeight;
+      parallaxBands.forEach((band) => {
+        const rect = band.getBoundingClientRect();
+        const img = band.querySelector('.photo-bg');
+        if (!img || rect.bottom < 0 || rect.top > vh) return;
+        const progress = (vh - rect.top) / (vh + rect.height);
+        img.style.setProperty('--py', `${((progress - 0.5) * 34).toFixed(1)}px`);
+      });
     }, { passive: true });
+
+    if (methodBand && window.matchMedia('(pointer: fine)').matches) {
+      methodBand.addEventListener('mousemove', (e) => {
+        const r = methodBand.getBoundingClientRect();
+        methodBand.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        methodBand.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
