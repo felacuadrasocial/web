@@ -242,12 +242,18 @@
     color: var(--marron);
   }
 
+  .detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
   .apply-btn {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
-    margin-top: 14px;
     padding: 13px 20px;
     border-radius: 999px;
     background-color: var(--marron);
@@ -262,6 +268,23 @@
   .apply-btn:hover {
     background-color: var(--magenta);
     transform: translateY(-1px);
+  }
+
+  .more-link {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--marron);
+    text-decoration: none;
+    padding: 6px;
+    opacity: 0.85;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .more-link:hover {
+    opacity: 1;
+    color: var(--magenta);
   }
 
   /* Sobre mí */
@@ -423,10 +446,10 @@
       </div>
 
       <div class="link-card soft">
-        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
+        <a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener" class="link-main">
           <span>
             <span class="link-title">MASTERMIND LA FIRMA</span>
-            <span class="link-sub">3 meses · $2.697 USD · Máximo 15 lugares</span>
+            <span class="link-sub">3 meses · $2.697 · Solo 7 lugares disponibles</span>
           </span>
           <span class="link-arrow">→</span>
         </a>
@@ -434,23 +457,26 @@
           <summary>Ver detalle</summary>
           <div class="detail-body">
             <p class="detail-headline">Ya vendés high ticket. Ahora, multiplicá esas ventas.</p>
-            <p class="detail-lead">Programa de 3 meses para mujeres con recorrido. <strong>Máximo 15 lugares.</strong></p>
+            <p class="detail-lead">Programa de 3 meses para mujeres con recorrido. <strong>Solo 7 lugares disponibles.</strong></p>
             <ul>
               <li><strong>Detectamos</strong> los patrones que ya te hacen vender en orgánico.</li>
               <li><strong>Armamos</strong> las estructuras que sostienen el volumen sin quemarte.</li>
               <li><strong>Vendés</strong> desde tu influencia real, con dirección.</li>
             </ul>
             <span class="detail-price-pill">$2.697 · 3 meses · Febrero (precio especial)</span>
-            <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="apply-btn">Aplicar →</a>
+            <div class="detail-actions">
+              <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="apply-btn">Aplicar →</a>
+              <a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener" class="more-link">Ver más en consultoria.felacuadra.com →</a>
+            </div>
           </div>
         </details>
       </div>
 
       <div class="link-card">
-        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="link-main">
+        <a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener" class="link-main">
           <span>
             <span class="link-title">VIP LA FIRMA · 1:1</span>
-            <span class="link-sub">3 meses · $4.697 USD · Máximo 15 lugares</span>
+            <span class="link-sub">3 meses · $4.697 · Solo 3 lugares disponibles</span>
           </span>
           <span class="link-arrow">→</span>
         </a>
@@ -458,14 +484,17 @@
           <summary>Ver detalle</summary>
           <div class="detail-body">
             <p class="detail-headline">Tu firma a fondo, multiplicando en privado.</p>
-            <p class="detail-lead">Acompañamiento privado de 3 meses para escalar tu high ticket. <strong>Máximo 15 lugares.</strong></p>
+            <p class="detail-lead">Acompañamiento privado de 3 meses para escalar tu high ticket. <strong>Solo 3 lugares disponibles.</strong></p>
             <ul>
               <li><strong>Encontramos</strong> tus patrones de conversión y los cuellos de botella ocultos.</li>
               <li><strong>Generamos</strong> estructuras a medida para que tu marca escale sin tu presencia constante.</li>
               <li><strong>Vendés</strong> desde tu influencia, con inicio a coordinar.</li>
             </ul>
             <span class="detail-price-pill">$4.697 · 3 meses · 1:1</span>
-            <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="apply-btn">Aplicar →</a>
+            <div class="detail-actions">
+              <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="apply-btn">Aplicar →</a>
+              <a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener" class="more-link">Ver más en consultoria.felacuadra.com →</a>
+            </div>
           </div>
         </details>
       </div>
@@ -505,8 +534,8 @@
           <h4>Programas</h4>
           <ul>
             <li><a href="https://liveclass.felacuadra.com" target="_blank" rel="noopener">LIVECLASS 22 de diciembre</a></li>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">MASTERMIND LA FIRMA </a></li>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">VIP LA FIRMA</a></li>
+            <li><a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener">MASTERMIND LA FIRMA · $2.697</a></li>
+            <li><a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener">VIP LA FIRMA · $4.697</a></li>
           </ul>
         </div>
 
@@ -514,7 +543,7 @@
           <h4>Conectá</h4>
           <ul>
             <li><a href="https://instagram.com/fe.lacuadra" target="_blank" rel="noopener">Instagram @fe.lacuadra</a></li>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">Agendar llamada</a></li>
+            <li><a href="https://consultoria.felacuadra.com" target="_blank" rel="noopener">consultoria.felacuadra.com</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
           </ul>
         </div>
