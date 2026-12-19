@@ -121,21 +121,21 @@
   .btn-dark:hover { background-color: var(--magenta); transform: translateY(-2px); }
 
   .btn-light-ghost {
-    border: 1.5px solid rgba(250, 245, 237, 0.72);
+    border: 1.5px solid rgba(250, 245, 237, 0.78);
     color: var(--crema) !important;
     opacity: 1 !important;
-    background: rgba(58, 31, 17, 0.52);
-    backdrop-filter: blur(8px);
+    background: rgba(58, 31, 17, 0.45);
+    backdrop-filter: blur(6px);
   }
   .btn-light-ghost:hover { background: rgba(255, 228, 247, 0.22); }
 
-  /* Hero con foto de fondo */
+  /* Bandas fotográficas con visibilidad alta */
   .hero-photo-band {
     position: relative;
     overflow: hidden;
     border-radius: 34px;
     margin: 26px 0 36px;
-    padding: 108px 44px;
+    padding: 112px 44px;
     text-align: center;
     color: var(--crema);
     background-color: var(--marron-oscuro);
@@ -143,22 +143,25 @@
   }
   .photo-bg {
     position: absolute;
-    inset: -8%;
-    width: 116%;
-    height: 116%;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
     object-fit: cover;
-    opacity: 0.62;
-    filter: saturate(0.96) contrast(1.04);
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.03);
+    opacity: 0.9;
+    filter: saturate(1.04) contrast(1.04);
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.02);
     transition: transform 0.2s linear;
     pointer-events: none;
   }
   .photo-scrim-brown {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(circle at 50% 35%, rgba(58, 31, 17, 0.22), rgba(58, 31, 17, 0.58) 72%),
-      linear-gradient(180deg, rgba(58, 31, 17, 0.42) 0%, rgba(58, 31, 17, 0.72) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(58, 31, 17, 0.28) 0%,
+      rgba(58, 31, 17, 0.52) 55%,
+      rgba(58, 31, 17, 0.72) 100%
+    );
     pointer-events: none;
   }
   .hero-inner { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; }
@@ -171,8 +174,9 @@
     text-transform: uppercase;
     color: var(--rosa-claro);
     margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   }
-  .kicker-dark { color: var(--magenta); }
+  .kicker-dark { color: var(--magenta); text-shadow: none; }
 
   h1 {
     font-family: var(--serif);
@@ -182,7 +186,7 @@
     letter-spacing: -0.02em;
     margin-bottom: 24px;
     color: var(--crema);
-    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 6px 32px rgba(0, 0, 0, 0.52);
   }
   h1 em { color: var(--rosa-claro); font-style: italic; }
 
@@ -191,8 +195,8 @@
     margin: 0 auto 34px;
     font-size: 19px;
     line-height: 1.64;
-    color: rgba(250, 245, 237, 0.96);
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+    color: var(--crema);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
   }
   .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
@@ -254,7 +258,7 @@
     position: relative;
     overflow: hidden;
     border-radius: 34px;
-    padding: 72px 44px;
+    padding: 76px 44px;
     color: var(--crema);
     background-color: var(--marron-oscuro);
     margin: 26px 0;
@@ -266,23 +270,23 @@
     font-size: clamp(42px, 5.5vw, 62px);
     line-height: 1.01;
     margin-bottom: 12px;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
   }
   .dinamica-inner h2 em { color: var(--rosa-claro); font-style: italic; }
   .dinamica-inner > p {
     max-width: 740px;
     font-size: 16.5px;
     line-height: 1.65;
-    color: rgba(250, 245, 237, 0.95);
+    color: var(--crema);
     margin-bottom: 32px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
   }
 
   .rhythm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .rhythm-card {
-    background: rgba(58, 31, 17, 0.64);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 228, 247, 0.28);
+    background: rgba(58, 31, 17, 0.62);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 228, 247, 0.32);
     border-radius: 24px;
     padding: 32px 26px;
     transition: transform 0.35s var(--ease), border-color 0.3s ease;
@@ -290,7 +294,7 @@
   .rhythm-card:hover { transform: translateY(-4px); border-color: var(--rosa-claro); }
   .rhythm-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 10px; display: block; }
   .rhythm-card h3 { font-family: var(--serif); font-size: 34px; font-weight: normal; line-height: 1.04; margin-bottom: 12px; color: var(--crema); }
-  .rhythm-card p { font-size: 15px; line-height: 1.64; color: rgba(250, 245, 237, 0.94); }
+  .rhythm-card p { font-size: 15px; line-height: 1.64; color: rgba(250, 245, 237, 0.96); }
 
   /* Metodología */
   .method-band {
@@ -312,7 +316,7 @@
     pointer-events: none;
   }
   .method-band > * { position: relative; z-index: 2; }
-  .method-band .kicker { color: var(--oliva); }
+  .method-band .kicker { color: var(--oliva); text-shadow: none; }
   .method-band h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(42px, 5.5vw, 60px); line-height: 1.02; margin-bottom: 14px; }
   .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
   .method-band > p { max-width: 780px; font-size: 16.5px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
@@ -329,6 +333,37 @@
   .pillar span { display: block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--oliva); margin-bottom: 8px; }
   .pillar strong { font-family: var(--serif); font-size: 28px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; color: var(--rosa-claro); }
   .pillar p { font-size: 14px; line-height: 1.56; opacity: 0.9; }
+
+  /* Business Spa Day */
+  .spa-band {
+    background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+    border: 1px solid rgba(186, 77, 153, 0.34);
+    border-radius: 34px;
+    padding: 52px 44px;
+    margin: 26px 0;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .spa-band h2 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+  .spa-band h2 em { color: var(--magenta); font-style: italic; }
+  .spa-band p { font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 14px; }
+  .spa-panel {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid var(--marron-soft);
+    border-radius: 24px;
+    padding: 28px 26px;
+  }
+  .spa-panel ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.55; }
+  .spa-panel li { padding-left: 18px; position: relative; }
+  .spa-panel li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
 
   /* Meet the Founder */
   .founder-band {
@@ -366,17 +401,20 @@
     position: relative;
     overflow: hidden;
     border-radius: 34px;
-    padding: 84px 44px;
+    padding: 92px 44px;
     text-align: center;
     color: var(--crema);
     background-color: var(--marron-oscuro);
     margin: 34px 0 60px;
   }
-  .apply-photo-band .photo-bg { opacity: 0.68; }
+  .apply-photo-band .photo-bg { opacity: 0.92; }
   .apply-photo-band .photo-scrim-brown {
-    background:
-      radial-gradient(circle at 50% 40%, rgba(58, 31, 17, 0.25), rgba(58, 31, 17, 0.62) 75%),
-      linear-gradient(180deg, rgba(58, 31, 17, 0.45) 0%, rgba(58, 31, 17, 0.76) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(58, 31, 17, 0.32) 0%,
+      rgba(58, 31, 17, 0.58) 55%,
+      rgba(58, 31, 17, 0.78) 100%
+    );
   }
   .apply-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
   .apply-inner h2 {
@@ -385,12 +423,18 @@
     font-size: clamp(46px, 6.5vw, 74px);
     line-height: 0.98;
     margin-bottom: 16px;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.52);
   }
   .apply-inner h2 em { color: var(--rosa-claro); font-style: italic; }
-  .apply-inner p { font-size: 17px; line-height: 1.66; color: rgba(250, 245, 237, 0.96); margin-bottom: 26px; }
+  .apply-inner p {
+    font-size: 17px;
+    line-height: 1.66;
+    color: var(--crema);
+    margin-bottom: 26px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.52);
+  }
   .meta-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
-  .meta-line span { background: rgba(255, 228, 247, 0.18); border: 1px solid rgba(255, 228, 247, 0.38); color: var(--crema); padding: 8px 16px; border-radius: 999px; }
+  .meta-line span { background: rgba(58, 31, 17, 0.65); border: 1px solid rgba(255, 228, 247, 0.48); color: var(--crema); padding: 8px 16px; border-radius: 999px; }
 
   footer {
     border-top: 1px solid var(--marron-soft);
@@ -403,11 +447,11 @@
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
-    .two-col, .rhythm-grid, .testimonials-grid, .founder-band, .pillars { grid-template-columns: 1fr; }
+    .two-col, .rhythm-grid, .testimonials-grid, .founder-band, .pillars, .spa-band { grid-template-columns: 1fr; }
     .nav-links a:not(.btn-pill) { display: none; }
     .nav-links { gap: 0; }
     .container { padding: 0 20px; }
-    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band { padding: 44px 22px; }
+    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band { padding: 44px 22px; }
   }
 
   @keyframes scroll {
@@ -425,7 +469,7 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#dinamica">Dinámica</a>
         <a href="#metodologia">Signature Brand Free Life</a>
-        <a href="#founder">Meet the Founder</a>
+        <a href="#business-spa">Business Spa</a>
         <a href="#aplicar" class="btn-pill btn-dark">Firmar lugar</a>
       </nav>
     </header>
@@ -497,19 +541,19 @@
         <p>Enfoque total en resultados: diagnóstico, criterio comercial y piezas listas para mover ventas orgánicas.</p>
         <div class="rhythm-grid">
           <div class="rhythm-card">
-            <span class="rhythm-tag">Mesa en vivo</span>
-            <h3>Hot Seats</h3>
-            <p>Ponemos tu negocio sobre la mesa: cortes de oferta, fricciones en ventas orgánicas, lectura de objeciones y ajustes exactos para acelerar cierres.</p>
+            <span class="rhythm-tag">Cada lunes</span>
+            <h3>Hot Seats con Fe</h3>
+            <p>Arrancamos la semana enfocadas: abrimos casos reales de la mesa, destrabamos cuellos de botella y definimos el corte exacto para ejecutar.</p>
           </div>
           <div class="rhythm-card">
-            <span class="rhythm-tag">Tracción &amp; cierre</span>
-            <h3>Ventas e influencia</h3>
-            <p>Entrenamientos para convertir autoridad en conversaciones high ticket reales, sosteniendo margen y deseo sin quemar tu comunidad.</p>
-          </div>
-          <div class="rhythm-card">
-            <span class="rhythm-tag">Deseo &amp; dirección</span>
+            <span class="rhythm-tag">Cada miércoles</span>
             <h3>Contenido &amp; branding</h3>
-            <p>Piezas con filo editorial, reels y posicionamiento que elevan tu estatus percibido y hacen que las clientas correctas lleguen ya convencidas.</p>
+            <p>Piezas con filo editorial, reels y posicionamiento que elevan tu presencia y hacen que las clientas correctas lleguen ya convencidas.</p>
+          </div>
+          <div class="rhythm-card">
+            <span class="rhythm-tag">Cada quince días · Jueves</span>
+            <h3>Ventas &amp; influencia</h3>
+            <p>Entrenamientos para convertir autoridad en conversaciones high ticket reales, sosteniendo margen y deseo sin quemar tu comunidad.</p>
           </div>
         </div>
       </div>
@@ -550,6 +594,26 @@
           <strong>Hilo conductor</strong>
           <p>La línea invisible que une historias, deseo y decisión de compra en una misma dirección.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="business-spa" class="spa-band reveal">
+      <div>
+        <span class="kicker kicker-dark">Edición presencial · Colonia del Sacramento, Uruguay</span>
+        <h2>Business <em>Spa Day</em></h2>
+        <p>
+          Como extensión o cierre de etapa de la mesa, sumamos una jornada presencial en Colonia del Sacramento para bajar el ruido, mirar tu firma con distancia real y tomar decisiones de negocio desde la calma.
+        </p>
+        <p>
+          Pensado para mujeres que ya venden high ticket y quieren combinar dirección estratégica, conversación íntima y descanso frente al río.
+        </p>
+      </div>
+      <div class="spa-panel">
+        <ul>
+          <li><strong>Mañana:</strong> diagnóstico de oferta, ángulos orgánicos y revisión de marca.</li>
+          <li><strong>Mediodía:</strong> mesa compartida y definición de hilo conductor.</li>
+          <li><strong>Tarde:</strong> spa, pausa y cierre con plan accionable.</li>
+        </ul>
       </div>
     </section>
 
