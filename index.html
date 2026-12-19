@@ -188,10 +188,10 @@
     animation: rise 0.9s var(--ease) 0.26s both;
   }
 
-  /* Cinta editorial debajo de la foto */
+  /* Cinta editorial en Instrument Serif debajo de la foto */
   .marquee {
     margin: 0 -20px 30px;
-    padding: 12px 0;
+    padding: 13px 0;
     border-top: 1px solid var(--marron-soft);
     border-bottom: 1px solid var(--marron-soft);
     overflow: hidden;
@@ -207,15 +207,16 @@
     gap: 28px;
     padding-right: 28px;
     animation: marqueeScroll 30s linear infinite;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 0.01em;
     color: var(--marron);
-    opacity: 0.82;
+    opacity: 0.88;
     white-space: nowrap;
   }
-  .marquee-track span.star { color: var(--magenta); font-size: 12px; }
+  .marquee-track em { color: var(--magenta); font-style: italic; }
+  .marquee-track span.star { color: var(--magenta); font-size: 16px; }
 
   /* Botonera principal */
   .links {
@@ -717,16 +718,16 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>El lugar de quienes multiplican sus ventas mientras viven relax</span><span class="star">★</span>
-        <span>Signature Brand, Free Life</span><span class="star">★</span>
-        <span>El lugar de quienes multiplican sus ventas mientras viven relax</span><span class="star">★</span>
-        <span>Consultoría La Firma</span><span class="star">★</span>
+        <span>El lugar de quienes multiplican sus ventas mientras viven <em>relax</em></span><span class="star">★</span>
+        <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
+        <span>El lugar de quienes multiplican sus ventas mientras viven <em>relax</em></span><span class="star">★</span>
+        <span>Consultoría <em>La Firma</em></span><span class="star">★</span>
       </div>
       <div class="marquee-track">
-        <span>El lugar de quienes multiplican sus ventas mientras viven relax</span><span class="star">★</span>
-        <span>Signature Brand, Free Life</span><span class="star">★</span>
-        <span>El lugar de quienes multiplican sus ventas mientras viven relax</span><span class="star">★</span>
-        <span>Consultoría La Firma</span><span class="star">★</span>
+        <span>El lugar de quienes multiplican sus ventas mientras viven <em>relax</em></span><span class="star">★</span>
+        <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
+        <span>El lugar de quienes multiplican sus ventas mientras viven <em>relax</em></span><span class="star">★</span>
+        <span>Consultoría <em>La Firma</em></span><span class="star">★</span>
       </div>
     </div>
 
