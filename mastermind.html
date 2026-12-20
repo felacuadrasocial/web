@@ -396,6 +396,57 @@
   .quote-meta { font-size: 12px; opacity: 0.82; }
   .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; color: var(--magenta); margin-bottom: 3px; }
 
+  /* Testimonios escritos (4 tarjetas) */
+  .written-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .written-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--marron-soft);
+    border-radius: 24px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .written-card p {
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+
+  /* Testimonios en video (2 columnas) */
+  .video-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 18px;
+  }
+  .video-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--marron-soft);
+    border-radius: 24px;
+    padding: 18px;
+  }
+  .video-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--marron-oscuro);
+    aspect-ratio: 9 / 16;
+    max-height: 540px;
+    margin: 0 auto 14px;
+  }
+  .video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   /* Cierre con foto de fondo */
   .apply-photo-band {
     position: relative;
@@ -447,7 +498,7 @@
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
-    .two-col, .rhythm-grid, .testimonials-grid, .founder-band, .pillars, .spa-band { grid-template-columns: 1fr; }
+    .two-col, .rhythm-grid, .testimonials-grid, .written-testimonials-grid, .video-testimonials-grid, .founder-band, .pillars, .spa-band { grid-template-columns: 1fr; }
     .nav-links a:not(.btn-pill) { display: none; }
     .nav-links { gap: 0; }
     .container { padding: 0 20px; }
@@ -659,6 +710,80 @@
           <div class="quote-meta">
             <strong>Aurora Rodriguez</strong>
             <span>España</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- APARTADO 1: TESTIMONIOS ESCRITOS -->
+    <section id="testimonios-escritos" class="reveal">
+      <div class="section-head">
+        <span class="kicker kicker-dark">Testimonios escritos</span>
+        <h2>Lo que dicen <em>quienes ya pasaron por acá</em></h2>
+      </div>
+      <div class="written-testimonials-grid">
+        <article class="written-card">
+          <p>“Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.”</p>
+          <div class="quote-meta">
+            <strong>Alejandra Araujo</strong>
+            <span>Panamá</span>
+          </div>
+        </article>
+
+        <article class="written-card">
+          <p>“Gracias por acompañarme en uno de los procesos más bonitos de mi vida. Ha sido liberador, con muchos ‘ahá moments’, y sanador. Cada sesión ha sido preciosa, y tu delicadeza y profesionalidad ha sido una caricia para mi alma emprendedora. Gracias por la paciencia, el sostén y la comprensión tan sutil que tienes. Te mando un abrazo grande desde España, ¡esto es sólo el comienzo!”</p>
+          <div class="quote-meta">
+            <strong>Bárbara Gutierrez Rodriguez</strong>
+            <span>España</span>
+          </div>
+        </article>
+
+        <article class="written-card">
+          <p>“¡Ay, Ferni! Te escribo rapidito para decirte que estoy súper feliz de haber renovado para esta nueva etapa juntas. Es que de verdad ¡el cambio fue brutal! Pasé de no saber cómo vender mi propuesta a agotar todos los cupos en el primer lanzamiento que armamos. La gente me escribe diciendo lo increíble que se ve todo. Tener tu guía para lo que se viene me da una paz gigante. ¡Súper lista para seguir rompiéndola juntas! Un abrazo enorme.”</p>
+          <div class="quote-meta">
+            <strong>Pilar García</strong>
+            <span>Argentina</span>
+          </div>
+        </article>
+
+        <article class="written-card">
+          <p>“Qué valioso es habitar espacios que te recuerdan que eso que sueñas, eso que deseas y visualizas para tu vida, realmente es posible para ti. Agradecida por acompañarme hace más de 2 años en espacios que no solo impulsan tu negocio, sino que también nutren el alma, la espiritualidad y la creatividad. Gracias por ser fiel a tu esencia, por compartir tu arte y por ayudarme a encontrar mi propia voz y mi manera de liderar desde la conciencia, la autenticidad y el corazón.”</p>
+          <div class="quote-meta">
+            <strong>Valentina Vásquez</strong>
+            <span>Chile</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- APARTADO 2: TESTIMONIOS EN VIDEO -->
+    <section id="testimonios-video" class="reveal">
+      <div class="section-head">
+        <span class="kicker kicker-dark">En video</span>
+        <h2>Voces en <em>primera persona</em></h2>
+      </div>
+      <div class="video-testimonials-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline poster="poster-valentina-vasquez.jpg">
+              <source src="video-testimonio-valentina-vasquez.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="quote-meta">
+            <strong>Valentina Vásquez</strong>
+            <span>Testimonio en video</span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline poster="poster-fernanda-salazar.jpg">
+              <source src="video-testimonio-fernanda-salazar.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="quote-meta">
+            <strong>Fernanda Salazar</strong>
+            <span>Testimonio en video</span>
           </div>
         </article>
       </div>
