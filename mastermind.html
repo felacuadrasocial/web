@@ -253,6 +253,25 @@
   .card li { padding-left: 20px; position: relative; }
   .card li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
 
+  /* Franja editorial de testimonio intercalado */
+  .inline-quote-band {
+    background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+    border: 1px solid rgba(186, 77, 153, 0.32);
+    border-radius: 28px;
+    padding: 34px 38px;
+    margin: 26px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .inline-quote-band blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.15;
+    color: var(--marron);
+  }
+
   /* Dinámica semanal sobre foto */
   .dinamica-photo-band {
     position: relative;
@@ -396,7 +415,7 @@
   .quote-meta { font-size: 12px; opacity: 0.82; }
   .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; color: var(--magenta); margin-bottom: 3px; }
 
-  /* Testimonios escritos (4 tarjetas) */
+  /* Testimonios escritos */
   .written-testimonials-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -440,10 +459,10 @@
     max-height: 540px;
     margin: 0 auto 14px;
   }
-  .video-frame video {
+  .video-frame iframe {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    border: 0;
     display: block;
   }
 
@@ -502,7 +521,7 @@
     .nav-links a:not(.btn-pill) { display: none; }
     .nav-links { gap: 0; }
     .container { padding: 0 20px; }
-    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band { padding: 44px 22px; }
+    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band, .inline-quote-band { padding: 44px 22px; }
   }
 
   @keyframes scroll {
@@ -579,6 +598,18 @@
             <li>Buscás fórmulas copiadas y checklists antes que criterio propio.</li>
             <li>Preferís seguir sosteniendo picos de estrés con tal de no exponerte a un nivel mayor.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIO ESCRITO INTERCALADO (ARRIBA) -->
+    <section class="reveal">
+      <div class="inline-quote-band">
+        <span class="kicker kicker-dark" style="margin-bottom: 0;">En primera persona</span>
+        <blockquote>“Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.”</blockquote>
+        <div class="quote-meta">
+          <strong>Alejandra Araujo</strong>
+          <span>Panamá</span>
         </div>
       </div>
     </section>
@@ -715,21 +746,54 @@
       </div>
     </section>
 
-    <!-- APARTADO 1: TESTIMONIOS ESCRITOS -->
-    <section id="testimonios-escritos" class="reveal">
+    <!-- TESTIMONIOS EN VIDEO (YOUTUBE SHORTS) -->
+    <section id="testimonios-video" class="reveal">
       <div class="section-head">
-        <span class="kicker kicker-dark">Testimonios escritos</span>
-        <h2>Lo que dicen <em>quienes ya pasaron por acá</em></h2>
+        <span class="kicker kicker-dark">En video</span>
+        <h2>Voces en <em>primera persona</em></h2>
       </div>
-      <div class="written-testimonials-grid">
-        <article class="written-card">
-          <p>“Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.”</p>
+      <div class="video-testimonials-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/6jUQWAt3ojY"
+              title="Experiencia de cliente, Valen Vásquez"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
           <div class="quote-meta">
-            <strong>Alejandra Araujo</strong>
-            <span>Panamá</span>
+            <strong>Valentina Vásquez</strong>
+            <span>Testimonio en video · YouTube</span>
           </div>
         </article>
 
+        <article class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/0bRjFmkfAoo"
+              title="Experiencia de Fer, cliente desde Abril 2025"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="quote-meta">
+            <strong>Fernanda Salazar</strong>
+            <span>Testimonio en video · YouTube</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS ESCRITOS (ABAJO, EN BLOQUE) -->
+    <section id="testimonios-escritos" class="reveal">
+      <div class="section-head">
+        <span class="kicker kicker-dark">Más relatos</span>
+        <h2>Procesos que <em>sostienen el salto</em></h2>
+      </div>
+      <div class="written-testimonials-grid">
         <article class="written-card">
           <p>“Gracias por acompañarme en uno de los procesos más bonitos de mi vida. Ha sido liberador, con muchos ‘ahá moments’, y sanador. Cada sesión ha sido preciosa, y tu delicadeza y profesionalidad ha sido una caricia para mi alma emprendedora. Gracias por la paciencia, el sostén y la comprensión tan sutil que tienes. Te mando un abrazo grande desde España, ¡esto es sólo el comienzo!”</p>
           <div class="quote-meta">
@@ -746,44 +810,11 @@
           </div>
         </article>
 
-        <article class="written-card">
+        <article class="written-card" style="grid-column: 1 / -1;">
           <p>“Qué valioso es habitar espacios que te recuerdan que eso que sueñas, eso que deseas y visualizas para tu vida, realmente es posible para ti. Agradecida por acompañarme hace más de 2 años en espacios que no solo impulsan tu negocio, sino que también nutren el alma, la espiritualidad y la creatividad. Gracias por ser fiel a tu esencia, por compartir tu arte y por ayudarme a encontrar mi propia voz y mi manera de liderar desde la conciencia, la autenticidad y el corazón.”</p>
           <div class="quote-meta">
             <strong>Valentina Vásquez</strong>
             <span>Chile</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- APARTADO 2: TESTIMONIOS EN VIDEO -->
-    <section id="testimonios-video" class="reveal">
-      <div class="section-head">
-        <span class="kicker kicker-dark">En video</span>
-        <h2>Voces en <em>primera persona</em></h2>
-      </div>
-      <div class="video-testimonials-grid">
-        <article class="video-card">
-          <div class="video-frame">
-            <video controls preload="metadata" playsinline poster="poster-valentina-vasquez.jpg">
-              <source src="video-testimonio-valentina-vasquez.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="quote-meta">
-            <strong>Valentina Vásquez</strong>
-            <span>Testimonio en video</span>
-          </div>
-        </article>
-
-        <article class="video-card">
-          <div class="video-frame">
-            <video controls preload="metadata" playsinline poster="poster-fernanda-salazar.jpg">
-              <source src="video-testimonio-fernanda-salazar.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="quote-meta">
-            <strong>Fernanda Salazar</strong>
-            <span>Testimonio en video</span>
           </div>
         </article>
       </div>
