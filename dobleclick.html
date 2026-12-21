@@ -11,6 +11,7 @@
     :root {
       --cream: #FBF6F0;
       --rose: #F4D8DC;
+      --rose-deep: #E8C2C8;
       --ink: #2A1E1C;
       --muted: #655653;
       --line: rgba(42, 30, 28, 0.16);
@@ -98,20 +99,6 @@
     }
     .card-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
     .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; margin: 6px 0 8px; }
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(220px, 320px) 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .about-grid img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      display: block;
-    }
-    .about-copy p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
     .price-box {
       text-align: center;
       background: var(--rose);
@@ -123,28 +110,17 @@
     details { border-bottom: 1px solid var(--line); padding: 18px 0; }
     summary { cursor: pointer; font-weight: 500; }
     details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
-    footer {
-      background: var(--ink);
-      color: var(--cream);
-      text-align: center;
-      padding: 44px 24px;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-    }
-    footer p + p { margin-top: 6px; opacity: 0.72; }
-    @media (max-width: 700px) {
-      .about-grid { grid-template-columns: 1fr; }
-    }
+    footer { text-align: center; padding: 40px 24px; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">1 – 21 de enero · Audio diario en Telegram + 2 trainings en vivo + 1 sorpresa</p>
+      <p class="eyebrow">1 – 21 de enero · Audio diario en Telegram + 3 mesas en vivo</p>
       <h1>DOBLE <em>CLICK</em></h1>
       <p class="lead">21 trainings para entrar a tu 2027 con una marca que no pide permiso.</p>
       <p class="sub">Dejá de educar gratis en redes, hacé una terapia de shock a tu imagen y construí una marca que filtre, eleve y venda al verdadero nivel de tu talento.</p>
-      <a class="cta" href="https://www.paypal.com/ncp/payment/43NVBHMN3H4KQ" target="_blank" rel="noopener noreferrer">Entrar a DOBLE CLICK · $33 USD</a>
+      <a class="cta" href="#inversion">Entrar a DOBLE CLICK · $33 USD</a>
       <p class="meta">Pago único · Acceso por 1 año · Antes $55 USD</p>
     </div>
   </header>
@@ -174,7 +150,7 @@
   <section>
     <div class="wrap">
       <p class="eyebrow">✦ El viaje · 4 frentes</p>
-      <h2>21 audios. 2 trainings en vivo + 1 sorpresa.</h2>
+      <h2>21 audios. 3 mesas en vivo. Un recorrido con dirección.</h2>
       <div class="grid-2">
         <article class="card">
           <p class="card-num">Frente 01 · Días 1–5</p>
@@ -189,27 +165,13 @@
         <article class="card">
           <p class="card-num">Frente 03 · Días 11–15</p>
           <h3>Ordenar tu ecosistema</h3>
-          <p>De catálogo caótico a experiencias curadas, límites comerciales que devuelven tiempo libre y 2.º training en vivo de arquitectura.</p>
+          <p>De catálogo caótico a experiencias curadas, límites comerciales que devuelven tiempo libre y mesa en vivo de arquitectura.</p>
         </article>
         <article class="card">
           <p class="card-num">Frente 04 · Días 16–20 + Día 21</p>
           <h3>Comunicar para filtrar</h3>
-          <p>Piezas con filo para abrir conversaciones de venta, 3.º training sorpresa y el umbral del Día 21 para firmar tu lugar en LA FIRMA.</p>
+          <p>Piezas con filo para abrir conversaciones de venta, mesa de cierre y el umbral del Día 21 para firmar tu lugar en LA FIRMA.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="about-grid">
-        <img src="watermarked_img_4736817724617622850.jpg" alt="Dirección visual y estética de DOBLE CLICK" />
-        <div class="about-copy">
-          <p class="eyebrow">Dirección de marca</p>
-          <h2>No es decoración, es criterio que factura.</h2>
-          <p>Trabajo con marcas lideradas por mujeres que ya tienen nivel, trayectoria y resultados, pero cuya presencia digital todavía explica de más o se queda corta frente a lo que cobran.</p>
-          <p>Mi enfoque une estética editorial, arquitectura de oferta y comunicación con filo —bajo la premisa de <em>Signature Brand, Free Life</em>— para que tu marca haga el filtro antes de la primera conversación.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -219,9 +181,9 @@
       <div class="price-box">
         <p class="eyebrow">✦ Tu inversión</p>
         <h2>Todo lo que entra con vos</h2>
-        <p>21 audios diarios en Telegram · 2 trainings en vivo + 1 sorpresa · Decisiones de foco · Acceso por 1 año</p>
+        <p>21 audios diarios en Telegram · 3 mesas en vivo · Decisiones de foco · Acceso por 1 año</p>
         <p style="margin: 20px 0;"><span class="strike">$55 USD</span><span class="price">$33 USD</span></p>
-        <a class="cta" href="https://www.paypal.com/ncp/payment/43NVBHMN3H4KQ" target="_blank" rel="noopener noreferrer">Quiero entrar a DOBLE CLICK →</a>
+        <a class="cta" href="#checkout">Quiero entrar a DOBLE CLICK →</a>
       </div>
     </div>
   </section>
@@ -241,9 +203,6 @@
     </div>
   </section>
 
-  <footer>
-    <p>DOBLE CLICK · SIGNATURE BRAND, FREE LIFE</p>
-    <p>Puente hacia LA FIRMA · Todos los derechos reservados</p>
-  </footer>
+  <footer>DOBLE CLICK · ✦ · Puente hacia LA FIRMA</footer>
 </body>
 </html>
