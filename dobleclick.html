@@ -99,26 +99,6 @@
       text-decoration: none;
       color: var(--marron);
     }
-    .dc-logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: var(--marron);
-      color: var(--crema);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      position: relative;
-      box-shadow: 0 6px 16px -6px rgba(84, 48, 28, 0.5);
-    }
-    .dc-logo-mark::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 999px;
-      border: 1px dashed var(--magenta);
-    }
     .dc-logo-text {
       display: flex;
       align-items: baseline;
@@ -286,7 +266,7 @@
       opacity: 0.78;
     }
 
-    /* Tarjeta editorial con foto y descripción (debajo del hero) */
+    /* Tarjeta editorial con foto y descripción */
     .about-card {
       margin: 0 auto 24px;
       max-width: 780px;
@@ -477,6 +457,39 @@
       color: rgba(250, 245, 237, 0.9);
       position: relative;
       z-index: 1;
+    }
+
+    /* Hitos 2026 dentro de El Criterio */
+    .story-milestones {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 228, 247, 0.2);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .milestone-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 228, 247, 0.16);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .milestone-date {
+      display: block;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--rosa);
+      margin-bottom: 6px;
+    }
+    .milestone-item p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: rgba(250, 245, 237, 0.92);
     }
 
     /* Los 4 Frentes */
@@ -777,7 +790,7 @@
     }
 
     @media (max-width: 860px) {
-      .who-grid, .criterio-copy, .days-list, .day21-questions, .about-card {
+      .who-grid, .criterio-copy, .story-milestones, .days-list, .day21-questions, .about-card {
         grid-template-columns: 1fr;
       }
       .about-card {
@@ -875,23 +888,38 @@
       </blockquote>
     </section>
 
-    <!-- EL CRITERIO -->
+    <!-- EL CRITERIO / HISTORIA DE ORIGEN -->
     <section class="block reveal" id="criterio">
       <div class="criterio-box">
-        <span class="section-eyebrow">✦ El Criterio</span>
+        <span class="section-eyebrow">✦ Cómo nació DOBLE CLICK · 1 de enero, 6:00 am</span>
         <p class="criterio-quote">
-          «Hacer doble click no es cambiar de color tu feed. Es mirar de frente lo que hoy te hace ver como una opción más y animarte a corregirlo.»
+          «El 1 de enero de 2026 me levanté a las 6 de la mañana y fui a la playa con mi familia a empezar el año diferente. Ahí me bajó LA FIRMA.»
         </p>
         <div class="criterio-copy">
           <p>
-            Tu verdadero diferenciador comercial no aparece cuando copiás la última tendencia ni cuando subís el doble de reels. Aparece el día en que decidís dejar de gustarle a todo el mundo para ser inolvidable para la mujer que sí invierte en vos.
+            No fue una fórmula mágica ni un plan interminable. Fue una decisión simple —una que parece fácil— que lo cambió todo. En esa playa entendí cómo reunir mis últimos 10 años desarrollando marcas propias y de clientas en un solo estándar: <strong>LA FIRMA</strong>.
           </p>
           <p>
-            El criterio es eso: una mirada entrenada que ordena tu caos creativo y te devuelve la calma de saber exactamente qué decir, qué mostrar y qué dejar de hacer. Cuando tu marca tiene dirección, dejás de depender de la inspiración del día.
+            Durante todo el 2026 trabajé desde ahí. Hice un programa que fue <strong>SOLD OUT en el primer lanzamiento</strong> y se convirtió en la metodología que lidero hoy: <strong>Signature Brand, Free Life</strong>. No solo se transformaron mis resultados, también los de las mujeres que entraron a la mesa.
           </p>
           <p>
-            Cada audio trae una <strong>decisión de foco</strong>: un ajuste preciso, incómodo lo justo, que hacés ese mismo día en tu marca antes de pasar al siguiente.
+            <strong>DOBLE CLICK</strong> es mirar profundo y aceptar ese nuevo estándar. Es el momento en el que te comprometés a firmar el mejor año de tu vida profesional y personal, reflejando tu talento real mientras vivís libre y en conexión total con tu verdad.
           </p>
+        </div>
+
+        <div class="story-milestones">
+          <div class="milestone-item">
+            <span class="milestone-date">1 de enero · 6 am</span>
+            <p>La playa, una nueva tradición familiar y la bajada de <strong>LA FIRMA</strong> como estándar del año.</p>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-date">Enero</span>
+            <p>En movimiento desde el día uno: viajando a Buenos Aires a sacar mi registro de conducir autos.</p>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-date">Marzo &amp; todo 2026</span>
+            <p>Premio <strong>Visionaria</strong> a la marca que crece sin límites, clientas 5 cifras y la agenda más libre que nunca.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1063,7 +1091,7 @@
       </div>
     </section>
 
-    <!-- FAQ MEJORADA -->
+    <!-- FAQ -->
     <section class="block reveal" id="faq">
       <div class="faq-wrap">
         <span class="section-eyebrow">✦ Antes de entrar</span>
