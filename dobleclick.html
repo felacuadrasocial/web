@@ -470,6 +470,48 @@
       position: relative;
       z-index: 1;
     }
+    .story-achievements {
+      margin-top: 26px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 228, 247, 0.16);
+      position: relative;
+      z-index: 1;
+    }
+    .achievements-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+      color: var(--rosa);
+      margin-bottom: 14px;
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .achievement-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 228, 247, 0.14);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .achievement-card strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 25px;
+      line-height: 1.08;
+      color: var(--crema);
+      margin-bottom: 6px;
+    }
+    .achievement-card span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(250, 245, 237, 0.84);
+    }
     .milestone-item {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 228, 247, 0.16);
@@ -790,7 +832,7 @@
     }
 
     @media (max-width: 860px) {
-      .who-grid, .criterio-copy, .story-milestones, .days-list, .day21-questions, .about-card {
+      .who-grid, .criterio-copy, .story-milestones, .achievements-grid, .days-list, .day21-questions, .about-card {
         grid-template-columns: 1fr;
       }
       .about-card {
@@ -891,34 +933,37 @@
     <!-- EL CRITERIO / HISTORIA DE ORIGEN -->
     <section class="block reveal" id="criterio">
       <div class="criterio-box">
-        <span class="section-eyebrow">✦ Cómo nació DOBLE CLICK · 1 de enero, 6:00 am</span>
+        <span class="section-eyebrow">✦ 1 de enero · 6:00 am · La decisión que abrió todo</span>
         <p class="criterio-quote">
-          «El 1 de enero de 2026 me levanté a las 6 de la mañana y fui a la playa con mi familia a empezar el año diferente. Ahí me bajó LA FIRMA.»
+          «Me levanté a las 6 de la mañana, fui a la playa con mi familia a empezar el año de otra forma y ahí entendí que mi marca no necesitaba más ruido: necesitaba verdad.»
         </p>
         <div class="criterio-copy">
           <p>
-            No fue una fórmula mágica ni un plan interminable. Fue una decisión simple —una que parece fácil— que lo cambió todo. En esa playa entendí cómo reunir mis últimos 10 años desarrollando marcas propias y de clientas en un solo estándar: <strong>LA FIRMA</strong>.
+            Fue una escena íntima y simple —una de esas decisiones que parecen pequeñas por fuera— pero cambió el pulso de todo. Frente al mar reuní diez años construyendo marcas propias y de clientas en un solo estándar: <strong>LA FIRMA</strong>.
           </p>
           <p>
-            Durante todo el 2026 trabajé desde ahí. Hice un programa que fue <strong>SOLD OUT en el primer lanzamiento</strong> y se convirtió en la metodología que lidero hoy: <strong>Signature Brand, Free Life</strong>. No solo se transformaron mis resultados, también los de las mujeres que entraron a la mesa.
+            Ese mismo año lancé un programa que hizo <strong>SOLD OUT en su primer lanzamiento</strong> y se volvió mi metodología: <strong>Signature Brand, Free Life</strong>. No fue suerte ni correr más rápido; fue sostener un criterio sin pedir permiso.
           </p>
           <p>
-            <strong>DOBLE CLICK</strong> es mirar profundo y aceptar ese nuevo estándar. Es el momento en el que te comprometés a firmar el mejor año de tu vida profesional y personal, reflejando tu talento real mientras vivís libre y en conexión total con tu verdad.
+            <strong>DOBLE CLICK</strong> es ese mismo umbral para vos: mirar de frente lo que ya sabés hacer, elegir tu nuevo estándar y abrir un año donde tu vida y tu negocio respiren al mismo ritmo.
           </p>
         </div>
 
-        <div class="story-milestones">
-          <div class="milestone-item">
-            <span class="milestone-date">1 de enero · 6 am</span>
-            <p>La playa, una nueva tradición familiar y la bajada de <strong>LA FIRMA</strong> como estándar del año.</p>
-          </div>
-          <div class="milestone-item">
-            <span class="milestone-date">Enero</span>
-            <p>En movimiento desde el día uno: viajando a Buenos Aires a sacar mi registro de conducir autos.</p>
-          </div>
-          <div class="milestone-item">
-            <span class="milestone-date">Marzo &amp; todo 2026</span>
-            <p>Premio <strong>Visionaria</strong> a la marca que crece sin límites, clientas 5 cifras y la agenda más libre que nunca.</p>
+        <div class="story-achievements">
+          <span class="achievements-label">Lo que movió la aguja en 2026</span>
+          <div class="achievements-grid">
+            <div class="achievement-card">
+              <strong>Contratos de 5 cifras</strong>
+              <span>Ventas orgánicas cerradas desde la autoridad, sin perseguir atención ni bajar el precio.</span>
+            </div>
+            <div class="achievement-card">
+              <strong>Primer SOLD OUT</strong>
+              <span>Un lanzamiento agotado en su primera edición bajo la lógica de <strong>LA FIRMA</strong>.</span>
+            </div>
+            <div class="achievement-card">
+              <strong>Premio Visionaria &amp; equipo</strong>
+              <span>Delegué lo operativo, sumé asistencia y sostuve la agenda más libre que tuve.</span>
+            </div>
           </div>
         </div>
       </div>
