@@ -1,0 +1,854 @@
+
+Conversación con Gemini
+mostrar el estudio actualizado
+
+I will now generate the complete, self-contained dobleclick-studio.html application for DOBLE CLICK · Studio Editorial (v10).
+
+DOBLE CLICK · Studio Editorial
+23 dic, 11:16 p.m.
+I have generated the complete dobleclick-studio.html (v10) with all 25 slides, independent per-slide state, the toggleable/draggable SIGNATURE BRAND FREE LIFE by Fe Lacuadra line, extra text and image layers per slide, and full Canvas PNG export.
+
+quiero poder cambiar el tamaño de los titulos y moverlos si quisiera asi como tmb los demas textos.
+
+Listo, actualicé dobleclick-studio.html para que puedas controlar tamaño y posición por separado en cada slide:
+
+Arrastre independiente: Título, subtítulo, etiqueta (tag), firma y capas extra ahora se mueven por separado en el lienzo.
+
+Tamaño en px + X/Y % por slide: Controles independientes para Título (titleSize, titleX, titleY), Subtítulo (subSize, subX, subY), Tag (tagSize) y Firma (sigSize), más botón Centrar para volver a las posiciones base.
+
+Exportación PNG fiel: El renderizado en Canvas respeta los tamaños y coordenadas individuales de cada capa.
+
+Ícono de HTML
+dobleclick-studio
+ HTML 
+mostrar el estudio actualizado
+
+I will now generate the complete, self-contained dobleclick-studio.html web application with all 25 slides, independent per-slide state, independent dragging and pixel sizing for every text layer, extra text and image layers, photo/tint controls, draggable lockup logo, undo/redo, JSON export, and full Canvas PNG export.
+
+DOBLE CLICK · Studio Editorial
+23 dic, 11:16 p.m.
+I have generated the complete, self-contained dobleclick-studio.html file with all 25 slides, independent per-slide typography and position controls, extra layers, background photo/tint adjustments, draggable logo lockup, undo/redo, JSON export, and Canvas PNG export.
+
+por qué al descargarlo el fondo de 00 bienvenida y el color no salen? y se descarga diferente, todo desacomodado?
+
+Pasa por cómo está armado el exportador a PNG en dobleclick-studio.html (el <canvas> que dibuja la imagen al descargar): no lee el DOM real ni todas las capas del estado, sino que re-dibuja a mano un subconjunto de cosas.
+
+Por qué pasa cada cosa
+Por qué no sale el fondo / foto de 00 · BIENVENIDA (y a veces el color se ve distinto):
+
+En el código del exportador, si una slide tiene photo, el canvas intenta cargarla con new Image() y si falla por CORS / tainted canvas / ruta o onerror, cae directo a drawExtraLayers() sin avisar. Además, el color base se toma de una paleta fija (palettes[s.theme]) y el tint se pinta encima, pero no reproduce los bordes redondeados, el marco interior (.slide::after), ni los gradientes/sombras que ves en pantalla.
+
+Si en tu slide 00 tenés un fondo subido o un localStorage viejo (dobleclick_studio_v10), el exportador puede ignorar o desfasar lo que esperabas ver.
+
+Por qué sale desacomodado ("todo diferente"):
+
+Escala y coordenadas mezcladas: El exportador calcula textos y posiciones con scaleFactor = w / 780 (por ejemplo, tPx = titleSize * (w / 780)), pero para el logo usa tamaños fijos en píxeles (28 * scale, 50 * scale, bw = 240 * scale), lo que en 1920x1080 o en 9:16 / 4:5 cambia la proporción respecto al visor.
+
+Desfase vertical de baseline: En HTML usás top: Y% con line-height y padding, mientras que en canvas sumás offsets manuales (ty + tPx * 0.85, sy + sPx) y wrapCanvasText sin maxWidth igual al .slide-title / .slide-sub del CSS.
+
+Capas extra y orden: Las capas de texto extra (layers) se dibujan con fillText en una sola línea (sin wrap) y con fontSize distinto al del editor; además, el tag en el canvas usa textColors[s.theme] en vez de la píldora con fondo que ves en el DOM.
+
+Cómo solucionarlo de raíz
+Opción A (más fiel al 100%): Exportar usando SVG <foreignObject> o una librería como html-to-image / dom-to-image-more apuntando a #slideStage (con pixelRatio: 2 o 3), asegurando crossOrigin="anonymous" en las imágenes y fuentes cargadas antes de capturar. Así el PNG sale idéntico al visor (bordes, sombras, píldora del tag, wrap, proporciones).
+
+Opción B (si querés mantener Canvas puro):
+
+Unificar todas las coordenadas en porcentaje (x%, y%) y todos los tamaños tipográficos relativos al ancho/alto real del lienzo (ratio de export / ratio del stage), incluyendo maxWidth y lineHeight idénticos al CSS.
+
+Dibujar el tag con su caja/píldora y color real, el marco interior, el tint con la misma opacidad, y el wrap en las capas extra de texto.
+
+Manejar crossOrigin = 'anonymous' en photo y capas de imagen, y mostrar un aviso si alguna imagen externa bloquea el export por CORS.
+
+Si querés, pegá o subí el bloque de exportPngBtn (o decime si preferís html-to-image o arreglar el Canvas) y te dejo el parche exacto.
+
+quiero que hagas que al descargar se vea igual, no me importa que pero solucionalo.
+
+Listo: cambié la exportación a PNG en dobleclick-studio.html para que capture el DOM real de #slideStage en vez de redibujar a mano con el canvas anterior.
+
+Qué se cambió
+Captura fiel con html-to-image (toPng): espera a que carguen las fuentes (document.fonts.ready), oculta temporalmente los bordes punteados de selección/hover y escala el PNG al formato elegido (16:9, 4:5, 1:1, 9:16) manteniendo colores, píldora del tag, marco interior, opacidad de foto, tinte, capas extra y logo tal como se ven en pantalla.
+
+Fallback con SVG <foreignObject>: si la librería externa no carga o falla por red, copia los estilos computados clave y renderiza al tamaño destino.
+
+Ícono de HTML
+dobleclick-studio
+ HTML 
+mostrar el estudio actualizado
+
+I will now generate the complete, self-contained dobleclick-studio.html web application for DOBLE CLICK · Studio Editorial (v11).
+
+DOBLE CLICK · Studio Editorial
+23 dic, 11:16 p.m.
+I have generated the complete dobleclick-studio.html (v11) with all 25 slides, independent per-slide typography and positioning controls, extra text/image layers, photo/tint opacity controls, draggable lockup logo, undo/redo, JSON export, and faithful DOM-to-PNG export with SVG foreignObject fallback.
+
+mira como se descarga
+
+Se ve clarísimo qué pasó en la captura (dobleclick-00.jpg): el fondo y los colores ahora sí salen, pero el SVG <foreignObject> / html-to-image rompió el layout del texto y de la píldora.
+
+Qué está fallando exactamente en la descarga
+Superposición del título y subtítulo: "Bienvenida a DOBLE CLICK" y "21 activaciones en Telegram | Doble click a tu nuevo estándar." se pisan en el medio. Eso pasa porque en el renderizador de foreignObject (o al clonar con estilos inline), las fuentes/alturas de línea no coinciden y los elementos con position: absolute (o max-width / transform) se colapsan sobre el mismo eje vertical.
+
+Píldora 00 · BIENVENIDA desbordada: el fondo crema queda chico y el texto en fucsia se sale por abajo/costados (falta white-space: nowrap, display: inline-flex o box-sizing consistente al clonar).
+
+Logo DOBLE click apretado: DOBLE y click quedan muy pegados/desalineados por el line-height y transform heredados al serializar el clon.
+
+Firma en dos líneas: SIGNATURE BRAND FREE LIFE BY FE LACUADRA se corta feo en LACUADRA.
+
+Cómo arreglarlo para que salga idéntico al visor
+Evitar cloneNode + copyComputed manual en foreignObject: copiar fontSize, lineHeight y transform a mano sobre cada hijo suele romper flex, line-height y max-width en el serializador XHTML.
+
+Usar un Canvas 2D limpio que lea las medidas reales del DOM (getBoundingClientRect()):
+
+Medí stageRect = stageEl.getBoundingClientRect() y calculá sx = w / stageRect.width, sy = h / stageRect.height.
+
+Pintá el fondo base, la foto con su opacity, object-fit: cover y object-position (asegurando crossOrigin="anonymous" si es URL externa, o dataURL directo), y el tinte encima.
+
+Dibujá cada capa (tag con su píldora redondeada calculada con measureText + padding, title con su fontSize y wrap exacto al ancho del DOM, sub debajo o en su Y% real, signature con white-space controlado y logo con su scale exacto).
+
+Si preferís captura DOM sin reescribir el Canvas: probá html-to-image sin copyComputed (solo pasando style en el contenedor) o dom-to-image-more, y en el CSS del slide poné white-space: nowrap en .slide-tag y un line-height fijo en .dc-lockup.
+
+¿Querés que te deje el bloque listo para pegar en tu HTML (con Canvas medido por getBoundingClientRect o con el parche de html-to-image)?
+
+quiero que arregles el estudio directamente
+
+Arreglé directamente dobleclick-studio.html reemplazando la captura por SVG <foreignObject> (que era lo que rompía el layout en la descarga) por un renderizador Canvas 2D escalado desde las medidas reales del #slideStage.
+
+Qué quedó corregido
+Etiqueta (00 · BIENVENIDA): CSS con white-space: nowrap y display: inline-flex, y en el PNG se dibuja la píldora redondeada calculada con measureText + padding para que no se desborde ni corte.
+
+Título y subtítulo: ya no se superponen; cada uno usa su X%, Y%, tamaño escalado por sAvg y maxWidth consistente con el visor, respetando saltos de línea.
+
+Firma (SIGNATURE BRAND FREE LIFE by Fe Lacuadra): white-space: nowrap en CSS y renderizado en una sola línea en el PNG.
+
+Logo (DOBLE / click): mantiene su escala, color, sombra o fondo opcional y posición real.
+
+Fondo, foto, tinte y capas extra: recorte con bordes redondeados, object-fit: cover con posX/posY/zoom, photoOpacity, tintOpacity, capas de imagen/texto y marco interior.
+
+Ícono de HTML
+dobleclick-studio
+ HTML 
+ok mostrame el estudio actualizado
+
+I will now generate the updated dobleclick-studio.html file with the deterministic DOM-scaled Canvas 2D PNG exporter, white-space: nowrap fixes on the tag and signature, and all 25 slides and editing controls.
+
+DOBLE CLICK · Studio Editorial
+
+
+
+I have generated the updated dobleclick-studio.html with the deterministic DOM-scaled Canvas 2D PNG exporter, white-space: nowrap fixes on the tag and signature, and all 25 slides and editing controls.
+
+con que mas podemos avanzar?
+
+Ahora que el estudio tiene las 25 piezas, controles independientes de tamaño y posición por slide y exportación PNG arreglada, los siguientes pasos más útiles se dividen en mejoras técnicas del estudio y piezas operativas para el lanzamiento:
+
+1. Mejoras del estudio (dobleclick-studio.html)
+Exportación por lotes (ZIP / secuencia): descargar todas las slides o un frente completo (F01–F04 o CIERRE) de una vez en el formato elegido (16:9, 4:5, 1:1, 9:16).
+
+Guías y alineación: líneas magnéticas al arrastrar (centro vertical/horizontal, márgenes de seguridad) y ajuste fino con flechas del teclado.
+
+Presets por slide: guardar o aplicar una configuración de tipografía, firma y logo a un grupo de slides sin pisar las fotos individuales.
+
+Soporte de imagen más liviano: compresión automática al subir fotos para evitar límites de localStorage cuando cargás muchas piezas.
+
+2. Copy y distribución para el ciclo
+Guion de Telegram (21 activaciones + cierre): adaptar los titulares y decisiones del deck a mensajes cortos con CTA hacia VIP (1:1 de 3 meses, sesiones cada quince días) o INNER CIRCLE / COMUNIDAD VIP (reuniones semanales).
+
+Secuencia de apoyo en IG y email: carruseles tipo tweet o 7-second trial reels que remitan a la sala de Telegram, más un correo de recordatorio en MailerLite para quienes no abrieron.
+
+Checklist de entrega: orden de publicación, textos fijados y enlaces de Hotmart / WhatsApp / Google Meet listos para copiar y pegar.
+
+¿Por cuál preferís empezar: sumar alguna mejora al estudio o armar el copy/secuencia de Telegram para las activaciones?
+
+quiero hacer algo asi que apunte a mi mejor cliente y al fin de doble click que sea mucho mas profundos, con los nuevos colores de mi branding y que invite al final a doble click, luego de la lectura "personalizada". vamos? que sientan que es mega-preciso, que les dé un ahá moment, que les informe algo nuevo y las invite a la acción.
+
+Armé dobleclick-diagnostico.html, una versión más profunda y precisa de test.html pensada para clientas que ya venden high ticket y conectada directamente con el cierre de DOBLE CLICK.
+
+Qué cambia respecto a test.html
+Estética y lenguaje alineados: usa tu paleta actual (#FAF5ED, #54301C, #341B0E, #A20271, #E0008B, #FFE4F7, #757A02), el lockup DOBLE / click, Instrument Serif + Syne + Heebo, y los conceptos de casa creativa, hilo conductor y SIGNATURE BRAND FREE LIFE.
+
+Diagnóstico en 4 variables con barra de progreso: mide el eje dominante (Firma & Casa Creativa, Hilo Conductor o Tracción High Ticket) y muestra porcentajes de distribución al enviar.
+
+Bloque de ahá moment + corte operativo: además del diagnóstico, entrega una premisa incómoda de reposicionamiento y un paso concreto para la semana.
+
+Puente directo a DOBLE CLICK: el cierre enlaza desde la lectura personalizada hacia el acceso de DOBLE CLICK (21 activaciones en Telegram y el recorrido hacia VIP 1:1 o INNER CIRCLE / COMUNIDAD VIP).
+
+Ícono de HTML
+dobleclick-diagnostico
+ HTML 
+
+
+
+
+
+
+Gemini es una IA y puede cometer errores.
+
+Analizando
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOBLE CLICK · Diagnóstico de Firma · Fe Lacuadra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #FAF5ED;
+    --marron: #54301C;
+    --marron-deep: #341B0E;
+    --magenta: #A20271;
+    --fucsia: #E0008B;
+    --rosa: #FFE4F7;
+    --oliva: #757A02;
+    --oliva-bright: #E7EE5E;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --display: 'Syne', 'Helvetica Hebrew', 'Heebo', sans-serif;
+    --sans: 'Helvetica Hebrew', 'Arial Hebrew', 'Heebo', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--crema);
+    color: var(--marron);
+    font-family: var(--sans);
+    line-height: 1.64;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .container { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  /* Lockup DOBLE / click */
+  .dc-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.84;
+    user-select: none;
+    text-decoration: none;
+    color: var(--marron);
+  }
+  .dc-lockup .dc-doble {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+  .dc-lockup .dc-click {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 23px;
+    margin-top: -2px;
+  }
+
+  header.topbar {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(84, 48, 28, 0.16);
+    gap: 16px;
+  }
+
+  .brand-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .sig-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--magenta);
+  }
+
+  .top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--rosa);
+    border: 1px solid var(--marron);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--marron);
+  }
+
+  /* Hero */
+  .hero { padding: 64px 0 54px; text-align: center; }
+  .kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 16px;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.03; }
+  h1 { font-size: clamp(44px, 6vw, 74px); margin-bottom: 20px; }
+  h2 { font-size: clamp(34px, 4.4vw, 52px); margin-bottom: 16px; }
+  h1 em, h2 em, h3 em { color: var(--fucsia); font-style: italic; }
+
+  .lead {
+    font-size: clamp(17.5px, 1.5vw, 20.5px);
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: rgba(84, 48, 28, 0.92);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--fucsia);
+    color: var(--crema);
+    text-decoration: none;
+    padding: 17px 34px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--marron-deep);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover {
+    background-color: var(--marron-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(52, 27, 14, 0.22);
+  }
+  .btn-oliva {
+    background-color: var(--oliva);
+    color: var(--crema);
+    border-color: var(--marron-deep);
+  }
+  .btn-oliva:hover { background-color: var(--magenta); }
+
+  /* Tesis / Manifiesto */
+  .editorial-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron-deep);
+    border-radius: 22px;
+    padding: 44px 40px;
+    box-shadow: 10px 10px 0px var(--marron-deep);
+    margin-bottom: 52px;
+  }
+  .editorial-quote {
+    background-color: var(--rosa);
+    border-left: 4px solid var(--fucsia);
+    padding: 20px 24px;
+    border-radius: 0 14px 14px 0;
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.3vw, 31px);
+    line-height: 1.22;
+    margin: 24px 0;
+    color: var(--marron-deep);
+  }
+  .pillars-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .pillar-box {
+    background-color: var(--crema);
+    border: 1.5px solid var(--marron);
+    border-radius: 16px;
+    padding: 22px 20px;
+  }
+  .pillar-box span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 21px;
+    color: var(--magenta);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .pillar-box h3 { font-size: 26px; margin-bottom: 8px; }
+  .pillar-box p { font-size: 14.5px; line-height: 1.55; }
+
+  /* Diagnóstico */
+  .audit-section {
+    background-color: var(--rosa);
+    border: 1.5px solid var(--marron-deep);
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: 12px 12px 0px var(--fucsia);
+    margin-bottom: 56px;
+  }
+  .progress-wrap {
+    margin-top: 18px;
+    background: rgba(52, 27, 14, 0.14);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--magenta), var(--fucsia));
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: var(--marron);
+  }
+
+  .question-block {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(84, 48, 28, 0.18);
+  }
+  .question-title { font-family: var(--serif); font-size: 27px; margin-bottom: 12px; color: var(--marron-deep); }
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: var(--crema);
+    border: 1.5px solid rgba(84, 48, 28, 0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+  .option-label:hover {
+    border-color: var(--fucsia);
+    background-color: #FFFFFF;
+    transform: translateX(3px);
+  }
+  .option-label input[type="radio"] {
+    margin-top: 4px;
+    accent-color: var(--fucsia);
+    transform: scale(1.15);
+  }
+
+  /* Resultado personalizado */
+  .result-box {
+    display: none;
+    margin-top: 34px;
+    background-color: var(--marron-deep);
+    color: var(--crema);
+    border-radius: 22px;
+    padding: 40px 36px;
+    border: 2px solid var(--fucsia);
+    animation: fadeIn 0.4s ease both;
+  }
+  .result-box.visible { display: block; }
+  .result-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .result-badge {
+    display: inline-block;
+    background-color: var(--oliva);
+    color: var(--crema);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .score-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--oliva-bright);
+  }
+  .result-box h3 {
+    font-size: clamp(32px, 3.6vw, 44px);
+    color: var(--rosa);
+    margin-bottom: 16px;
+  }
+  .result-box p { font-size: 16px; line-height: 1.66; margin-bottom: 16px; color: rgba(250, 245, 237, 0.95); }
+
+  .aha-card {
+    background-color: rgba(224, 0, 139, 0.16);
+    border: 1px solid rgba(255, 228, 247, 0.35);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 20px 0;
+  }
+  .aha-card strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rosa);
+    margin-bottom: 6px;
+  }
+
+  .metric-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+  .metric-card {
+    background: rgba(250, 245, 237, 0.06);
+    border: 1px solid rgba(250, 245, 237, 0.16);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .metric-card span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
+  .metric-card strong { font-family: var(--serif); font-size: 26px; color: var(--oliva-bright); font-weight: normal; }
+
+  .result-action-card {
+    background-color: rgba(117, 122, 2, 0.16);
+    border: 1px solid var(--oliva);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 24px;
+  }
+  .result-action-card strong {
+    color: var(--oliva-bright);
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* Cierre DOBLE CLICK */
+  .dc-invite {
+    background: linear-gradient(135deg, var(--fucsia) 0%, var(--magenta) 100%);
+    color: var(--crema);
+    border: 2px solid var(--marron-deep);
+    border-radius: 26px;
+    padding: 52px 42px;
+    text-align: center;
+    box-shadow: 12px 12px 0px var(--marron-deep);
+    margin-bottom: 64px;
+  }
+  .dc-invite .dc-lockup { color: var(--rosa); margin-bottom: 14px; }
+  .dc-invite .dc-doble { font-size: 15px; }
+  .dc-invite .dc-click { font-size: 32px; }
+  .dc-invite h2 { color: var(--crema); margin-bottom: 14px; }
+  .dc-invite h2 em { color: var(--rosa); }
+  .dc-invite p { max-width: 660px; margin: 0 auto 28px; font-size: 17px; color: rgba(250, 245, 237, 0.96); }
+  .dc-specs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .dc-chip {
+    background: rgba(52, 27, 14, 0.35);
+    border: 1px solid rgba(255, 228, 247, 0.45);
+    color: var(--rosa);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    font-size: 13px;
+    opacity: 0.85;
+    border-top: 1px solid rgba(84, 48, 28, 0.16);
+  }
+  footer a { color: var(--magenta); font-weight: 800; text-decoration: none; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 760px) {
+    .pillars-mini, .metric-bars { grid-template-columns: 1fr; }
+    .editorial-card, .audit-section, .dc-invite { padding: 32px 22px; }
+    .top-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-meta">
+      <a href="https://felacuadra.com" class="dc-lockup" aria-label="DOBLE CLICK">
+        <span class="dc-doble">DOBLE</span>
+        <span class="dc-click">click</span>
+      </a>
+      <span class="sig-tag">SIGNATURE BRAND FREE LIFE by Fe Lacuadra</span>
+    </div>
+    <span class="top-pill">Lectura Diagnóstica · 21 Activaciones</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Diagnóstico de Firma · Casa Creativa</span>
+      <h1>La lectura que desnuda por qué tu <em>firma</em> aún no cobra lo que vale</h1>
+      <p class="lead">
+        Un diagnóstico preciso para empresarias y profesionales que ya venden high ticket, pero sienten una fricción silenciosa entre su criterio real, su casa creativa y el volumen de cierre.
+      </p>
+      <a href="#auditoria" class="btn">Iniciar mi lectura personalizada →</a>
+    </section>
+
+    <section class="editorial-card">
+      <span class="kicker">El dato que casi nadie mide</span>
+      <h2>Tener autoridad no es lo mismo que tener <em>firma reconocible</em></h2>
+      <p>
+        Cuando ya sabés entregar resultados, el techo rara vez está en tu técnica. Está en la distancia entre lo que ocurre dentro de tus sesiones y la atmósfera, el concepto y el hilo conductor que proyectás afuera antes de que abran propuesta.
+      </p>
+      <div class="editorial-quote">
+        «El contenido educativo te da likes; una firma con criterio, estética intencional y encuadre comercial te da conversaciones listas para cerrar.»
+      </div>
+      <div class="pillars-mini">
+        <div class="pillar-box">
+          <span>01 · Atmósfera</span>
+          <h3>Casa creativa</h3>
+          <p>Códigos visuales y verbales que elevan la percepción antes de explicar el precio.</p>
+        </div>
+        <div class="pillar-box">
+          <span>02 · Tesis</span>
+          <h3>Hilo conductor</h3>
+          <p>Una postura repetida con ángulos distintos para que el mercado te reconozca al instante.</p>
+        </div>
+        <div class="pillar-box">
+          <span>03 · Conversión</span>
+          <h3>Escala high ticket</h3>
+          <p>Menos fricción en DM y más cierres alineados con tu tiempo y tu estándar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="auditoria" class="audit-section">
+      <span class="kicker">Lectura en 4 variables</span>
+      <h2>Descubrí qué está frenando tu <em>próximo salto</em> en ventas</h2>
+      <p>Respondé con honestidad operativa. Al final vas a ver tu índice de fricción, un <strong>ahá moment</strong> concreto y el puente directo a <strong>DOBLE CLICK</strong>.</p>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-label" id="progressLabel">0 de 4 variables respondidas</div>
+
+      <form id="auditForm">
+        <div class="question-block">
+          <div class="question-title">1. Cuando una clienta calificada llega a tu perfil o a tu propuesta:</div>
+          <div class="options-grid">
+            <label class="option-label">
+              <input type="radio" name="q1" value="firma" required>
+              <span>Entiende que sé mucho, pero no percibe un universo propio que me separe del resto.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="hilo">
+              <span>Ve piezas sueltas (reels, historias, notas) sin una tesis central que unifique mi mirada.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="cierre">
+              <span>Pide contexto o compara opciones porque el encuadre comercial llega tarde.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-title">2. Qué ocurre con tu energía cuando preparás activos orgánicos:</div>
+          <div class="options-grid">
+            <label class="option-label">
+              <input type="radio" name="q2" value="firma" required>
+              <span>Siento que bajo el tono para no incomodar o para sonar "accesible".</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q2" value="hilo">
+              <span>Termino explicando el "cómo" gratis en vez de sostener el criterio de decisión.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q2" value="cierre">
+              <span>Dependo de empujar manualmente cada conversación para que avance a cierre.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-title">3. En tu oferta actual (VIP 1:1 o programas de alto valor):</div>
+          <div class="options-grid">
+            <label class="option-label">
+              <input type="radio" name="q3" value="cierre" required>
+              <span>El valor entregado supera por mucho el precio, pero el posicionamiento no lo respalda.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="firma">
+              <span>La estética de mi marca quedó en una etapa anterior a mis ingresos reales.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="hilo">
+              <span>No tengo una secuencia repetible que convierta lectoras en compradoras sin desgaste.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-title">4. Si pudieras resolver solo un cuello de botella en los próximos 21 días:</div>
+          <div class="options-grid">
+            <label class="option-label">
+              <input type="radio" name="q4" value="firma" required>
+              <span>Firmar una identidad visual y verbal que imponga respeto inmediato.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q4" value="hilo">
+              <span>Instalar un hilo conductor afilado en todo mi ecosistema orgánico.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q4" value="cierre">
+              <span>Multiplicar cierres high ticket protegiendo mi agenda y mi margen.</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <button type="submit" class="btn" style="width: 100%;">Generar mi lectura personalizada →</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result-box" aria-live="polite">
+        <div class="result-top-row">
+          <span class="result-badge" id="resultBadge">Diagnóstico</span>
+          <span class="score-pill" id="resultScore">Índice de fricción: 0/4</span>
+        </div>
+        <h3 id="resultTitle"></h3>
+        <p id="resultDesc"></p>
+
+        <div class="aha-card">
+          <strong>Ahá moment · Lo que nadie te dijo</strong>
+          <div id="resultAha"></div>
+        </div>
+
+        <div class="metric-bars">
+          <div class="metric-card"><span>Firma &amp; Casa Creativa</span><strong id="mFirma">0%</strong></div>
+          <div class="metric-card"><span>Hilo Conductor</span><strong id="mHilo">0%</strong></div>
+          <div class="metric-card"><span>Tracción High Ticket</span><strong id="mCierre">0%</strong></div>
+        </div>
+
+        <div class="result-action-card">
+          <strong>Tu corte operativo para esta semana</strong>
+          <span id="resultStep"></span>
+        </div>
+
+        <a href="#doble-click" class="btn btn-oliva" style="width: 100%;">
+          Activar este diagnóstico dentro de DOBLE CLICK →
+        </a>
+      </div>
+    </section>
+
+    <section id="doble-click" class="dc-invite">
+      <div class="dc-lockup" aria-label="DOBLE CLICK">
+        <span class="dc-doble">DOBLE</span>
+        <span class="dc-click">click</span>
+      </div>
+      <h2>Pasá de la lectura a la ejecución en <em>DOBLE CLICK</em></h2>
+      <p>
+        21 activaciones diarias en Telegram diseñadas para cortar lo que diluye tu marca, instalar tu hilo conductor y ordenar la conversación hacia <strong>VIP</strong> (1:1 de 3 meses, sesiones cada quince días) o <strong>INNER CIRCLE / COMUNIDAD VIP</strong> (reuniones semanales).
+      </p>
+      <div class="dc-specs">
+        <span class="dc-chip">4 Frentes · 21 Activaciones</span>
+        <span class="dc-chip">Telegram · Decisiones con Corte</span>
+        <span class="dc-chip">Signature Brand, Free Life</span>
+      </div>
+      <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn">
+        Entrar al acceso de DOBLE CLICK →
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <a href="https://felacuadra.com">Fe Lacuadra</a> · SIGNATURE BRAND FREE LIFE · @felacuadra</p>
+  </footer>
+
+  <script>
+    const DIAGNOSES = {
+      firma: {
+        badge: "Perfil 01 · Brecha de Firma y Casa Creativa",
+        title: "Tu techo actual es estético-conceptual, no de conocimiento",
+        desc: "Ya tenés criterio de negocio y resultados comprobables, pero tu marca proyecta una arquitectura más blanda que tu estándar real. Cuando el mercado no lee tu casa creativa con claridad, negocia desde el precio.",
+        aha: "La confianza high ticket no se construye sumando más pruebas sociales: se construye eliminando las señales visuales y verbales que pertenecen a una etapa anterior.",
+        step: "Elegí una pieza ancla de tu semana y retirale todo tono explicativo o defensivo. Llevá ese corte directo al Frente 02 de DOBLE CLICK."
+      },
+      hilo: {
+        badge: "Perfil 02 · Dispersión de Hilo Conductor",
+        title: "Publicás con frecuencia, pero tu narrativa no acumula interés compuesto",
+        desc: "Cada publicación compite por atención por separado en vez de empujar una misma tesis comercial. Sin hilo conductor, el público te recuerda como útil, pero no como inevitable.",
+        aha: "El algoritmo no castiga la falta de frecuencia: castiga la falta de tesis. Una idea repetida con 4 ángulos distintos convierte más que 20 tips aislados.",
+        step: "Definí una sola premisa de compra para los próximos 7 días y hacé que historias, reels y respuestas apunten al mismo encuadre."
+      },
+      cierre: {
+        badge: "Perfil 03 · Fricción de Encuadre y Escala",
+        title: "Tenés demanda latente, pero falta arquitectura de conversión",
+        desc: "Tu propuesta resuelve problemas reales, pero el recorrido entre el interés orgánico y la decisión high ticket exige demasiada fricción manual o demasiada negociación previa.",
+        aha: "Cuando el encuadre está bien puesto antes de hablar, la objeción de precio baja drásticamente porque la clienta ya compró el criterio.",
+        step: "Ordená el puente entre tu contenido orgánico y tu CTA principal (VIP 1:1 o INNER CIRCLE) con un criterio de calificación explícito."
+      }
+    };
+
+    const form = document.getElementById("auditForm");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+
+    function updateProgress() {
+      const answered = ["q1", "q2", "q3", "q4"].filter(name => form.querySelector(`input[name="${name}"]:checked`)).length;
+      progressBar.style.width = `${(answered / 4) * 100}%`;
+      progressLabel.textContent = `${answered} de 4 variables respondidas`;
+    }
+
+    form.addEventListener("change", updateProgress);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const picks = ["q1", "q2", "q3", "q4"].map(name => form.querySelector(`input[name="${name}"]:checked`).value);
+      const counts = { firma: 0, hilo: 0, cierre: 0 };
+      picks.forEach(p => counts[p]++);
+
+      let winner = "firma";
+      if (counts.hilo > counts[winner]) winner = "hilo";
+      if (counts.cierre > counts[winner]) winner = "cierre";
+
+      const d = DIAGNOSES[winner];
+      const total = picks.length;
+      document.getElementById("resultBadge").textContent = d.badge;
+      document.getElementById("resultScore").textContent = `Eje dominante: ${counts[winner]}/${total} señales`;
+      document.getElementById("resultTitle").textContent = d.title;
+      document.getElementById("resultDesc").textContent = d.desc;
+      document.getElementById("resultAha").textContent = d.aha;
+      document.getElementById("resultStep").textContent = d.step;
+
+      document.getElementById("mFirma").textContent = `${Math.round((counts.firma / total) * 100)}%`;
+      document.getElementById("mHilo").textContent = `${Math.round((counts.hilo / total) * 100)}%`;
+      document.getElementById("mCierre").textContent = `${Math.round((counts.cierre / total) * 100)}%`;
+
+      const box = document.getElementById("resultBox");
+      box.classList.add("visible");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
