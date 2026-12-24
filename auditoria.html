@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lectura · Fe Lacuadra</title>
+<title>Consultoría en 4 jugadas · Fe Lacuadra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
     --rosa: #FFE4F7;
     --oliva: #757A02;
     --oliva-bright: #E7EE5E;
+    --borde: rgba(84, 48, 28, 0.16);
     --serif: 'Instrument Serif', Georgia, serif;
     --display: 'Syne', 'Helvetica Hebrew', 'Heebo', sans-serif;
     --sans: 'Helvetica Hebrew', 'Arial Hebrew', 'Heebo', sans-serif;
@@ -32,187 +33,318 @@
     line-height: 1.72;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    position: relative;
   }
 
-  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  /* Halo editorial vivo + movimiento de fondo */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 16% 18%, rgba(224, 0, 139, 0.11), transparent 40%),
+      radial-gradient(circle at 86% 24%, rgba(117, 122, 2, 0.1), transparent 44%),
+      radial-gradient(circle at 58% 90%, rgba(162, 2, 113, 0.08), transparent 48%);
+    animation: driftBg 16s ease-in-out infinite alternate;
+  }
 
+  @keyframes driftBg {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-3%, 2.5%, 0) scale(1.06); }
+  }
+
+  /* Barra de progreso */
+  .scroll-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 50;
+    background: rgba(52, 27, 14, 0.08);
+  }
+  .scroll-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--magenta), var(--fucsia), var(--oliva));
+    transition: width 0.12s linear;
+  }
+
+  .container { max-width: 790px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
   header.topbar {
-    max-width: 780px;
+    max-width: 790px;
     margin: 0 auto;
     padding: 24px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.14);
+    border-bottom: 1px solid var(--borde);
   }
 
   .brand {
     font-family: var(--serif);
-    font-size: 28px;
-    color: var(--marron);
+    font-size: 31px;
+    color: var(--marron-deep);
     text-decoration: none;
+    letter-spacing: -0.01em;
   }
   .brand em { color: var(--fucsia); font-style: italic; }
 
-  .topbar-note {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+  .topbar-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--magenta);
+    background: rgba(255, 228, 247, 0.78);
+    border: 1px solid rgba(162, 2, 113, 0.25);
+    padding: 6px 13px;
+    border-radius: 999px;
+    animation: pulseSoft 3.8s ease-in-out infinite;
   }
 
-  .hero {
-    padding: 68px 0 54px;
+  @keyframes pulseSoft {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(224, 0, 139, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(224, 0, 139, 0.08); }
   }
 
-  h1, h2, h3 {
-    font-family: var(--serif);
-    font-weight: normal;
-    line-height: 1.04;
+  /* Revelado suave */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Hero */
+  .hero { padding: 74px 0 54px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--marron);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--fucsia);
+    box-shadow: 0 0 0 5px rgba(224, 0, 139, 0.18);
+    animation: dotBeat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes dotBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.02; }
 
   h1 {
-    font-size: clamp(42px, 6vw, 66px);
-    margin-bottom: 22px;
+    font-size: clamp(46px, 6.4vw, 76px);
+    margin-bottom: 24px;
     color: var(--marron-deep);
   }
   h1 em, h2 em, h3 em { color: var(--fucsia); font-style: italic; }
 
   .lead {
-    font-size: clamp(18px, 1.5vw, 21px);
-    color: rgba(84, 48, 28, 0.92);
-    max-width: 640px;
-    margin-bottom: 32px;
+    font-size: clamp(18.5px, 1.55vw, 22px);
+    color: rgba(84, 48, 28, 0.95);
+    max-width: 660px;
+    margin-bottom: 34px;
   }
 
   .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--fucsia);
+    gap: 10px;
+    background-color: var(--marron-deep);
     color: var(--crema);
     text-decoration: none;
-    padding: 17px 32px;
+    padding: 18px 36px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    border: 1.5px solid var(--marron-deep);
+    border: 1px solid var(--marron-deep);
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
   }
-  .btn:hover { background-color: var(--marron-deep); transform: translateY(-2px); }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+  }
+  .btn:hover::after { transform: translateX(120%); }
+  .btn:hover {
+    background-color: var(--fucsia);
+    border-color: var(--fucsia);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(52, 27, 14, 0.22);
+  }
+  .btn .arrow { transition: transform 0.25s ease; }
+  .btn:hover .arrow { transform: translateX(5px); }
 
+  /* Caja de consultoría */
   .audit {
-    background-color: var(--rosa);
-    border: 1.5px solid var(--marron-deep);
-    border-radius: 24px;
-    padding: 44px 36px;
-    box-shadow: 10px 10px 0px var(--marron-deep);
-    margin-bottom: 56px;
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--rosa) 100%);
+    border: 1px solid rgba(52, 27, 14, 0.24);
+    border-radius: 30px;
+    padding: 50px 42px;
+    box-shadow: 0 28px 68px rgba(52, 27, 14, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    margin-bottom: 62px;
   }
 
-  .audit-sub {
-    font-size: 16px;
-    color: rgba(84, 48, 28, 0.9);
-    margin-bottom: 28px;
+  .audit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .audit-sub { font-size: 17px; color: var(--marron-deep); max-width: 550px; }
+
+  .counter-chip {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--marron-deep);
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    padding: 7px 14px;
+    border-radius: 999px;
   }
 
   .q {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(84, 48, 28, 0.15);
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(84, 48, 28, 0.12);
   }
+  .q:first-of-type { border-top: none; margin-top: 18px; padding-top: 8px; }
 
-  .q-title {
-    font-family: var(--serif);
-    font-size: 27px;
-    color: var(--marron-deep);
-    margin-bottom: 12px;
-  }
-
+  .q-title { font-family: var(--serif); font-size: 29px; color: var(--marron-deep); margin-bottom: 14px; }
   .opts { display: grid; gap: 10px; }
 
   .opt {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    background-color: var(--crema);
-    border: 1.5px solid rgba(84, 48, 28, 0.22);
-    border-radius: 14px;
-    padding: 15px 17px;
+    gap: 13px;
+    background-color: rgba(250, 245, 237, 0.94);
+    border: 1px solid rgba(84, 48, 28, 0.2);
+    border-radius: 16px;
+    padding: 16px 18px;
     cursor: pointer;
     font-size: 15.5px;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
+    color: var(--marron-deep);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .opt:hover { border-color: var(--fucsia); background-color: #FFFFFF; }
-  .opt input { margin-top: 4px; accent-color: var(--fucsia); transform: scale(1.15); }
+  .opt:hover {
+    border-color: var(--magenta);
+    background-color: #FFFFFF;
+    transform: translateX(5px);
+    box-shadow: 0 10px 22px rgba(52, 27, 14, 0.07);
+  }
+  .opt.is-picked {
+    border-color: var(--fucsia);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(224, 0, 139, 0.18);
+  }
+  .opt input { margin-top: 4px; accent-color: var(--fucsia); transform: scale(1.15); flex-shrink: 0; }
 
+  /* Resultado tipo consultoría privada */
   .result {
     display: none;
-    margin-top: 38px;
-    background-color: var(--marron-deep);
+    margin-top: 42px;
+    background: linear-gradient(160deg, var(--marron-deep) 0%, #221008 100%);
     color: var(--crema);
-    border-radius: 22px;
-    padding: 42px 36px;
-    border: 2px solid var(--fucsia);
-    animation: fadeIn 0.45s ease both;
+    border-radius: 26px;
+    padding: 48px 40px;
+    border: 1px solid rgba(255, 228, 247, 0.24);
+    box-shadow: 0 30px 76px rgba(23, 15, 11, 0.38);
+    animation: panelIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .result.visible { display: block; }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
   .result-tag {
     display: inline-block;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--oliva-bright);
     margin-bottom: 14px;
   }
 
-  .result h2 {
-    font-size: clamp(32px, 4vw, 46px);
-    color: var(--rosa);
-    margin-bottom: 22px;
-  }
-
-  .result p {
-    font-size: 16.5px;
-    line-height: 1.78;
-    color: rgba(250, 245, 237, 0.94);
-    margin-bottom: 18px;
-  }
+  .result h2 { font-size: clamp(34px, 4.3vw, 52px); color: var(--rosa); margin-bottom: 24px; }
+  .result p { font-size: 17px; line-height: 1.84; color: rgba(250, 245, 237, 0.95); margin-bottom: 18px; }
 
   .aha-box {
-    background-color: rgba(255, 228, 247, 0.08);
+    background: linear-gradient(135deg, rgba(224, 0, 139, 0.18) 0%, rgba(255, 228, 247, 0.06) 100%);
     border-left: 3px solid var(--fucsia);
-    border-radius: 0 14px 14px 0;
-    padding: 22px 24px;
-    margin: 26px 0;
+    border-radius: 0 18px 18px 0;
+    padding: 26px 28px;
+    margin: 28px 0;
   }
 
   .aha-label {
     display: block;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--rosa);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
-  .aha-box p { margin-bottom: 12px; color: var(--crema); }
+  .aha-box p { margin-bottom: 13px; color: var(--crema); }
   .aha-box p:last-child { margin-bottom: 0; }
 
   .result-closing {
-    padding-top: 22px;
-    margin-top: 24px;
+    padding-top: 28px;
+    margin-top: 28px;
     border-top: 1px solid rgba(250, 245, 237, 0.16);
   }
 
-  .result-closing p { color: var(--rosa); font-size: 17px; margin-bottom: 22px; }
+  .closing-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--oliva-bright);
+    margin-bottom: 10px;
+  }
+
+  .result-closing p { color: var(--rosa); font-size: 16.5px; margin-bottom: 16px; }
+  .result-closing p:last-of-type { margin-bottom: 24px; }
 
   .btn-light {
     background-color: var(--rosa);
@@ -220,132 +352,187 @@
     border-color: var(--rosa);
     width: 100%;
   }
-  .btn-light:hover { background-color: var(--oliva-bright); border-color: var(--oliva-bright); }
-
-  footer {
-    text-align: center;
-    padding: 34px 24px 52px;
-    font-size: 13px;
-    opacity: 0.8;
+  .btn-light:hover {
+    background-color: var(--oliva-bright);
+    border-color: var(--oliva-bright);
+    color: var(--marron-deep);
   }
-  footer a { color: var(--magenta); text-decoration: none; font-weight: 700; }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* Footer */
+  footer.site-footer {
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    border-top: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 13px;
+    color: rgba(84, 48, 28, 0.86);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 25px;
+    color: var(--marron-deep);
+    text-decoration: none;
+  }
+  .footer-brand em { color: var(--fucsia); font-style: italic; }
+
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a, .footer-bottom a {
+    color: var(--magenta);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .footer-links a:hover, .footer-bottom a:hover { text-decoration: underline; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before, .topbar-pill, .eyebrow::before, .reveal, .btn, .opt, .result {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   @media (max-width: 680px) {
-    .audit, .result { padding: 30px 22px; }
-    .topbar-note { display: none; }
+    .audit, .result { padding: 32px 22px; border-radius: 22px; }
+    .topbar-pill { display: none; }
+    .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
 
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill" id="scrollFill"></div>
+  </div>
+
   <header class="topbar">
     <a href="https://felacuadra.com" class="brand">Fe <em>Lacuadra</em></a>
-    <span class="topbar-note">Lectura privada</span>
+    <span class="topbar-pill">Mesa de consultoría</span>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>Lo que pasa en tu negocio <em>cuando nadie está mirando</em></h1>
+    <section class="hero reveal">
+      <span class="eyebrow">Auditoría express · Sin teatro</span>
+      <h1>Sentate un segundo: esto te ahorra <em>años de remarla</em></h1>
       <p class="lead">
-        Cuatro preguntas simples para detectar por qué, aun sabiendo hacer muy bien lo que hacés, a veces sentís que el mercado te lee un escalón abajo.
+        Imaginá que cerramos la puerta y estamos vos y yo en consultoría. Cuatro preguntas afiladas para ver por qué, aun amando tu trabajo y vendiendo bien, el teléfono te sigue pidiendo demasiado oxígeno.
       </p>
-      <a href="#lectura" class="btn">Empezar mi lectura</a>
+      <a href="#lectura" class="btn">Empezar la charla <span class="arrow">→</span></a>
     </section>
 
-    <section id="lectura" class="audit">
-      <p class="audit-sub">Respondé como te sale en un día real, no como te gustaría responder.</p>
+    <section id="lectura" class="audit reveal">
+      <div class="audit-head">
+        <p class="audit-sub">Marcá lo que te pasa de verdad cuando nadie te está mirando. Nada de pose.</p>
+        <span class="counter-chip" id="pickedCounter">0 / 4 listas</span>
+      </div>
 
       <form id="quizForm">
         <div class="q">
-          <div class="q-title">1. Cuando te piden "un poco más de info" antes de cerrar:</div>
+          <div class="q-title">1. Cuando te piden "un poco más de info" antes de decidir:</div>
           <div class="opts">
             <label class="opt">
               <input type="radio" name="q1" value="criterio" required>
-              <span>Me da bronca, porque ya expliqué todo y sé que el resultado es buenísimo.</span>
+              <span>Me da bronca: ya está clarísimo lo que hago, pero siento que igual tengo que defender el precio.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q1" value="desgaste">
-              <span>Entro a explicar, ajustar y acomodar cosas que no debería estar acomodando.</span>
+              <span>Agarro el teléfono más de la cuenta para contestar rápido, acomodar cosas y que no se enfríe.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q1" value="distancia">
-              <span>Pienso que capaz no me mostré lo suficiente o que me faltó dar más contexto.</span>
+              <span>Me entra la duda de si me faltó mostrarme más en historias para que lleguen ya rendidas.</span>
             </label>
           </div>
         </div>
 
         <div class="q">
-          <div class="q-title">2. Después de entregar un trabajo que salió increíble:</div>
+          <div class="q-title">2. Un día normal en el que NO estás atendiendo clientas:</div>
           <div class="opts">
             <label class="opt">
               <input type="radio" name="q2" value="criterio" required>
-              <span>Siento que lo que pasa adentro de mi cabeza no se parece en nada a lo que se ve afuera.</span>
+              <span>Siento que lo que pasa adentro de mi cabeza vale bastante más que lo que se percibe afuera.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q2" value="desgaste">
-              <span>Me quedo agotada; siento que sostuve demasiado del proceso yo sola.</span>
+              <span>Igual termino chusmeando métricas, audios o borradores porque si suelto, siento que se frena.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q2" value="distancia">
-              <span>Me cuesta volver a hablar de lo mismo sin sentir que me repito.</span>
+              <span>Me cuesta abrir cámara o escribir sin sentir que estoy repitiendo el mismo disco rayado.</span>
             </label>
           </div>
         </div>
 
         <div class="q">
-          <div class="q-title">3. Cuando mirás otras cuentas de tu rubro que venden parecido a vos:</div>
+          <div class="q-title">3. Después de entregar algo que te salió espectacular:</div>
           <div class="opts">
             <label class="opt">
               <input type="radio" name="q3" value="criterio" required>
-              <span>Me irrita que ocupen un lugar que yo sé resolver con mucha más profundidad.</span>
+              <span>Me irrita ver a otras en mi rubro cobrando parecido o más con una propuesta mucho más floja.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q3" value="distancia">
-              <span>A veces dudo si el problema es que me falta estar más presente todos los días.</span>
+              <span>Pienso que el próximo salto pide más exposición, aunque ya me da pereza el circo de estar.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q3" value="desgaste">
-              <span>Me da pereza competir por atención cuando ya tengo trayectoria.</span>
+              <span>Me quedo drenada: el trabajo me encanta, pero el ida y vuelta previo me come el día.</span>
             </label>
           </div>
         </div>
 
         <div class="q">
-          <div class="q-title">4. Si hoy pudieras cambiar una sola cosa de tu rutina de ventas:</div>
+          <div class="q-title">4. Si hoy pudieras multiplicar ventas sin vivir colgada de la pantalla:</div>
           <div class="opts">
             <label class="opt">
               <input type="radio" name="q4" value="criterio" required>
-              <span>Que la gente entienda mi nivel antes de abrir el presupuesto.</span>
+              <span>Que entiendan mi nivel antes de abrir presupuesto y se termine el regateo educado.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q4" value="desgaste">
-              <span>Dejar de remarla tanto para que el cierre suceda.</span>
+              <span>Dejar el teléfono boca abajo horas enteras sabiendo que las ventas igual caminan.</span>
             </label>
             <label class="opt">
               <input type="radio" name="q4" value="distancia">
-              <span>No tener que justificar cada decisión como si estuviera rindiendo examen.</span>
+              <span>No actuar de vendedora ni justificar cada paso como si estuviera pidiendo permiso.</span>
             </label>
           </div>
         </div>
 
-        <div style="margin-top: 28px;">
-          <button type="submit" class="btn" style="width: 100%;">Leer lo que está pasando</button>
+        <div style="margin-top: 30px;">
+          <button type="submit" class="btn" style="width: 100%;">Decime qué estás viendo <span class="arrow">→</span></button>
         </div>
       </form>
 
       <div id="resultBox" class="result" aria-live="polite">
-        <span class="result-tag" id="rTag">Tu lectura</span>
+        <span class="result-tag" id="rTag">Devolución de consultoría</span>
         <h2 id="rTitle"></h2>
         <p id="rOpening"></p>
         <p id="rBody"></p>
 
         <div class="aha-box">
-          <span class="aha-label">Lo que nadie te suele decir</span>
+          <span class="aha-label">El golpe de lucidez</span>
           <p id="rAha1"></p>
           <p id="rAha2"></p>
         </div>
@@ -353,54 +540,89 @@
         <p id="rReality"></p>
 
         <div class="result-closing">
+          <span class="closing-kicker">Antes de tocar el botón</span>
+          <p id="rIntroLink"></p>
           <p id="rInvite"></p>
-          <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn btn-light">
-            Pasar por acá
+          <a href="https://felacuadra.com/dobleclick" class="btn btn-light">
+            Ver felacuadra.com/dobleclick <span class="arrow">→</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p><a href="https://felacuadra.com">Fe Lacuadra</a></p>
+  <footer class="site-footer reveal">
+    <div class="footer-top">
+      <a href="https://felacuadra.com" class="footer-brand">Fe <em>Lacuadra</em></a>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="https://felacuadra.com">Inicio</a>
+        <a href="https://felacuadra.com/dobleclick">DOBLE CLICK</a>
+        <a href="https://instagram.com/felacuadra" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fe Lacuadra · Todos los derechos reservados.</span>
+      <span><a href="mailto:hola@felacuadra.com">hola@felacuadra.com</a></span>
+    </div>
   </footer>
 
   <script>
     const READINGS = {
       criterio: {
-        tag: "Lectura 01",
-        title: "No te falta nivel. Te falta que dejen de leerte como opción.",
-        opening: "Te pasa algo muy específico: sabés exactamente qué hacés, ves los agujeros de tu rubro a kilómetros y, aun así, cuando llega el momento de cobrar, sentís que tenés que demostrar de nuevo que no sos improvisada.",
-        body: "Eso cansa más que trabajar. Porque cuando ya tenés experiencia real, el golpe no es que te digan que no: es que te traten como si estuvieras empezando o como si fueras intercambiable con otras dos personas que hacen 'algo parecido'.",
-        aha1: "La mayoría cree que el mercado compra mejor información o más pruebas. En realidad, cuando ya llegaste a cierto techo, el cerebro de quien compra busca un límite: señales de que no sos negociable, de que no estás disponible para cualquiera y de que tu mirada ya está cerrada.",
-        aha2: "Cada vez que bajás el tono para 'que se entienda mejor' o agregás aclaraciones para evitar que te cuestionen, estás borrando exactamente lo que justificaba el precio alto. No perdés ventas por faltarte argumentos; las perdés por dar demasiados.",
-        reality: "El cambio real no empieza cambiando de oferta ni publicando más. Empieza cuando dejás de traducir tu trabajo al idioma de la duda ajena y empezás a sostener una firma propia en lo que decís, en cómo te mostrás y en dónde ponés el corte.",
-        invite: "Si querés ver cómo bajar esto a decisiones concretas sin perder el ritmo de tu negocio, abrí el espacio donde estamos trabajando esto."
+        tag: "Lectura 01 · Techo de lectura",
+        title: "No te falta nivel. Te falta que dejen de tratarte como opción.",
+        opening: "Te lo digo sin rodeos: amás lo que hacés, ves los baches de tu rubro a dos cuadras y, aun así, cuando llega la hora de cobrar, sentís que tenés que volver a demostrar que no sos improvisada.",
+        body: "Eso cansa bastante más que laburar. Porque cuando ya tenés oficio real, el golpe no es que te digan que no: es que te hablen como si estuvieras arrancando o como si fueras intercambiable con cualquiera que haga algo parecido.",
+        aha1: "La mayoría cree que para vender más sin vivir en el celular hay que dar más pruebas, más historias o más respuestas rápidas. Mentira linda: cuando ya pasaste cierto umbral, el exceso de disponibilidad baja el precio percibido. Lo que no tiene fricción ni límite se lee barato.",
+        aha2: "Cada vez que bajás el tono para 'que no se asusten' o explicás de más para evitar objeciones, borrás exactamente la distancia que hace que una mujer compre sin discutir. No perdés ventas por falta de argumentos; las perdés por dar demasiadas explicaciones.",
+        reality: "Multiplicar ingresos sin perder tu vida no arranca sumando horas ni armando otro embudo agotador. Arranca cuando tu presencia deja de pedir permiso y filtra sola antes de que abras un chat.",
+        introLink: "Si tocás el botón de abajo, vas a entrar a la página de mi training: ahí te cuento sin vueltas cómo está armado, para quién es, qué incluye y si tiene sentido para tu momento.",
+        invite: "No es un chat ni una llamada sorpresa: es la info completa para que mires si te seduce el orden."
       },
       desgaste: {
-        tag: "Lectura 02",
+        tag: "Lectura 02 · Pegamento caro",
         title: "Estás sosteniendo a pulso lo que ya debería sostenerse solo.",
-        opening: "Por fuera parece que todo funciona, pero por dentro hay una sensación de arrastre. Como si cada venta, cada respuesta o cada entrega exigiera un empujón extra que sale de tu sistema nervioso y no de la estructura.",
-        body: "Lo más traicionero de este momento es que, como te sale bien, te acostumbrás. Te convencés de que 'así es escalar' o de que si soltás un milímetro se cae la calidad.",
-        aha1: "Cuando un negocio depende de tu urgencia o de tu buena voluntad para cerrar, el cansancio no es falta de organización: es falta de carácter comercial en el camino previo. La gente se apoya en vos porque no encuentra un marco firme antes de llegar.",
-        aha2: "El mercado lee el esfuerzo oculto. Si para vender tenés que explicar, perseguir o acomodar horarios, el comprador percibe que necesitás el cierre; y cuando percibe necesidad, pide rebaja o estira la decisión.",
-        reality: "No necesitás otro curso ni otra plantilla. Necesitás limpiar los puntos donde regalás criterio gratis y ordenar una presencia que haga el filtro antes de que abras boca.",
-        invite: "Armamos un lugar corto y filoso para revisar estos cortes en vivo. Si te resuena, pasá por acá."
+        opening: "Por fuera parece que todo camina, pero por dentro hay un cansancio fino. Te gusta tu trabajo, pero sentís que si soltás el teléfono dos horas se enfría el impulso o se te escapan cierres.",
+        body: "Lo más tramposo de este punto es que, como te sale bien, te acostumbrás. Te convencés de que 'así es escalar' o de que el peaje de facturar lindo es vivir conectada.",
+        aha1: "Cuando la caja depende de tu reflejo en la pantalla, el agotamiento no es falta de ganas: es que el negocio está usando tu atención como pegamento. Si no hay un marco claro antes de que te escriban, se apoyan en vos para todo.",
+        aha2: "El mercado huele la urgencia aunque la disfraces de amabilidad. Si para cerrar necesitás perseguir, aclarar o estar disponible a demanda, el otro siente que te tiene a tiro; y cuando siente eso, estira o pide rebaja.",
+        reality: "No tenés que vivir pegada al celular para multiplicar ventas. Tenés que sacar tu criterio de los mensajes sueltos y dejarlo plantado donde trabaje cuando vos estás haciendo otra cosa.",
+        introLink: "El enlace de abajo te lleva a la presentación de mi training: vas a ver el programa por dentro, cómo funciona y las condiciones, sin compromiso.",
+        invite: "Leelo tranquila y fijate si es el corte que querés para tus próximas semanas."
       },
       distancia: {
-        tag: "Lectura 03",
+        tag: "Lectura 03 · Voz con resaca",
         title: "No es falta de constancia. Es que ya no te cree ni tu propia voz.",
-        opening: "Hay una distancia incómoda entre la mujer que sos cuando trabajás de verdad y la versión de vos que aparece cuando toca venderte. Y lo peor es que no es timidez: es lucidez.",
-        body: "Ya pasaste por la etapa de repetir fórmulas que funcionaban hace dos años. Hoy, cuando escribís o grabás algo genérico, algo adentro te frena porque sabés que no te representa del todo.",
-        aha1: "El silencio o la irregularidad que a veces te culpás no suele ser desgano: es un mecanismo de defensa de tu criterio. Tu cabeza sabe que si salís a decir lo mismo de siempre, vas a atraer exactamente el mismo tipo de conversación que ya no querés.",
-        aha2: "La gente no se desconecta porque desaparezcas tres días; se desconecta cuando no hay una postura clara que la ordene. Una sola frase con filo propio hace más memoria que veinte historias 'útiles'.",
-        reality: "Cuando volvés a hablar desde tu lugar real —sin pedir permiso ni disfrazarte de creadora de contenido—, el negocio deja de sentirse como un teatro y vuelve a sentirse como tuyo.",
-        invite: "Si querés entrenar esa mirada y ver cómo se traduce en ventas reales, te espero adentro."
+        opening: "Hay una distancia incómoda entre la mujer lúcida que sos cuando trabajás de verdad y la versión cansada que aparece cuando toca venderte en redes.",
+        body: "Ya pasaste la etapa de repetir fórmulas que funcionaban antes. Hoy, cuando escribís o grabás algo genérico para 'cumplir', algo adentro te frena porque sabés que no sos vos.",
+        aha1: "Ese freno que a veces te culpás como desgano suele ser instinto de conservación. Tu cabeza sabe que si salís a hacer ruido solo para mover la aguja, vas a atraer exactamente el tipo de clienta que te quita horas y paz.",
+        aha2: "Nadie compra por verte todos los días; compran cuando reconocen una postura que ordena su propio caos. Una sola frase con filo propio hace más trabajo comercial que veinte historias hechas desde el apuro.",
+        reality: "Cuando volvés a hablar desde tu lugar real —sin actuar de creadora ni pedir permiso—, vender deja de sentirse como un turno extra y vuelve a acompañar tu vida.",
+        introLink: "Al hacer clic vas a ver la página de presentación de mi training: ahí está explicado paso a paso qué se trabaja, en qué formato y en qué condiciones, para que decidas sabiendo qué es.",
+        invite: "Entrá, mirá si te calza en este momento y recién ahí decidís."
       }
     };
 
     const form = document.getElementById("quizForm");
+    const pickedCounter = document.getElementById("pickedCounter");
+    const scrollFill = document.getElementById("scrollFill");
+
+    function syncSelections() {
+      let count = 0;
+      ["q1", "q2", "q3", "q4"].forEach(name => {
+        const inputs = form.querySelectorAll(`input[name="${name}"]`);
+        let checked = false;
+        inputs.forEach(inp => {
+          const isChecked = inp.checked;
+          inp.closest(".opt").classList.toggle("is-picked", isChecked);
+          if (isChecked) checked = true;
+        });
+        if (checked) count++;
+      });
+      pickedCounter.textContent = `${count} / 4 listas`;
+    }
+
+    form.addEventListener("change", syncSelections);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -423,12 +645,33 @@
       document.getElementById("rAha1").textContent = r.aha1;
       document.getElementById("rAha2").textContent = r.aha2;
       document.getElementById("rReality").textContent = r.reality;
+      document.getElementById("rIntroLink").textContent = r.introLink;
       document.getElementById("rInvite").textContent = r.invite;
 
       const box = document.getElementById("resultBox");
+      box.classList.remove("visible");
+      void box.offsetWidth;
       box.classList.add("visible");
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      scrollFill.style.width = `${pct}%`;
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    syncSelections();
   </script>
 </body>
 </html>
