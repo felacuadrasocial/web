@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOBLE CLICK · Diagnóstico de Firma · Fe Lacuadra</title>
+<title>Lectura · Fe Lacuadra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -29,635 +29,401 @@
     background-color: var(--crema);
     color: var(--marron);
     font-family: var(--sans);
-    line-height: 1.64;
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  .container { max-width: 940px; margin: 0 auto; padding: 0 24px; }
-
-  /* Lockup DOBLE / click */
-  .dc-lockup {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 0.84;
-    user-select: none;
-    text-decoration: none;
-    color: var(--marron);
-  }
-  .dc-lockup .dc-doble {
-    font-family: var(--display);
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-size: 13px;
-  }
-  .dc-lockup .dc-click {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 23px;
-    margin-top: -2px;
-  }
+  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
 
   header.topbar {
-    max-width: 940px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 22px 24px;
+    padding: 24px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.16);
-    gap: 16px;
+    border-bottom: 1px solid rgba(84, 48, 28, 0.14);
   }
 
-  .brand-meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .sig-tag {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--magenta);
-  }
-
-  .top-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--rosa);
-    border: 1px solid var(--marron);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .brand {
+    font-family: var(--serif);
+    font-size: 28px;
     color: var(--marron);
+    text-decoration: none;
   }
+  .brand em { color: var(--fucsia); font-style: italic; }
 
-  /* Hero */
-  .hero { padding: 64px 0 54px; text-align: center; }
-  .kicker {
-    display: inline-block;
+  .topbar-note {
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.2em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--magenta);
-    margin-bottom: 16px;
   }
-  h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.03; }
-  h1 { font-size: clamp(44px, 6vw, 74px); margin-bottom: 20px; }
-  h2 { font-size: clamp(34px, 4.4vw, 52px); margin-bottom: 16px; }
+
+  .hero {
+    padding: 68px 0 54px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: normal;
+    line-height: 1.04;
+  }
+
+  h1 {
+    font-size: clamp(42px, 6vw, 66px);
+    margin-bottom: 22px;
+    color: var(--marron-deep);
+  }
   h1 em, h2 em, h3 em { color: var(--fucsia); font-style: italic; }
 
   .lead {
-    font-size: clamp(17.5px, 1.5vw, 20.5px);
-    max-width: 700px;
-    margin: 0 auto 30px;
+    font-size: clamp(18px, 1.5vw, 21px);
     color: rgba(84, 48, 28, 0.92);
+    max-width: 640px;
+    margin-bottom: 32px;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
     background-color: var(--fucsia);
     color: var(--crema);
     text-decoration: none;
-    padding: 17px 34px;
+    padding: 17px 32px;
     border-radius: 999px;
-    font-family: var(--sans);
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     border: 1.5px solid var(--marron-deep);
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
   }
-  .btn:hover {
-    background-color: var(--marron-deep);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(52, 27, 14, 0.22);
-  }
-  .btn-oliva {
-    background-color: var(--oliva);
-    color: var(--crema);
-    border-color: var(--marron-deep);
-  }
-  .btn-oliva:hover { background-color: var(--magenta); }
+  .btn:hover { background-color: var(--marron-deep); transform: translateY(-2px); }
 
-  /* Tesis / Manifiesto */
-  .editorial-card {
-    background-color: #FFFFFF;
-    border: 1.5px solid var(--marron-deep);
-    border-radius: 22px;
-    padding: 44px 40px;
-    box-shadow: 10px 10px 0px var(--marron-deep);
-    margin-bottom: 52px;
-  }
-  .editorial-quote {
-    background-color: var(--rosa);
-    border-left: 4px solid var(--fucsia);
-    padding: 20px 24px;
-    border-radius: 0 14px 14px 0;
-    font-family: var(--serif);
-    font-size: clamp(24px, 2.3vw, 31px);
-    line-height: 1.22;
-    margin: 24px 0;
-    color: var(--marron-deep);
-  }
-  .pillars-mini {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 28px;
-  }
-  .pillar-box {
-    background-color: var(--crema);
-    border: 1.5px solid var(--marron);
-    border-radius: 16px;
-    padding: 22px 20px;
-  }
-  .pillar-box span {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 21px;
-    color: var(--magenta);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .pillar-box h3 { font-size: 26px; margin-bottom: 8px; }
-  .pillar-box p { font-size: 14.5px; line-height: 1.55; }
-
-  /* Diagnóstico */
-  .audit-section {
+  .audit {
     background-color: var(--rosa);
     border: 1.5px solid var(--marron-deep);
     border-radius: 24px;
-    padding: 48px 40px;
-    box-shadow: 12px 12px 0px var(--fucsia);
+    padding: 44px 36px;
+    box-shadow: 10px 10px 0px var(--marron-deep);
     margin-bottom: 56px;
   }
-  .progress-wrap {
-    margin-top: 18px;
-    background: rgba(52, 27, 14, 0.14);
-    border-radius: 999px;
-    height: 8px;
-    overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--magenta), var(--fucsia));
-    transition: width 0.3s ease;
-  }
-  .progress-label {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-top: 8px;
-    color: var(--marron);
+
+  .audit-sub {
+    font-size: 16px;
+    color: rgba(84, 48, 28, 0.9);
+    margin-bottom: 28px;
   }
 
-  .question-block {
+  .q {
     margin-top: 26px;
     padding-top: 22px;
-    border-top: 1px solid rgba(84, 48, 28, 0.18);
+    border-top: 1px solid rgba(84, 48, 28, 0.15);
   }
-  .question-title { font-family: var(--serif); font-size: 27px; margin-bottom: 12px; color: var(--marron-deep); }
-  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
-  .option-label {
+  .q-title {
+    font-family: var(--serif);
+    font-size: 27px;
+    color: var(--marron-deep);
+    margin-bottom: 12px;
+  }
+
+  .opts { display: grid; gap: 10px; }
+
+  .opt {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     background-color: var(--crema);
-    border: 1.5px solid rgba(84, 48, 28, 0.25);
-    border-radius: 12px;
-    padding: 14px 16px;
+    border: 1.5px solid rgba(84, 48, 28, 0.22);
+    border-radius: 14px;
+    padding: 15px 17px;
     cursor: pointer;
-    font-size: 15px;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    font-size: 15.5px;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
   }
-  .option-label:hover {
-    border-color: var(--fucsia);
-    background-color: #FFFFFF;
-    transform: translateX(3px);
-  }
-  .option-label input[type="radio"] {
-    margin-top: 4px;
-    accent-color: var(--fucsia);
-    transform: scale(1.15);
-  }
+  .opt:hover { border-color: var(--fucsia); background-color: #FFFFFF; }
+  .opt input { margin-top: 4px; accent-color: var(--fucsia); transform: scale(1.15); }
 
-  /* Resultado personalizado */
-  .result-box {
+  .result {
     display: none;
-    margin-top: 34px;
+    margin-top: 38px;
     background-color: var(--marron-deep);
     color: var(--crema);
     border-radius: 22px;
-    padding: 40px 36px;
+    padding: 42px 36px;
     border: 2px solid var(--fucsia);
-    animation: fadeIn 0.4s ease both;
+    animation: fadeIn 0.45s ease both;
   }
-  .result-box.visible { display: block; }
-  .result-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .result-badge {
+  .result.visible { display: block; }
+
+  .result-tag {
     display: inline-block;
-    background-color: var(--oliva);
-    color: var(--crema);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
-  .score-pill {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--oliva-bright);
+    margin-bottom: 14px;
   }
-  .result-box h3 {
-    font-size: clamp(32px, 3.6vw, 44px);
-    color: var(--rosa);
-    margin-bottom: 16px;
-  }
-  .result-box p { font-size: 16px; line-height: 1.66; margin-bottom: 16px; color: rgba(250, 245, 237, 0.95); }
 
-  .aha-card {
-    background-color: rgba(224, 0, 139, 0.16);
-    border: 1px solid rgba(255, 228, 247, 0.35);
-    border-radius: 16px;
-    padding: 20px 22px;
-    margin: 20px 0;
+  .result h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--rosa);
+    margin-bottom: 22px;
   }
-  .aha-card strong {
+
+  .result p {
+    font-size: 16.5px;
+    line-height: 1.78;
+    color: rgba(250, 245, 237, 0.94);
+    margin-bottom: 18px;
+  }
+
+  .aha-box {
+    background-color: rgba(255, 228, 247, 0.08);
+    border-left: 3px solid var(--fucsia);
+    border-radius: 0 14px 14px 0;
+    padding: 22px 24px;
+    margin: 26px 0;
+  }
+
+  .aha-label {
     display: block;
     font-size: 11px;
+    font-weight: 800;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--rosa);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
-  .metric-bars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 18px 0 22px;
-  }
-  .metric-card {
-    background: rgba(250, 245, 237, 0.06);
-    border: 1px solid rgba(250, 245, 237, 0.16);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-  .metric-card span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
-  .metric-card strong { font-family: var(--serif); font-size: 26px; color: var(--oliva-bright); font-weight: normal; }
+  .aha-box p { margin-bottom: 12px; color: var(--crema); }
+  .aha-box p:last-child { margin-bottom: 0; }
 
-  .result-action-card {
-    background-color: rgba(117, 122, 2, 0.16);
-    border: 1px solid var(--oliva);
-    border-radius: 16px;
-    padding: 20px 22px;
-    margin: 0 0 24px;
-  }
-  .result-action-card strong {
-    color: var(--oliva-bright);
-    display: block;
-    font-size: 11.5px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+  .result-closing {
+    padding-top: 22px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(250, 245, 237, 0.16);
   }
 
-  /* Cierre DOBLE CLICK */
-  .dc-invite {
-    background: linear-gradient(135deg, var(--fucsia) 0%, var(--magenta) 100%);
-    color: var(--crema);
-    border: 2px solid var(--marron-deep);
-    border-radius: 26px;
-    padding: 52px 42px;
-    text-align: center;
-    box-shadow: 12px 12px 0px var(--marron-deep);
-    margin-bottom: 64px;
+  .result-closing p { color: var(--rosa); font-size: 17px; margin-bottom: 22px; }
+
+  .btn-light {
+    background-color: var(--rosa);
+    color: var(--marron-deep);
+    border-color: var(--rosa);
+    width: 100%;
   }
-  .dc-invite .dc-lockup { color: var(--rosa); margin-bottom: 14px; }
-  .dc-invite .dc-doble { font-size: 15px; }
-  .dc-invite .dc-click { font-size: 32px; }
-  .dc-invite h2 { color: var(--crema); margin-bottom: 14px; }
-  .dc-invite h2 em { color: var(--rosa); }
-  .dc-invite p { max-width: 660px; margin: 0 auto 28px; font-size: 17px; color: rgba(250, 245, 237, 0.96); }
-  .dc-specs {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-  }
-  .dc-chip {
-    background: rgba(52, 27, 14, 0.35);
-    border: 1px solid rgba(255, 228, 247, 0.45);
-    color: var(--rosa);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
+  .btn-light:hover { background-color: var(--oliva-bright); border-color: var(--oliva-bright); }
 
   footer {
     text-align: center;
-    padding: 32px 24px 48px;
+    padding: 34px 24px 52px;
     font-size: 13px;
-    opacity: 0.85;
-    border-top: 1px solid rgba(84, 48, 28, 0.16);
+    opacity: 0.8;
   }
-  footer a { color: var(--magenta); font-weight: 800; text-decoration: none; }
+  footer a { color: var(--magenta); text-decoration: none; font-weight: 700; }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @media (max-width: 760px) {
-    .pillars-mini, .metric-bars { grid-template-columns: 1fr; }
-    .editorial-card, .audit-section, .dc-invite { padding: 32px 22px; }
-    .top-pill { display: none; }
+
+  @media (max-width: 680px) {
+    .audit, .result { padding: 30px 22px; }
+    .topbar-note { display: none; }
   }
 </style>
 </head>
 <body>
 
   <header class="topbar">
-    <div class="brand-meta">
-      <a href="https://felacuadra.com" class="dc-lockup" aria-label="DOBLE CLICK">
-        <span class="dc-doble">DOBLE</span>
-        <span class="dc-click">click</span>
-      </a>
-      <span class="sig-tag">SIGNATURE BRAND FREE LIFE by Fe Lacuadra</span>
-    </div>
-    <span class="top-pill">Lectura Diagnóstica · 21 Activaciones</span>
+    <a href="https://felacuadra.com" class="brand">Fe <em>Lacuadra</em></a>
+    <span class="topbar-note">Lectura privada</span>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="kicker">Diagnóstico de Firma · Casa Creativa</span>
-      <h1>La lectura que desnuda por qué tu <em>firma</em> aún no cobra lo que vale</h1>
+      <h1>Lo que pasa en tu negocio <em>cuando nadie está mirando</em></h1>
       <p class="lead">
-        Un diagnóstico preciso para empresarias y profesionales que ya venden high ticket, pero sienten una fricción silenciosa entre su criterio real, su casa creativa y el volumen de cierre.
+        Cuatro preguntas simples para detectar por qué, aun sabiendo hacer muy bien lo que hacés, a veces sentís que el mercado te lee un escalón abajo.
       </p>
-      <a href="#auditoria" class="btn">Iniciar mi lectura personalizada →</a>
+      <a href="#lectura" class="btn">Empezar mi lectura</a>
     </section>
 
-    <section class="editorial-card">
-      <span class="kicker">El dato que casi nadie mide</span>
-      <h2>Tener autoridad no es lo mismo que tener <em>firma reconocible</em></h2>
-      <p>
-        Cuando ya sabés entregar resultados, el techo rara vez está en tu técnica. Está en la distancia entre lo que ocurre dentro de tus sesiones y la atmósfera, el concepto y el hilo conductor que proyectás afuera antes de que abran propuesta.
-      </p>
-      <div class="editorial-quote">
-        «El contenido educativo te da likes; una firma con criterio, estética intencional y encuadre comercial te da conversaciones listas para cerrar.»
-      </div>
-      <div class="pillars-mini">
-        <div class="pillar-box">
-          <span>01 · Atmósfera</span>
-          <h3>Casa creativa</h3>
-          <p>Códigos visuales y verbales que elevan la percepción antes de explicar el precio.</p>
-        </div>
-        <div class="pillar-box">
-          <span>02 · Tesis</span>
-          <h3>Hilo conductor</h3>
-          <p>Una postura repetida con ángulos distintos para que el mercado te reconozca al instante.</p>
-        </div>
-        <div class="pillar-box">
-          <span>03 · Conversión</span>
-          <h3>Escala high ticket</h3>
-          <p>Menos fricción en DM y más cierres alineados con tu tiempo y tu estándar.</p>
-        </div>
-      </div>
-    </section>
+    <section id="lectura" class="audit">
+      <p class="audit-sub">Respondé como te sale en un día real, no como te gustaría responder.</p>
 
-    <section id="auditoria" class="audit-section">
-      <span class="kicker">Lectura en 4 variables</span>
-      <h2>Descubrí qué está frenando tu <em>próximo salto</em> en ventas</h2>
-      <p>Respondé con honestidad operativa. Al final vas a ver tu índice de fricción, un <strong>ahá moment</strong> concreto y el puente directo a <strong>DOBLE CLICK</strong>.</p>
-
-      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="progress-label" id="progressLabel">0 de 4 variables respondidas</div>
-
-      <form id="auditForm">
-        <div class="question-block">
-          <div class="question-title">1. Cuando una clienta calificada llega a tu perfil o a tu propuesta:</div>
-          <div class="options-grid">
-            <label class="option-label">
-              <input type="radio" name="q1" value="firma" required>
-              <span>Entiende que sé mucho, pero no percibe un universo propio que me separe del resto.</span>
+      <form id="quizForm">
+        <div class="q">
+          <div class="q-title">1. Cuando te piden "un poco más de info" antes de cerrar:</div>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="q1" value="criterio" required>
+              <span>Me da bronca, porque ya expliqué todo y sé que el resultado es buenísimo.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q1" value="hilo">
-              <span>Ve piezas sueltas (reels, historias, notas) sin una tesis central que unifique mi mirada.</span>
+            <label class="opt">
+              <input type="radio" name="q1" value="desgaste">
+              <span>Entro a explicar, ajustar y acomodar cosas que no debería estar acomodando.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q1" value="cierre">
-              <span>Pide contexto o compara opciones porque el encuadre comercial llega tarde.</span>
+            <label class="opt">
+              <input type="radio" name="q1" value="distancia">
+              <span>Pienso que capaz no me mostré lo suficiente o que me faltó dar más contexto.</span>
             </label>
           </div>
         </div>
 
-        <div class="question-block">
-          <div class="question-title">2. Qué ocurre con tu energía cuando preparás activos orgánicos:</div>
-          <div class="options-grid">
-            <label class="option-label">
-              <input type="radio" name="q2" value="firma" required>
-              <span>Siento que bajo el tono para no incomodar o para sonar "accesible".</span>
+        <div class="q">
+          <div class="q-title">2. Después de entregar un trabajo que salió increíble:</div>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="q2" value="criterio" required>
+              <span>Siento que lo que pasa adentro de mi cabeza no se parece en nada a lo que se ve afuera.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q2" value="hilo">
-              <span>Termino explicando el "cómo" gratis en vez de sostener el criterio de decisión.</span>
+            <label class="opt">
+              <input type="radio" name="q2" value="desgaste">
+              <span>Me quedo agotada; siento que sostuve demasiado del proceso yo sola.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q2" value="cierre">
-              <span>Dependo de empujar manualmente cada conversación para que avance a cierre.</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="question-block">
-          <div class="question-title">3. En tu oferta actual (VIP 1:1 o programas de alto valor):</div>
-          <div class="options-grid">
-            <label class="option-label">
-              <input type="radio" name="q3" value="cierre" required>
-              <span>El valor entregado supera por mucho el precio, pero el posicionamiento no lo respalda.</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="q3" value="firma">
-              <span>La estética de mi marca quedó en una etapa anterior a mis ingresos reales.</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="q3" value="hilo">
-              <span>No tengo una secuencia repetible que convierta lectoras en compradoras sin desgaste.</span>
+            <label class="opt">
+              <input type="radio" name="q2" value="distancia">
+              <span>Me cuesta volver a hablar de lo mismo sin sentir que me repito.</span>
             </label>
           </div>
         </div>
 
-        <div class="question-block">
-          <div class="question-title">4. Si pudieras resolver solo un cuello de botella en los próximos 21 días:</div>
-          <div class="options-grid">
-            <label class="option-label">
-              <input type="radio" name="q4" value="firma" required>
-              <span>Firmar una identidad visual y verbal que imponga respeto inmediato.</span>
+        <div class="q">
+          <div class="q-title">3. Cuando mirás otras cuentas de tu rubro que venden parecido a vos:</div>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="q3" value="criterio" required>
+              <span>Me irrita que ocupen un lugar que yo sé resolver con mucha más profundidad.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q4" value="hilo">
-              <span>Instalar un hilo conductor afilado en todo mi ecosistema orgánico.</span>
+            <label class="opt">
+              <input type="radio" name="q3" value="distancia">
+              <span>A veces dudo si el problema es que me falta estar más presente todos los días.</span>
             </label>
-            <label class="option-label">
-              <input type="radio" name="q4" value="cierre">
-              <span>Multiplicar cierres high ticket protegiendo mi agenda y mi margen.</span>
+            <label class="opt">
+              <input type="radio" name="q3" value="desgaste">
+              <span>Me da pereza competir por atención cuando ya tengo trayectoria.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">4. Si hoy pudieras cambiar una sola cosa de tu rutina de ventas:</div>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="q4" value="criterio" required>
+              <span>Que la gente entienda mi nivel antes de abrir el presupuesto.</span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q4" value="desgaste">
+              <span>Dejar de remarla tanto para que el cierre suceda.</span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q4" value="distancia">
+              <span>No tener que justificar cada decisión como si estuviera rindiendo examen.</span>
             </label>
           </div>
         </div>
 
         <div style="margin-top: 28px;">
-          <button type="submit" class="btn" style="width: 100%;">Generar mi lectura personalizada →</button>
+          <button type="submit" class="btn" style="width: 100%;">Leer lo que está pasando</button>
         </div>
       </form>
 
-      <div id="resultBox" class="result-box" aria-live="polite">
-        <div class="result-top-row">
-          <span class="result-badge" id="resultBadge">Diagnóstico</span>
-          <span class="score-pill" id="resultScore">Índice de fricción: 0/4</span>
-        </div>
-        <h3 id="resultTitle"></h3>
-        <p id="resultDesc"></p>
+      <div id="resultBox" class="result" aria-live="polite">
+        <span class="result-tag" id="rTag">Tu lectura</span>
+        <h2 id="rTitle"></h2>
+        <p id="rOpening"></p>
+        <p id="rBody"></p>
 
-        <div class="aha-card">
-          <strong>Ahá moment · Lo que nadie te dijo</strong>
-          <div id="resultAha"></div>
-        </div>
-
-        <div class="metric-bars">
-          <div class="metric-card"><span>Firma &amp; Casa Creativa</span><strong id="mFirma">0%</strong></div>
-          <div class="metric-card"><span>Hilo Conductor</span><strong id="mHilo">0%</strong></div>
-          <div class="metric-card"><span>Tracción High Ticket</span><strong id="mCierre">0%</strong></div>
+        <div class="aha-box">
+          <span class="aha-label">Lo que nadie te suele decir</span>
+          <p id="rAha1"></p>
+          <p id="rAha2"></p>
         </div>
 
-        <div class="result-action-card">
-          <strong>Tu corte operativo para esta semana</strong>
-          <span id="resultStep"></span>
-        </div>
+        <p id="rReality"></p>
 
-        <a href="#doble-click" class="btn btn-oliva" style="width: 100%;">
-          Activar este diagnóstico dentro de DOBLE CLICK →
-        </a>
+        <div class="result-closing">
+          <p id="rInvite"></p>
+          <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn btn-light">
+            Pasar por acá
+          </a>
+        </div>
       </div>
-    </section>
-
-    <section id="doble-click" class="dc-invite">
-      <div class="dc-lockup" aria-label="DOBLE CLICK">
-        <span class="dc-doble">DOBLE</span>
-        <span class="dc-click">click</span>
-      </div>
-      <h2>Pasá de la lectura a la ejecución en <em>DOBLE CLICK</em></h2>
-      <p>
-        21 activaciones diarias en Telegram diseñadas para cortar lo que diluye tu marca, instalar tu hilo conductor y ordenar la conversación hacia <strong>VIP</strong> (1:1 de 3 meses, sesiones cada quince días) o <strong>INNER CIRCLE / COMUNIDAD VIP</strong> (reuniones semanales).
-      </p>
-      <div class="dc-specs">
-        <span class="dc-chip">4 Frentes · 21 Activaciones</span>
-        <span class="dc-chip">Telegram · Decisiones con Corte</span>
-        <span class="dc-chip">Signature Brand, Free Life</span>
-      </div>
-      <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn">
-        Entrar al acceso de DOBLE CLICK →
-      </a>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 <a href="https://felacuadra.com">Fe Lacuadra</a> · SIGNATURE BRAND FREE LIFE · @felacuadra</p>
+    <p><a href="https://felacuadra.com">Fe Lacuadra</a></p>
   </footer>
 
   <script>
-    const DIAGNOSES = {
-      firma: {
-        badge: "Perfil 01 · Brecha de Firma y Casa Creativa",
-        title: "Tu techo actual es estético-conceptual, no de conocimiento",
-        desc: "Ya tenés criterio de negocio y resultados comprobables, pero tu marca proyecta una arquitectura más blanda que tu estándar real. Cuando el mercado no lee tu casa creativa con claridad, negocia desde el precio.",
-        aha: "La confianza high ticket no se construye sumando más pruebas sociales: se construye eliminando las señales visuales y verbales que pertenecen a una etapa anterior.",
-        step: "Elegí una pieza ancla de tu semana y retirale todo tono explicativo o defensivo. Llevá ese corte directo al Frente 02 de DOBLE CLICK."
+    const READINGS = {
+      criterio: {
+        tag: "Lectura 01",
+        title: "No te falta nivel. Te falta que dejen de leerte como opción.",
+        opening: "Te pasa algo muy específico: sabés exactamente qué hacés, ves los agujeros de tu rubro a kilómetros y, aun así, cuando llega el momento de cobrar, sentís que tenés que demostrar de nuevo que no sos improvisada.",
+        body: "Eso cansa más que trabajar. Porque cuando ya tenés experiencia real, el golpe no es que te digan que no: es que te traten como si estuvieras empezando o como si fueras intercambiable con otras dos personas que hacen 'algo parecido'.",
+        aha1: "La mayoría cree que el mercado compra mejor información o más pruebas. En realidad, cuando ya llegaste a cierto techo, el cerebro de quien compra busca un límite: señales de que no sos negociable, de que no estás disponible para cualquiera y de que tu mirada ya está cerrada.",
+        aha2: "Cada vez que bajás el tono para 'que se entienda mejor' o agregás aclaraciones para evitar que te cuestionen, estás borrando exactamente lo que justificaba el precio alto. No perdés ventas por faltarte argumentos; las perdés por dar demasiados.",
+        reality: "El cambio real no empieza cambiando de oferta ni publicando más. Empieza cuando dejás de traducir tu trabajo al idioma de la duda ajena y empezás a sostener una firma propia en lo que decís, en cómo te mostrás y en dónde ponés el corte.",
+        invite: "Si querés ver cómo bajar esto a decisiones concretas sin perder el ritmo de tu negocio, abrí el espacio donde estamos trabajando esto."
       },
-      hilo: {
-        badge: "Perfil 02 · Dispersión de Hilo Conductor",
-        title: "Publicás con frecuencia, pero tu narrativa no acumula interés compuesto",
-        desc: "Cada publicación compite por atención por separado en vez de empujar una misma tesis comercial. Sin hilo conductor, el público te recuerda como útil, pero no como inevitable.",
-        aha: "El algoritmo no castiga la falta de frecuencia: castiga la falta de tesis. Una idea repetida con 4 ángulos distintos convierte más que 20 tips aislados.",
-        step: "Definí una sola premisa de compra para los próximos 7 días y hacé que historias, reels y respuestas apunten al mismo encuadre."
+      desgaste: {
+        tag: "Lectura 02",
+        title: "Estás sosteniendo a pulso lo que ya debería sostenerse solo.",
+        opening: "Por fuera parece que todo funciona, pero por dentro hay una sensación de arrastre. Como si cada venta, cada respuesta o cada entrega exigiera un empujón extra que sale de tu sistema nervioso y no de la estructura.",
+        body: "Lo más traicionero de este momento es que, como te sale bien, te acostumbrás. Te convencés de que 'así es escalar' o de que si soltás un milímetro se cae la calidad.",
+        aha1: "Cuando un negocio depende de tu urgencia o de tu buena voluntad para cerrar, el cansancio no es falta de organización: es falta de carácter comercial en el camino previo. La gente se apoya en vos porque no encuentra un marco firme antes de llegar.",
+        aha2: "El mercado lee el esfuerzo oculto. Si para vender tenés que explicar, perseguir o acomodar horarios, el comprador percibe que necesitás el cierre; y cuando percibe necesidad, pide rebaja o estira la decisión.",
+        reality: "No necesitás otro curso ni otra plantilla. Necesitás limpiar los puntos donde regalás criterio gratis y ordenar una presencia que haga el filtro antes de que abras boca.",
+        invite: "Armamos un lugar corto y filoso para revisar estos cortes en vivo. Si te resuena, pasá por acá."
       },
-      cierre: {
-        badge: "Perfil 03 · Fricción de Encuadre y Escala",
-        title: "Tenés demanda latente, pero falta arquitectura de conversión",
-        desc: "Tu propuesta resuelve problemas reales, pero el recorrido entre el interés orgánico y la decisión high ticket exige demasiada fricción manual o demasiada negociación previa.",
-        aha: "Cuando el encuadre está bien puesto antes de hablar, la objeción de precio baja drásticamente porque la clienta ya compró el criterio.",
-        step: "Ordená el puente entre tu contenido orgánico y tu CTA principal (VIP 1:1 o INNER CIRCLE) con un criterio de calificación explícito."
+      distancia: {
+        tag: "Lectura 03",
+        title: "No es falta de constancia. Es que ya no te cree ni tu propia voz.",
+        opening: "Hay una distancia incómoda entre la mujer que sos cuando trabajás de verdad y la versión de vos que aparece cuando toca venderte. Y lo peor es que no es timidez: es lucidez.",
+        body: "Ya pasaste por la etapa de repetir fórmulas que funcionaban hace dos años. Hoy, cuando escribís o grabás algo genérico, algo adentro te frena porque sabés que no te representa del todo.",
+        aha1: "El silencio o la irregularidad que a veces te culpás no suele ser desgano: es un mecanismo de defensa de tu criterio. Tu cabeza sabe que si salís a decir lo mismo de siempre, vas a atraer exactamente el mismo tipo de conversación que ya no querés.",
+        aha2: "La gente no se desconecta porque desaparezcas tres días; se desconecta cuando no hay una postura clara que la ordene. Una sola frase con filo propio hace más memoria que veinte historias 'útiles'.",
+        reality: "Cuando volvés a hablar desde tu lugar real —sin pedir permiso ni disfrazarte de creadora de contenido—, el negocio deja de sentirse como un teatro y vuelve a sentirse como tuyo.",
+        invite: "Si querés entrenar esa mirada y ver cómo se traduce en ventas reales, te espero adentro."
       }
     };
 
-    const form = document.getElementById("auditForm");
-    const progressBar = document.getElementById("progressBar");
-    const progressLabel = document.getElementById("progressLabel");
-
-    function updateProgress() {
-      const answered = ["q1", "q2", "q3", "q4"].filter(name => form.querySelector(`input[name="${name}"]:checked`)).length;
-      progressBar.style.width = `${(answered / 4) * 100}%`;
-      progressLabel.textContent = `${answered} de 4 variables respondidas`;
-    }
-
-    form.addEventListener("change", updateProgress);
+    const form = document.getElementById("quizForm");
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const picks = ["q1", "q2", "q3", "q4"].map(name => form.querySelector(`input[name="${name}"]:checked`).value);
-      const counts = { firma: 0, hilo: 0, cierre: 0 };
+      const picks = ["q1", "q2", "q3", "q4"].map(
+        name => form.querySelector(`input[name="${name}"]:checked`).value
+      );
+
+      const counts = { criterio: 0, desgaste: 0, distancia: 0 };
       picks.forEach(p => counts[p]++);
 
-      let winner = "firma";
-      if (counts.hilo > counts[winner]) winner = "hilo";
-      if (counts.cierre > counts[winner]) winner = "cierre";
+      let winner = "criterio";
+      if (counts.desgaste > counts[winner]) winner = "desgaste";
+      if (counts.distancia > counts[winner]) winner = "distancia";
 
-      const d = DIAGNOSES[winner];
-      const total = picks.length;
-      document.getElementById("resultBadge").textContent = d.badge;
-      document.getElementById("resultScore").textContent = `Eje dominante: ${counts[winner]}/${total} señales`;
-      document.getElementById("resultTitle").textContent = d.title;
-      document.getElementById("resultDesc").textContent = d.desc;
-      document.getElementById("resultAha").textContent = d.aha;
-      document.getElementById("resultStep").textContent = d.step;
-
-      document.getElementById("mFirma").textContent = `${Math.round((counts.firma / total) * 100)}%`;
-      document.getElementById("mHilo").textContent = `${Math.round((counts.hilo / total) * 100)}%`;
-      document.getElementById("mCierre").textContent = `${Math.round((counts.cierre / total) * 100)}%`;
+      const r = READINGS[winner];
+      document.getElementById("rTag").textContent = r.tag;
+      document.getElementById("rTitle").textContent = r.title;
+      document.getElementById("rOpening").textContent = r.opening;
+      document.getElementById("rBody").textContent = r.body;
+      document.getElementById("rAha1").textContent = r.aha1;
+      document.getElementById("rAha2").textContent = r.aha2;
+      document.getElementById("rReality").textContent = r.reality;
+      document.getElementById("rInvite").textContent = r.invite;
 
       const box = document.getElementById("resultBox");
       box.classList.add("visible");
