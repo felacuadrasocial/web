@@ -135,7 +135,7 @@
     overflow: hidden;
     border-radius: 34px;
     margin: 26px 0 36px;
-    padding: 112px 48px;
+    padding: 108px 48px;
     text-align: center;
     color: var(--crema);
     background-color: var(--marron-oscuro);
@@ -192,12 +192,38 @@
 
   .hero-lead {
     max-width: 780px;
-    margin: 0 auto 34px;
+    margin: 0 auto 26px;
     font-size: 19px;
     line-height: 1.64;
     color: var(--crema);
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
   }
+
+  .hero-price-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: rgba(58, 31, 17, 0.78);
+    border: 1px solid rgba(255, 228, 247, 0.45);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    padding: 18px 30px;
+    margin-bottom: 28px;
+  }
+  .hero-price-main {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1;
+    color: var(--rosa-claro);
+  }
+  .hero-price-sub {
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    color: var(--crema);
+    opacity: 0.94;
+  }
+
   .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
   /* Marquee */
@@ -468,6 +494,54 @@
     display: block;
   }
 
+  /* Bloque de Inversión / Cuotas */
+  .investment-band {
+    background: #fff;
+    border: 2px solid var(--marron);
+    border-radius: 34px;
+    padding: 52px 44px;
+    margin: 26px 0;
+    text-align: center;
+    box-shadow: 0 26px 56px -26px rgba(58, 31, 17, 0.32);
+  }
+  .investment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 28px 0 30px;
+    text-align: left;
+  }
+  .investment-option {
+    background: var(--crema);
+    border: 1px solid var(--marron-soft);
+    border-radius: 24px;
+    padding: 28px 26px;
+  }
+  .investment-option.featured {
+    background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+    border-color: rgba(162, 2, 113, 0.45);
+  }
+  .investment-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .investment-amount {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+    color: var(--marron);
+    margin-bottom: 8px;
+  }
+  .investment-note {
+    font-size: 14.5px;
+    opacity: 0.88;
+  }
+
   /* Cierre con foto de fondo */
   .apply-photo-band {
     position: relative;
@@ -519,11 +593,11 @@
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
-    .two-col, .rhythm-grid, .testimonials-grid, .written-testimonials-grid, .video-testimonials-grid, .founder-band, .pillars, .spa-band { grid-template-columns: 1fr; }
+    .two-col, .rhythm-grid, .testimonials-grid, .written-testimonials-grid, .video-testimonials-grid, .founder-band, .pillars, .spa-band, .investment-grid { grid-template-columns: 1fr; }
     .nav-links a:not(.btn-pill) { display: none; }
     .nav-links { gap: 0; }
     .container { padding: 0 20px; }
-    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band, .inline-quote-band { padding: 44px 22px; border-radius: 24px; }
+    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band, .inline-quote-band, .investment-band { padding: 44px 22px; border-radius: 24px; }
   }
 
   @keyframes scroll {
@@ -541,8 +615,8 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#dinamica">Dinámica</a>
         <a href="#metodologia">Lifebrand &amp; Método</a>
-        <a href="#business-spa">Business Spa</a>
-        <a href="#aplicar" class="btn-pill btn-dark">Firmar lugar</a>
+        <a href="#inversion">Inversión</a>
+        <a href="#aplicar" class="btn-pill btn-dark">Firmar · $3.987 USD</a>
       </nav>
     </header>
 
@@ -555,9 +629,13 @@
         <p class="hero-lead">
           El programa grupal en vivo donde dejás de negociar tu nombre a la baja y firmás tu lugar en la cohorte donde <strong>Lifebrand</strong>, la influencia y las ventas high ticket se multiplican en orgánico. No es para mirar desde afuera: es para tomar asiento antes de que se cierre el cupo.
         </p>
+        <div class="hero-price-box">
+          <span class="hero-price-main">$3.987 USD</span>
+          <span class="hero-price-sub">Pago único · o <strong>3 cuotas de $1.329 USD</strong></span>
+        </div>
         <div class="hero-cta">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar · $3.987 →</a>
-          <a href="#dinamica" class="btn-pill btn-light-ghost">Ver cómo funciona cada semana</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar · $3.987 USD →</a>
+          <a href="#inversion" class="btn-pill btn-light-ghost">Ver 3 cuotas de $1.329 USD</a>
         </div>
       </div>
     </section>
@@ -565,15 +643,15 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>Programa grupal en vivo <em>La Firma</em></span><span class="star">★</span>
-        <span>Lifebrand · <em>Signature Brand, Free Life</em></span><span class="star">★</span>
-        <span>Casa Creativa · <em>Comunicación como activos</em></span><span class="star">★</span>
-        <span>3 meses · $3.987 · <em>Ventas high ticket en orgánico</em></span><span class="star">★</span>
+        <span>Inversión: <em>$3.987 USD</em></span><span class="star">★</span>
+        <span>3 cuotas de <em>$1.329 USD</em></span><span class="star">★</span>
+        <span>Lifebrand · <em>Comunicación como activos</em></span><span class="star">★</span>
       </div>
       <div class="marquee-track">
         <span>Programa grupal en vivo <em>La Firma</em></span><span class="star">★</span>
-        <span>Lifebrand · <em>Signature Brand, Free Life</em></span><span class="star">★</span>
-        <span>Casa Creativa · <em>Comunicación como activos</em></span><span class="star">★</span>
-        <span>3 meses · $3.987 · <em>Ventas high ticket en orgánico</em></span><span class="star">★</span>
+        <span>Inversión: <em>$3.987 USD</em></span><span class="star">★</span>
+        <span>3 cuotas de <em>$1.329 USD</em></span><span class="star">★</span>
+        <span>Lifebrand · <em>Comunicación como activos</em></span><span class="star">★</span>
       </div>
     </div>
 
@@ -819,6 +897,31 @@
       </div>
     </section>
 
+    <section id="inversion" class="investment-band reveal">
+      <span class="kicker kicker-dark">Tu inversión · 3 meses (12 semanas) en vivo</span>
+      <h2 class="section-head" style="margin:0 auto 10px;text-align:center;">
+        Elegí cómo firmar <em>La Firma</em>
+      </h2>
+      <p style="font-size:16px;opacity:0.86;">Mismo acceso completo · 7 lugares por cohorte</p>
+
+      <div class="investment-grid">
+        <div class="investment-option">
+          <span class="investment-label">Pago único</span>
+          <div class="investment-amount">$3.987 USD</div>
+          <p class="investment-note">Inversión total al contado para asegurar tu lugar en la cohorte.</p>
+        </div>
+        <div class="investment-option featured">
+          <span class="investment-label">Opción en cuotas</span>
+          <div class="investment-amount">3 × $1.329 USD</div>
+          <p class="investment-note">3 cuotas mensuales de $1.329 USD durante el recorrido (total $3.987 USD).</p>
+        </div>
+      </div>
+
+      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">
+        Agendar entrevista y firmar lugar →
+      </a>
+    </section>
+
     <section id="aplicar" class="apply-photo-band parallax-band reveal">
       <img src="bg-cierre-firma.jpg" alt="" class="photo-bg" aria-hidden="true">
       <div class="photo-scrim-brown" aria-hidden="true"></div>
@@ -828,7 +931,8 @@
         <p>Si ya estás lista para convertir tu Lifebrand en un imán orgánico de ventas high ticket durante 3 meses (12 semanas) en vivo, agendá tu entrevista y firmá tu lugar.</p>
         <div class="meta-line">
           <span>3 meses (12 semanas)</span>
-          <span>$3.987</span>
+          <span>$3.987 USD</span>
+          <span>3 cuotas de $1.329 USD</span>
           <span>Solo 7 lugares</span>
         </div>
         <div class="hero-cta">
