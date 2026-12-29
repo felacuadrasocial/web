@@ -149,7 +149,7 @@
       opacity: 0.9;
     }
 
-    .cta-telegram {
+    .cta-whatsapp{
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -166,7 +166,7 @@
       box-shadow: 0 20px 38px -14px rgba(162, 2, 113, 0.58);
       transition: transform 0.25s var(--ease);
     }
-    .cta-telegram:hover { transform: translateY(-2px); }
+    .cta-whatsapp:hover { transform: translateY(-2px); }
 
     .link-box {
       margin: 18px auto 34px;
@@ -300,11 +300,11 @@
       <div class="pill">★ Bienvenida confirmada</div>
       <h1>Ya hiciste el primer <em>doble click</em>.</h1>
       <p class="lead">
-        Gracias por sumarte. El siguiente paso es entrar ahora mismo al canal privado de Telegram donde vamos a recorrer los 21 trainings y las 3 mesas en vivo.
+        Gracias por sumarte. El siguiente paso es entrar ahora mismo al canal privado de Whatsapp donde vamos a recorrer los 21 trainings y las 3 mesas en vivo.
       </p>
 
-      <a href="https://t.me/+M-ZJyfgajBQ2OWYx" target="_blank" rel="noopener" class="cta-telegram">
-        Entrar al canal de Telegram →
+      <a href="https://chat.whatsapp.com/HYy1gw7Xsbi6YGMrEerI2H" target="_blank" rel="noopener" class="cta-Whatsapp">
+        Entrar al canal de Whatsapp →
       </a>
 
       <div class="link-box">
@@ -316,7 +316,7 @@
         <div class="step">
           <div class="step-num">PASO 01</div>
           <h2>Sumate al canal</h2>
-          <p>Activá las notificaciones de Telegram para no perderte el audio diario.</p>
+          <p>Activá las notificaciones de Whatsapp para no perderte el audio diario.</p>
         </div>
         <div class="step">
           <div class="step-num">PASO 02</div>
@@ -357,7 +357,7 @@
     copyBtn.addEventListener('click', () => {
       const link = 'https://t.me/+M-ZJyfgajBQ2OWYx';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(() => showToast('Link de Telegram copiado')).catch(() => fallbackCopy(link));
+        navigator.clipboard.writeText(link).then(() => showToast('Link de whatsapp copiado')).catch(() => fallbackCopy(link));
       } else {
         fallbackCopy(link);
       }
@@ -370,7 +370,7 @@
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      showToast('Link de Telegram copiado');
+      showToast('Link de Whatsapp copiado');
     }
   </script>
 </body>
