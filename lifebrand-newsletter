@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Brand | El newsletter de Fe</title>
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJLVPRJD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrumental+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- MailerLite Fonts & Base CSS -->
+  <link rel="stylesheet" href="https://assets.mlcdn.com/fonts.css?version=1798528" />
+
+  <style>
+    :root {
+      --bg-page: #f7ece8;       /* rosa claro */
+      --bg-card: #fbf6f1;       /* crema */
+      --ink: #1e1a18;
+      --ink-muted: #5e544e;
+      --line: rgba(30, 26, 24, 0.16);
+      --accent: #1e1a18;
+      --accent-ink: #fbf6f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 18px 64px;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 48px 36px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      font-family: "Instrumental Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 8vw, 64px);
+      line-height: 1.02;
+      margin: 0 0 24px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .arrow-note {
+      margin: 28px 0 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .star {
+      display: inline-block;
+      margin: 0 6px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    /* Integración visual del embed #mlb2-50485514 a tu estética */
+    #mlb2-50485514.ml-form-embedContainer,
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper,
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper.embedForm,
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper.embedDefault {
+      width: 100% !important;
+      max-width: 100% !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
+      padding: 8px 0 0 !important;
+    }
+
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-block-form .ml-field-group label {
+      font-family: "Inter", sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      color: var(--ink-muted) !important;
+    }
+
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
+      background-color: var(--bg-page) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 0 !important;
+      color: var(--ink) !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 16px !important;
+      padding: 13px 14px !important;
+    }
+
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+      background-color: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      border-radius: 0 !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      padding: 15px 22px !important;
+    }
+
+    #mlb2-50485514.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover {
+      opacity: 0.9 !important;
+      background-color: var(--accent) !important;
+    }
+
+    .sign {
+      margin-top: 28px;
+      font-family: "Instrumental Serif", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    footer {
+      max-width: 600px;
+      margin: 22px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJLVPRJD"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <main class="wrap">
+    <p class="eyebrow">El newsletter de Fe <span class="star" aria-hidden="true">★</span> Domingo</p>
+    <h1>Life Brand</h1>
+
+    <p class="lead">
+      Tu recordatorio semanal de que tu marca y tu vida real van en el mismo barco.
+    </p>
+    <p>
+      Tu confidente para pensar negocio, criterio y margen sin perder el pulso de tus días.
+    </p>
+
+    <div class="arrow-note">
+      <p>Dejame tu mail acá abajo ↓</p>
+      <p class="muted">
+        Vas a recibir una carta todos los domingos para renovar tus votos y empezar la semana con rumbo claro.
+      </p>
+    </div>
+
+    <p class="muted">
+      Suscribite a <em>Life Brand</em> y recibí lecturas directas sobre identidad, dinero y libertad.
+    </p>
+
+    <!-- PEGA AQUÍ EL <div id="mlb2-50485514"...> Y EL <script> DE MAILERLITE (desde la línea siguiente a tu CSS) -->
+
+    <div class="sign">
+      Vamos con todo,<br />
+      FE.
+    </div>
+  </main>
+
+  <footer>
+    Copyright © 2026 | Fe Lacuadra | Todos los derechos reservados
+  </footer>
+</body>
+</html>
