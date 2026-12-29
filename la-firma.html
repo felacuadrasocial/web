@@ -1,615 +1,643 @@
 <!DOCTYPE html>
 <html lang="es">
-<head> <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJLVPRJD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Programa Grupal en Vivo La Firma · Fe Lacuadra</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --magenta: #A20271;
-    --magenta-deep: #7B0156;
-    --rosa-claro: #FFE4F7;
-    --crema: #FAF5ED;
-    --marron: #54301C;
-    --marron-oscuro: #3A1F11;
-    --marron-soft: rgba(84, 48, 28, 0.14);
-    --oliva: #757A02;
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJLVPRJD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Firma · Programa en Vivo · Fe Lacuadra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --magenta: #A20271;
+      --magenta-deep: #7B0156;
+      --rosa-claro: #FFE4F7;
+      --crema: #FAF5ED;
+      --marron: #54301C;
+      --marron-oscuro: #3A1F11;
+      --marron-soft: rgba(84, 48, 28, 0.14);
+      --oliva: #757A02;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-  body {
-    background-color: var(--crema);
-    color: var(--marron);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+    body {
+      background-color: var(--crema);
+      color: var(--marron);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-  .progress-bar {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2.5px; width: 0%;
-    background: linear-gradient(90deg, var(--magenta), var(--oliva));
-    z-index: 100;
-  }
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--magenta), var(--oliva));
+      z-index: 100;
+    }
 
-  .container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-  /* Header */
-  header.nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 0 18px;
-    border-bottom: 1px solid var(--marron-soft);
-    gap: 16px;
-    position: relative;
-    z-index: 20;
-  }
+    header.nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--marron-soft);
+      gap: 16px;
+      position: relative;
+      z-index: 20;
+    }
 
-  .logo {
-    font-family: var(--serif);
-    font-size: 34px;
-    line-height: 1;
-    text-decoration: none;
-    color: var(--marron);
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .logo em { color: var(--magenta); font-style: italic; }
+    .logo {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1;
+      text-decoration: none;
+      color: var(--marron);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .logo em { color: var(--magenta); font-style: italic; }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.7px;
-    text-transform: uppercase;
-    flex-shrink: 0;
-  }
-  .nav-links a {
-    color: var(--marron);
-    text-decoration: none;
-    opacity: 0.85;
-    white-space: nowrap;
-  }
-  .nav-links a:hover { color: var(--magenta); opacity: 1; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .nav-links a {
+      color: var(--marron);
+      text-decoration: none;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--magenta); opacity: 1; }
 
-  .btn-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: transform 0.35s var(--ease), background-color 0.25s ease, box-shadow 0.35s ease, opacity 0.25s ease;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--magenta), var(--magenta-deep));
-    color: var(--crema) !important;
-    opacity: 1 !important;
-    box-shadow: 0 18px 36px -14px rgba(162, 2, 113, 0.65);
-  }
-  .btn-primary:hover { transform: translateY(-2px); }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease), background-color 0.25s ease, box-shadow 0.35s ease, opacity 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--magenta), var(--magenta-deep));
+      color: var(--crema) !important;
+      opacity: 1 !important;
+      box-shadow: 0 18px 36px -14px rgba(162, 2, 113, 0.65);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
 
-  .btn-dark {
-    background-color: var(--marron);
-    color: var(--crema) !important;
-    opacity: 1 !important;
-    box-shadow: 0 10px 22px -12px rgba(84, 48, 28, 0.65);
-  }
-  .btn-dark:hover { background-color: var(--magenta); transform: translateY(-2px); }
+    .btn-dark {
+      background-color: var(--marron);
+      color: var(--crema) !important;
+      opacity: 1 !important;
+      box-shadow: 0 10px 22px -12px rgba(84, 48, 28, 0.65);
+    }
+    .btn-dark:hover { background-color: var(--magenta); transform: translateY(-2px); }
 
-  .btn-light-ghost {
-    border: 1.5px solid rgba(250, 245, 237, 0.78);
-    color: var(--crema) !important;
-    opacity: 1 !important;
-    background: rgba(58, 31, 17, 0.45);
-    backdrop-filter: blur(6px);
-  }
-  .btn-light-ghost:hover { background: rgba(255, 228, 247, 0.22); }
+    .btn-light-ghost {
+      border: 1.5px solid rgba(250, 245, 237, 0.78);
+      color: var(--crema) !important;
+      opacity: 1 !important;
+      background: rgba(58, 31, 17, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .btn-light-ghost:hover { background: rgba(255, 228, 247, 0.22); }
 
-  /* Bandas fotográficas */
-  .hero-photo-band {
-    position: relative;
-    overflow: hidden;
-    border-radius: 34px;
-    margin: 26px 0 36px;
-    padding: 108px 48px;
-    text-align: center;
-    color: var(--crema);
-    background-color: var(--marron-oscuro);
-    box-shadow: 0 32px 70px -30px rgba(58, 31, 17, 0.65);
-  }
-  .photo-bg {
-    position: absolute;
-    inset: -6%;
-    width: 112%;
-    height: 112%;
-    object-fit: cover;
-    opacity: 0.9;
-    filter: saturate(1.04) contrast(1.04);
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.02);
-    transition: transform 0.2s linear;
-    pointer-events: none;
-  }
-  .photo-scrim-brown {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(58, 31, 17, 0.28) 0%,
-      rgba(58, 31, 17, 0.52) 55%,
-      rgba(58, 31, 17, 0.72) 100%
-    );
-    pointer-events: none;
-  }
-  .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+    .hero-photo-band {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      margin: 26px 0 36px;
+      padding: 114px 48px;
+      text-align: center;
+      color: var(--crema);
+      background-color: var(--marron-oscuro);
+      box-shadow: 0 32px 70px -30px rgba(58, 31, 17, 0.65);
+    }
+    .photo-bg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      opacity: 0.9;
+      filter: saturate(1.04) contrast(1.04);
+      transform: translate3d(0, var(--py, 0px), 0) scale(1.02);
+      transition: transform 0.2s linear;
+      pointer-events: none;
+    }
+    .photo-scrim-brown {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(58, 31, 17, 0.30) 0%,
+        rgba(58, 31, 17, 0.56) 55%,
+        rgba(58, 31, 17, 0.76) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
 
-  .kicker {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2.4px;
-    text-transform: uppercase;
-    color: var(--rosa-claro);
-    margin-bottom: 18px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  }
-  .kicker-dark { color: var(--magenta); text-shadow: none; }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--rosa-claro);
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .kicker-dark { color: var(--magenta); text-shadow: none; }
 
-  h1 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(64px, 10vw, 122px);
-    line-height: 0.91;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-    color: var(--crema);
-    text-shadow: 0 6px 32px rgba(0, 0, 0, 0.52);
-  }
-  h1 em { color: var(--rosa-claro); font-style: italic; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(64px, 10vw, 122px);
+      line-height: 0.91;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: var(--crema);
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.52);
+    }
+    h1 em { color: var(--rosa-claro); font-style: italic; }
 
-  .hero-lead {
-    max-width: 780px;
-    margin: 0 auto 26px;
-    font-size: 19px;
-    line-height: 1.64;
-    color: var(--crema);
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
-  }
+    .hero-lead {
+      max-width: 780px;
+      margin: 0 auto 30px;
+      font-size: 19px;
+      line-height: 1.66;
+      color: var(--crema);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
+    }
 
-  .hero-price-box {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    background: rgba(58, 31, 17, 0.78);
-    border: 1px solid rgba(255, 228, 247, 0.45);
-    backdrop-filter: blur(8px);
-    border-radius: 24px;
-    padding: 18px 30px;
-    margin-bottom: 28px;
-  }
-  .hero-price-main {
-    font-family: var(--serif);
-    font-size: clamp(38px, 5vw, 56px);
-    line-height: 1;
-    color: var(--rosa-claro);
-  }
-  .hero-price-sub {
-    font-size: 13px;
-    letter-spacing: 0.8px;
-    color: var(--crema);
-    opacity: 0.94;
-  }
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
-  .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .marquee {
+      margin: 0 0 58px;
+      padding: 14px 0;
+      border-top: 1px solid var(--marron-soft);
+      border-bottom: 1px solid var(--marron-soft);
+      overflow: hidden;
+      display: flex;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 32px;
+      padding-right: 32px;
+      font-family: var(--serif);
+      font-size: 24px;
+      white-space: nowrap;
+      animation: scroll 30s linear infinite;
+    }
+    .marquee-track em { color: var(--magenta); font-style: italic; }
+    .marquee-track .star { color: var(--oliva); font-size: 15px; }
 
-  /* Marquee */
-  .marquee {
-    margin: 0 0 58px;
-    padding: 14px 0;
-    border-top: 1px solid var(--marron-soft);
-    border-bottom: 1px solid var(--marron-soft);
-    overflow: hidden;
-    display: flex;
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 32px;
-    padding-right: 32px;
-    font-family: var(--serif);
-    font-size: 24px;
-    white-space: nowrap;
-    animation: scroll 30s linear infinite;
-  }
-  .marquee-track em { color: var(--magenta); font-style: italic; }
-  .marquee-track .star { color: var(--oliva); font-size: 15px; }
+    section { padding: 38px 0; }
+    .section-head { margin-bottom: 28px; max-width: 860px; }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(40px, 5.5vw, 62px);
+      line-height: 1.01;
+      margin-bottom: 12px;
+    }
+    .section-head h2 em { color: var(--magenta); font-style: italic; }
+    .section-head p { font-size: 16.5px; line-height: 1.66; opacity: 0.9; }
 
-  section { padding: 38px 0; }
-  .section-head { margin-bottom: 28px; max-width: 840px; }
-  .section-head h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(40px, 5.5vw, 62px);
-    line-height: 1.01;
-    margin-bottom: 12px;
-  }
-  .section-head h2 em { color: var(--magenta); font-style: italic; }
-  .section-head p { font-size: 16.5px; line-height: 1.65; opacity: 0.88; }
+    /* Anáfora de vida */
+    .life-anaphora-band {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--marron-soft);
+      border-radius: 34px;
+      padding: 52px 48px;
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .life-anaphora-left h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(40px, 5vw, 58px);
+      line-height: 1.01;
+      margin-bottom: 16px;
+    }
+    .life-anaphora-left h2 em { color: var(--magenta); font-style: italic; }
+    .life-anaphora-left p { font-size: 16px; line-height: 1.68; opacity: 0.9; margin-bottom: 14px; }
+    .anaphora-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.8vw, 32px);
+      line-height: 1.15;
+      color: var(--marron);
+    }
+    .anaphora-list li {
+      padding-left: 24px;
+      position: relative;
+    }
+    .anaphora-list li::before {
+      content: "★";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      color: var(--oliva);
+      font-size: 12px;
+    }
 
-  /* Filtro */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .card {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--marron-soft);
-    border-radius: 26px;
-    padding: 36px 34px;
-  }
-  .card.accent {
-    background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border-color: rgba(162, 2, 113, 0.35);
-  }
-  .card h3 { font-family: var(--serif); font-size: 36px; font-weight: normal; margin-bottom: 16px; }
-  .card ul { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 15.5px; line-height: 1.56; }
-  .card li { padding-left: 20px; position: relative; }
-  .card li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
+    /* Filtro */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--marron-soft);
+      border-radius: 26px;
+      padding: 36px 34px;
+    }
+    .card.accent {
+      background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+      border-color: rgba(162, 2, 113, 0.35);
+    }
+    .card h3 { font-family: var(--serif); font-size: 36px; font-weight: normal; margin-bottom: 16px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 15.5px; line-height: 1.56; }
+    .card li { padding-left: 20px; position: relative; }
+    .card li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--magenta); font-size: 11px; }
 
-  /* Franja editorial de testimonio intercalado */
-  .inline-quote-band {
-    background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border: 1px solid rgba(162, 2, 113, 0.32);
-    border-left: 5px solid var(--oliva);
-    border-radius: 28px;
-    padding: 36px 42px;
-    margin: 26px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .inline-quote-band blockquote {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(26px, 3.6vw, 38px);
-    line-height: 1.15;
-    color: var(--marron);
-  }
+    /* Franja editorial de testimonio intercalado */
+    .inline-quote-band {
+      background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+      border: 1px solid rgba(162, 2, 113, 0.32);
+      border-left: 5px solid var(--oliva);
+      border-radius: 28px;
+      padding: 36px 42px;
+      margin: 26px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .inline-quote-band blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      color: var(--marron);
+    }
 
-  /* Dinámica semanal sobre foto */
-  .dinamica-photo-band {
-    position: relative;
-    overflow: hidden;
-    border-radius: 34px;
-    padding: 76px 48px;
-    color: var(--crema);
-    background-color: var(--marron-oscuro);
-    margin: 26px 0;
-  }
-  .dinamica-inner { position: relative; z-index: 2; }
-  .dinamica-inner h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(42px, 5.5vw, 62px);
-    line-height: 1.01;
-    margin-bottom: 12px;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-  }
-  .dinamica-inner h2 em { color: var(--rosa-claro); font-style: italic; }
-  .dinamica-inner > p {
-    max-width: 740px;
-    font-size: 16.5px;
-    line-height: 1.65;
-    color: var(--crema);
-    margin-bottom: 32px;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
-  }
+    /* Dinámica semanal sobre foto */
+    .dinamica-photo-band {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 76px 48px;
+      color: var(--crema);
+      background-color: var(--marron-oscuro);
+      margin: 26px 0;
+    }
+    .dinamica-inner { position: relative; z-index: 2; }
+    .dinamica-inner h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(42px, 5.5vw, 62px);
+      line-height: 1.01;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+    .dinamica-inner h2 em { color: var(--rosa-claro); font-style: italic; }
+    .dinamica-inner > p {
+      max-width: 740px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--crema);
+      margin-bottom: 32px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
 
-  .rhythm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .rhythm-card {
-    background: rgba(58, 31, 17, 0.66);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 228, 247, 0.34);
-    border-radius: 24px;
-    padding: 32px 26px;
-    transition: transform 0.35s var(--ease), border-color 0.3s ease;
-  }
-  .rhythm-card:hover { transform: translateY(-4px); border-color: var(--rosa-claro); }
-  .rhythm-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 10px; display: block; }
-  .rhythm-card h3 { font-family: var(--serif); font-size: 34px; font-weight: normal; line-height: 1.04; margin-bottom: 12px; color: var(--crema); }
-  .rhythm-card p { font-size: 15px; line-height: 1.64; color: rgba(250, 245, 237, 0.96); }
+    .rhythm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rhythm-card {
+      background: rgba(58, 31, 17, 0.66);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 228, 247, 0.34);
+      border-radius: 24px;
+      padding: 32px 26px;
+      transition: transform 0.35s var(--ease), border-color 0.3s ease;
+    }
+    .rhythm-card:hover { transform: translateY(-4px); border-color: var(--rosa-claro); }
+    .rhythm-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 10px; display: block; }
+    .rhythm-card h3 { font-family: var(--serif); font-size: 34px; font-weight: normal; line-height: 1.04; margin-bottom: 12px; color: var(--crema); }
+    .rhythm-card p { font-size: 15px; line-height: 1.64; color: rgba(250, 245, 237, 0.96); }
 
-  /* Metodología */
-  .method-band {
-    --mx: 50%;
-    --my: 20%;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(155deg, var(--marron) 0%, var(--marron-oscuro) 100%);
-    color: var(--crema);
-    border-radius: 34px;
-    padding: 64px 48px;
-    margin: 26px 0;
-  }
-  .method-band::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 228, 247, 0.16), transparent 72%);
-    pointer-events: none;
-  }
-  .method-band > * { position: relative; z-index: 2; }
-  .method-band .kicker { color: var(--rosa-claro); text-shadow: none; }
-  .method-band h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(42px, 5.5vw, 60px); line-height: 1.02; margin-bottom: 14px; }
-  .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
-  .method-band > p { max-width: 800px; font-size: 16.5px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
+    /* Metodología */
+    .method-band {
+      --mx: 50%;
+      --my: 20%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--marron) 0%, var(--marron-oscuro) 100%);
+      color: var(--crema);
+      border-radius: 34px;
+      padding: 64px 48px;
+      margin: 26px 0;
+    }
+    .method-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 228, 247, 0.16), transparent 72%);
+      pointer-events: none;
+    }
+    .method-band > * { position: relative; z-index: 2; }
+    .method-band .kicker { color: var(--rosa-claro); text-shadow: none; }
+    .method-band h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(42px, 5.5vw, 60px); line-height: 1.02; margin-bottom: 14px; }
+    .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
+    .method-band > p { max-width: 820px; font-size: 16.5px; line-height: 1.66; opacity: 0.92; margin-bottom: 34px; }
 
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .pillar {
-    background: rgba(250, 245, 237, 0.08);
-    border: 1px solid rgba(250, 245, 237, 0.18);
-    border-radius: 22px;
-    padding: 26px 22px;
-    transition: transform 0.35s var(--ease), background 0.3s ease;
-  }
-  .pillar:hover { transform: translateY(-3px); background: rgba(255, 228, 247, 0.12); }
-  .pillar span { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 8px; }
-  .pillar span::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--oliva); }
-  .pillar strong { font-family: var(--serif); font-size: 28px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; color: var(--rosa-claro); }
-  .pillar p { font-size: 14px; line-height: 1.56; opacity: 0.9; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pillar {
+      background: rgba(250, 245, 237, 0.08);
+      border: 1px solid rgba(250, 245, 237, 0.18);
+      border-radius: 22px;
+      padding: 26px 22px;
+      transition: transform 0.35s var(--ease), background 0.3s ease;
+    }
+    .pillar:hover { transform: translateY(-3px); background: rgba(255, 228, 247, 0.12); }
+    .pillar span { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 8px; }
+    .pillar span::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--oliva); }
+    .pillar strong { font-family: var(--serif); font-size: 28px; font-weight: normal; display: block; margin-bottom: 8px; line-height: 1.05; color: var(--rosa-claro); }
+    .pillar p { font-size: 14px; line-height: 1.56; opacity: 0.9; }
 
-  /* Business Spa Day */
-  .spa-band {
-    background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border: 1px solid rgba(162, 2, 113, 0.34);
-    border-radius: 34px;
-    padding: 52px 48px;
-    margin: 26px 0;
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 32px;
-    align-items: center;
-  }
-  .spa-band h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(38px, 5vw, 56px);
-    line-height: 1.02;
-    margin-bottom: 14px;
-  }
-  .spa-band h2 em { color: var(--magenta); font-style: italic; }
-  .spa-band p { font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 14px; }
-  .spa-panel {
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 28px 26px;
-  }
-  .spa-panel ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.55; }
-  .spa-panel li { padding-left: 18px; position: relative; }
-  .spa-panel li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--oliva); font-size: 11px; }
+    /* Business Spa Day */
+    .spa-band {
+      background: linear-gradient(135deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+      border: 1px solid rgba(162, 2, 113, 0.34);
+      border-radius: 34px;
+      padding: 52px 48px;
+      margin: 26px 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .spa-band h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.02;
+      margin-bottom: 14px;
+    }
+    .spa-band h2 em { color: var(--magenta); font-style: italic; }
+    .spa-band p { font-size: 16px; line-height: 1.66; opacity: 0.92; margin-bottom: 14px; }
+    .spa-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--marron-soft);
+      border-radius: 24px;
+      padding: 28px 26px;
+    }
+    .spa-panel ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.55; }
+    .spa-panel li { padding-left: 18px; position: relative; }
+    .spa-panel li::before { content: "★"; position: absolute; left: 0; top: 1px; color: var(--oliva); font-size: 11px; }
 
-  /* Meet the Founder */
-  .founder-band {
-    display: grid;
-    grid-template-columns: 0.95fr 1.15fr;
-    gap: 44px;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid var(--marron-soft);
-    border-radius: 34px;
-    padding: 48px;
-    margin: 26px 0;
-  }
-  .founder-photo { border-radius: 24px; overflow: hidden; border: 1px solid var(--marron-soft); }
-  .founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; opacity: 1; display: block; }
-  .founder-copy h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(40px, 5vw, 56px); line-height: 1.02; margin-bottom: 16px; }
-  .founder-copy h2 em { color: var(--magenta); font-style: italic; }
-  .founder-copy p { font-size: 16px; line-height: 1.72; margin-bottom: 14px; opacity: 0.92; }
+    /* Founder */
+    .founder-band {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--marron-soft);
+      border-radius: 34px;
+      padding: 48px;
+      margin: 26px 0;
+    }
+    .founder-photo { border-radius: 24px; overflow: hidden; border: 1px solid var(--marron-soft); }
+    .founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; opacity: 1; display: block; }
+    .founder-copy h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(40px, 5vw, 56px); line-height: 1.02; margin-bottom: 16px; }
+    .founder-copy h2 em { color: var(--magenta); font-style: italic; }
+    .founder-copy p { font-size: 16px; line-height: 1.72; margin-bottom: 14px; opacity: 0.92; }
 
-  /* Testimonios */
-  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .quote-card {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 32px 26px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-  }
-  .quote-card blockquote { font-family: var(--serif); font-size: 26px; line-height: 1.18; font-style: italic; }
-  .quote-meta { font-size: 12px; opacity: 0.85; }
-  .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; color: var(--magenta); margin-bottom: 3px; }
+    /* Testimonios */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .quote-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--marron-soft);
+      border-radius: 24px;
+      padding: 32px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .quote-card blockquote { font-family: var(--serif); font-size: 26px; line-height: 1.18; font-style: italic; }
+    .quote-meta { font-size: 12px; opacity: 0.85; }
+    .quote-meta strong { display: block; text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; color: var(--magenta); margin-bottom: 3px; }
 
-  /* Testimonios escritos */
-  .written-testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    margin-top: 18px;
-  }
-  .written-card {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 28px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-  }
-  .written-card p {
-    font-size: 15.5px;
-    line-height: 1.62;
-  }
+    .written-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 18px;
+    }
+    .written-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--marron-soft);
+      border-radius: 24px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .written-card p { font-size: 15.5px; line-height: 1.62; }
 
-  /* Testimonios en video (2 columnas) */
-  .video-testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 18px;
-  }
-  .video-card {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 18px;
-  }
-  .video-frame {
-    position: relative;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--marron-oscuro);
-    aspect-ratio: 9 / 16;
-    max-height: 540px;
-    margin: 0 auto 14px;
-  }
-  .video-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
+    .video-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 18px;
+    }
+    .video-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--marron-soft);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .video-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--marron-oscuro);
+      aspect-ratio: 9 / 16;
+      max-height: 540px;
+      margin: 0 auto 14px;
+    }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  /* Bloque de Inversión / Cuotas */
-  .investment-band {
-    background: #fff;
-    border: 2px solid var(--marron);
-    border-radius: 34px;
-    padding: 52px 44px;
-    margin: 26px 0;
-    text-align: center;
-    box-shadow: 0 26px 56px -26px rgba(58, 31, 17, 0.32);
-  }
-  .investment-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    margin: 28px 0 30px;
-    text-align: left;
-  }
-  .investment-option {
-    background: var(--crema);
-    border: 1px solid var(--marron-soft);
-    border-radius: 24px;
-    padding: 28px 26px;
-  }
-  .investment-option.featured {
-    background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
-    border-color: rgba(162, 2, 113, 0.45);
-  }
-  .investment-label {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--magenta);
-    display: block;
-    margin-bottom: 8px;
-  }
-  .investment-amount {
-    font-family: var(--serif);
-    font-size: clamp(40px, 5vw, 56px);
-    line-height: 1;
-    color: var(--marron);
-    margin-bottom: 8px;
-  }
-  .investment-note {
-    font-size: 14.5px;
-    opacity: 0.88;
-  }
+    /* Invitación final antes del precio */
+    .invitation-band {
+      background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+      border: 1px solid rgba(162, 2, 113, 0.34);
+      border-radius: 34px;
+      padding: 56px 48px;
+      margin: 30px 0 22px;
+      text-align: center;
+    }
+    .invitation-band h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(42px, 5.8vw, 66px);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .invitation-band h2 em { color: var(--magenta); font-style: italic; }
+    .invitation-band p {
+      max-width: 740px;
+      margin: 0 auto 14px;
+      font-size: 17px;
+      line-height: 1.66;
+    }
 
-  /* Cierre con foto de fondo */
-  .apply-photo-band {
-    position: relative;
-    overflow: hidden;
-    border-radius: 34px;
-    padding: 92px 48px;
-    text-align: center;
-    color: var(--crema);
-    background-color: var(--marron-oscuro);
-    margin: 34px 0 60px;
-  }
-  .apply-photo-band .photo-bg { opacity: 0.92; }
-  .apply-photo-band .photo-scrim-brown {
-    background: linear-gradient(
-      180deg,
-      rgba(58, 31, 17, 0.32) 0%,
-      rgba(58, 31, 17, 0.58) 55%,
-      rgba(58, 31, 17, 0.78) 100%
-    );
-  }
-  .apply-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
-  .apply-inner h2 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: clamp(46px, 6.5vw, 74px);
-    line-height: 0.98;
-    margin-bottom: 16px;
-    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.52);
-  }
-  .apply-inner h2 em { color: var(--rosa-claro); font-style: italic; }
-  .apply-inner p {
-    font-size: 17px;
-    line-height: 1.66;
-    color: var(--crema);
-    margin-bottom: 26px;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.52);
-  }
-  .meta-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
-  .meta-line span { background: rgba(58, 31, 17, 0.65); border: 1px solid rgba(255, 228, 247, 0.48); color: var(--crema); padding: 8px 16px; border-radius: 999px; }
+    /* Precio al final */
+    .investment-band {
+      background: #fff;
+      border: 2px solid var(--marron);
+      border-radius: 34px;
+      padding: 52px 44px;
+      margin: 26px 0;
+      text-align: center;
+      box-shadow: 0 26px 56px -26px rgba(58, 31, 17, 0.32);
+    }
+    .investment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 28px 0 30px;
+      text-align: left;
+    }
+    .investment-option {
+      background: var(--crema);
+      border: 1px solid var(--marron-soft);
+      border-radius: 24px;
+      padding: 28px 26px;
+    }
+    .investment-option.featured {
+      background: linear-gradient(180deg, #FFF5FC 0%, var(--rosa-claro) 100%);
+      border-color: rgba(162, 2, 113, 0.45);
+    }
+    .investment-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--magenta);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .investment-amount {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 56px);
+      line-height: 1;
+      color: var(--marron);
+      margin-bottom: 8px;
+    }
+    .investment-note { font-size: 14.5px; opacity: 0.88; }
 
-  footer {
-    border-top: 1px solid var(--marron-soft);
-    padding: 28px 0 48px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-size: 12px; opacity: 0.82;
-  }
+    /* Cierre con foto */
+    .apply-photo-band {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 92px 48px;
+      text-align: center;
+      color: var(--crema);
+      background-color: var(--marron-oscuro);
+      margin: 34px 0 60px;
+    }
+    .apply-photo-band .photo-bg { opacity: 0.92; }
+    .apply-photo-band .photo-scrim-brown {
+      background: linear-gradient(
+        180deg,
+        rgba(58, 31, 17, 0.32) 0%,
+        rgba(58, 31, 17, 0.58) 55%,
+        rgba(58, 31, 17, 0.78) 100%
+      );
+    }
+    .apply-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
+    .apply-inner h2 {
+      font-family: var(--serif);
+      font-weight: normal;
+      font-size: clamp(46px, 6.5vw, 74px);
+      line-height: 0.98;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.52);
+    }
+    .apply-inner h2 em { color: var(--rosa-claro); font-style: italic; }
+    .apply-inner p {
+      font-size: 17px;
+      line-height: 1.66;
+      color: var(--crema);
+      margin-bottom: 26px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.52);
+    }
+    .meta-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .meta-line span { background: rgba(58, 31, 17, 0.65); border: 1px solid rgba(255, 228, 247, 0.48); color: var(--crema); padding: 8px 16px; border-radius: 999px; }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    footer {
+      border-top: 1px solid var(--marron-soft);
+      padding: 28px 0 48px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; opacity: 0.82;
+    }
 
-  @media (max-width: 900px) {
-    .two-col, .rhythm-grid, .testimonials-grid, .written-testimonials-grid, .video-testimonials-grid, .founder-band, .pillars, .spa-band, .investment-grid { grid-template-columns: 1fr; }
-    .nav-links a:not(.btn-pill) { display: none; }
-    .nav-links { gap: 0; }
-    .container { padding: 0 20px; }
-    .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band, .inline-quote-band, .investment-band { padding: 44px 22px; border-radius: 24px; }
-  }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-  @keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-</style>
+    @media (max-width: 900px) {
+      .two-col, .rhythm-grid, .testimonials-grid, .written-testimonials-grid, .video-testimonials-grid, .founder-band, .pillars, .spa-band, .investment-grid, .life-anaphora-band { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn-pill) { display: none; }
+      .nav-links { gap: 0; }
+      .container { padding: 0 20px; }
+      .hero-photo-band, .dinamica-photo-band, .method-band, .founder-band, .apply-photo-band, .spa-band, .inline-quote-band, .investment-band, .life-anaphora-band, .invitation-band { padding: 44px 22px; border-radius: 24px; }
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -619,9 +647,9 @@
       <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#dinamica">Dinámica</a>
-        <a href="#metodologia">Lifebrand &amp; Identidad</a>
+        <a href="#metodologia">Life Brand</a>
         <a href="#inversion">Inversión</a>
-        <a href="#aplicar" class="btn-pill btn-dark">Firmar · $3.987 USD</a>
+        <a href="#aplicar" class="btn-pill btn-dark">Firmar lugar</a>
       </nav>
     </header>
 
@@ -629,59 +657,76 @@
       <img src="bg-hero-mastermind.jpg" alt="" class="photo-bg" aria-hidden="true">
       <div class="photo-scrim-brown" aria-hidden="true"></div>
       <div class="hero-inner">
-        <span class="kicker">Programa grupal en vivo · Lifebrand · 3 meses (12 semanas) · 7 lugares</span>
+        <span class="kicker">La Firma · Norte Life Brand · Signature Brand, Free Life · 3 meses en vivo</span>
         <h1>La Firma<br><em>en vivo</em></h1>
         <p class="hero-lead">
-          El espacio donde tu vida y tu marca dejan de ir por carriles separados. Porque <strong>Signature Brand, Free Life</strong> no es un truco de ventas: es la consecuencia de mirar lo que repetís, ordenar tu identidad y habitar un estándar que sostenga ingresos altos sin vivir corriendo.
+          Una mesa de mujeres espectaculares que ya no negocian cómo cobran ni cómo viven. Elevás tu marca y tus sistemas para vender alto sin vivir prendida, para que cuando dejás el teléfono tu cabeza también se quede en tu vida —y cuando volvés a mirar el negocio, no tengas que pensar sola.
         </p>
-        <div class="hero-price-box">
-          <span class="hero-price-main">$3.987 USD</span>
-          <span class="hero-price-sub">Pago único · o <strong>3 cuotas de $1.329 USD</strong></span>
-        </div>
         <div class="hero-cta">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar · $3.987 USD →</a>
-          <a href="#inversion" class="btn-pill btn-light-ghost">Ver 3 cuotas de $1.329 USD</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Agendar entrevista y firmar →</a>
+          <a href="#dinamica" class="btn-pill btn-light-ghost">Ver cómo trabajamos</a>
         </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Programa grupal en vivo <em>La Firma</em></span><span class="star">★</span>
+        <span>La Firma <em>en vivo</em></span><span class="star">★</span>
+        <span>Norte: <em>Life Brand</em></span><span class="star">★</span>
         <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
-        <span>Identidad, sombra &amp; <em>vida real</em></span><span class="star">★</span>
-        <span>$3.987 USD · <em>3 cuotas de $1.329 USD</em></span><span class="star">★</span>
+        <span>Dos caras de la misma moneda · <em>Negocio &amp; vida real</em></span><span class="star">★</span>
       </div>
       <div class="marquee-track">
-        <span>Programa grupal en vivo <em>La Firma</em></span><span class="star">★</span>
+        <span>La Firma <em>en vivo</em></span><span class="star">★</span>
+        <span>Norte: <em>Life Brand</em></span><span class="star">★</span>
         <span>Signature Brand, <em>Free Life</em></span><span class="star">★</span>
-        <span>Identidad, sombra &amp; <em>vida real</em></span><span class="star">★</span>
-        <span>$3.987 USD · <em>3 cuotas de $1.329 USD</em></span><span class="star">★</span>
+        <span>Dos caras de la misma moneda · <em>Negocio &amp; vida real</em></span><span class="star">★</span>
       </div>
     </div>
 
     <section class="reveal">
+      <div class="life-anaphora-band">
+        <div class="life-anaphora-left">
+          <span class="kicker kicker-dark">Vida real · Sin huir del oficio</span>
+          <h2>Life Brand es <em>alimentar las dos caras</em></h2>
+          <p>
+            Life Brand no es tirar un programa allá afuera e irme a la playa. Amamos lo que hacemos, nos encanta trabajar en lo nuestro, pero entendemos que vida y negocio son las dos caras de la misma moneda y hay que alimentar ambas.
+          </p>
+          <p>
+            Creamos sistemas y estrategias para que puedas desconectar mientras todo sigue creciendo.
+          </p>
+        </div>
+        <ul class="anaphora-list">
+          <li>La que cobra lo que vale sin dar explicaciones.</li>
+          <li>La que cena, mira el mar o pasa la tarde sin que el cerebro corra detrás de un DM.</li>
+          <li>La que tiene una casa creativa que sostiene ventas mientras ella está en otra.</li>
+          <li>La que vuelve a mirar su negocio con criterio y sin pensar sola.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="reveal">
       <div class="section-head">
         <span class="kicker kicker-dark">Carácter &amp; decisión</span>
-        <h2>Ya probaste demasiados atajos. <em>Ahora toca cambiar quién sos cuando vendés.</em></h2>
-        <p>Durante 3 meses (12 semanas) en vivo trabajamos sobre lo que mueve la aguja de verdad: la relación que tenés con vos misma, las historias que heredaste y la firma que construís cuando dejás de esconderte.</p>
+        <h2>Hay una mujer en vos que <em>ya sabe</em></h2>
+        <p>Sabe qué le achica el cuerpo, qué oferta ya quedó corta y cuánto tiempo real quiere recuperar. Durante 3 meses (12 semanas) en vivo trabajamos sobre firma, sistemas y criterio de mesa.</p>
       </div>
       <div class="two-col">
         <div class="card accent">
-          <h3>Entrás acá si…</h3>
+          <h3>Entrás a La Firma si…</h3>
           <ul>
-            <li>Ya lo intentaste casi todo —cursos, fórmulas, cambios de estética— y sabés que el freno no es técnico sino identitario.</li>
-            <li>Estás decidida a mirar tus sombras, tu historia y lo que te estuviste diciendo sin justificarte ni culparte.</li>
-            <li>Querés cobrar lo que vale tu trabajo y sostener una vida libre, sin pedir permiso ni vivir pegada al celular.</li>
-            <li>Entendés que tu vida personal y tu negocio son dos caras de la misma moneda.</li>
+            <li>Ya tenés oficio y querés elevar tu marca, tus sistemas y tu ticket sin sumar horas de desgaste.</li>
+            <li>Querés que cuando dejás el teléfono, tu cabeza también se quede en tu vida real.</li>
+            <li>Buscás una mesa donde hablar de plata, ambición y decisiones de verdad sin pensar sola.</li>
+            <li>Entendés que tu vida y tu negocio son dos caras de la misma moneda y ambas merecen cuidado.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Dejás pasar esta oportunidad si…</h3>
+          <h3>Dejás pasar este lugar si…</h3>
           <ul>
-            <li>Buscás consuelo, validación eterna o un lugar donde sostener el papel de víctima.</li>
-            <li>Querés una plantilla para copiar sin revisar tu postura, tu precio ni tu miedo a mostrarte.</li>
-            <li>Preferís seguir cobrando barato con tal de no ocupar el lugar de liderazgo que te corresponde.</li>
+            <li>Querés desaparecer del mapa sin construir criterio, activos ni sistemas que sostengan.</li>
+            <li>Buscás fórmulas copiadas o que alguien decida por vos sin involucrarte en tu mesa.</li>
+            <li>Preferís seguir sosteniendo picos de urgencia con tal de no elevar tu estándar.</li>
           </ul>
         </div>
       </div>
@@ -704,61 +749,61 @@
       <div class="dinamica-inner">
         <span class="kicker">Cadencia semanal en vivo · 12 semanas</span>
         <h2>Cada semana tiene <em>consecuencia</em></h2>
-        <p>Trabajo profundo de identidad y criterio comercial: desarmamos patrones, limpiamos el ruido y convertimos tu verdad en activos que sostienen ingresos.</p>
+        <p>Diagnóstico quirúrgico, comunicación como activos y sistemas listos para sostener ventas orgánicas mientras vivís.</p>
         <div class="rhythm-grid">
           <div class="rhythm-card">
             <span class="rhythm-tag">Cada lunes</span>
-            <h3>Hot Seats &amp; espejo</h3>
-            <p>Abrimos casos reales sin filtro: detectamos qué creencia o lealtad invisible está frenando tu precio, tu voz o tu decisión de cerrar.</p>
+            <h3>Hot Seats de mesa</h3>
+            <p>Abrimos casos reales, limpiamos cuellos de botella y definimos el corte exacto para ejecutar sin pensar sola.</p>
           </div>
           <div class="rhythm-card">
             <span class="rhythm-tag">Cada miércoles</span>
-            <h3>Identidad &amp; activos</h3>
-            <p>Traducimos tu historia y tu estética en comunicación como activos: piezas con dirección, presencia y coherencia que no dependen de rogar atención.</p>
+            <h3>Activos &amp; comunicación sensorial</h3>
+            <p>Piezas con filo editorial, universo de marca y sistemas que convierten tu voz en activos duraderos.</p>
           </div>
           <div class="rhythm-card">
             <span class="rhythm-tag">Cada quince días · Jueves</span>
-            <h3>Ventas desde el carácter</h3>
-            <p>Entrenamientos para sostener conversaciones high ticket sin achicarte, sin culpa por cobrar y sin quemar tu energía.</p>
+            <h3>Ventas &amp; criterio</h3>
+            <p>Entrenamientos para sostener conversaciones high ticket, margen y deseo sin quemar tu energía.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section id="metodologia" class="method-band reveal">
-      <span class="kicker">Metodología · Lifebrand</span>
+      <span class="kicker">El norte · Life Brand</span>
       <h2><em>Signature Brand</em> Free Life</h2>
-      <p>Todo el recorrido se desglosa en este sistema: cómo habitás tu <strong>Lifebrand</strong> desde la raíz —uniendo historia, sombra, <strong>Casa Creativa</strong>, comunicación sensorial y <strong>comunicación como activos</strong> para que el resultado de vida sea real.</p>
+      <p><strong>La Firma</strong> es el programa; <strong>Life Brand</strong> es el norte que vivimos bajo <strong>Signature Brand, Free Life</strong>. Esta es la arquitectura con la que ordenás tu casa creativa y tu vida.</p>
       <div class="pillars">
         <div class="pillar">
-          <span>01 · Raíz</span>
-          <strong>Historia &amp; Sombra</strong>
-          <p>Mirar lo que se repitió en tu niñez, tus golpes y tus mandatos inconscientes para que dejen de decidir por vos.</p>
+          <span>01 · Territorio</span>
+          <strong>Life Brand &amp; Personalidad</strong>
+          <p>El carácter y el criterio que te hacen inconfundible sin encasillarte en un solo formato.</p>
         </div>
         <div class="pillar">
-          <span>02 · Postura</span>
-          <strong>Lifebrand &amp; Identidad</strong>
-          <p>Ocupar el lugar de referente y líder sin impostura, alineando quién sos con la vida que querés habitar.</p>
+          <span>02 · Posicionamiento</span>
+          <strong>Concepto &amp; Universo de Marca</strong>
+          <p>La tesis comercial, la estética y la narrativa que respaldan tu ticket sin pedir permiso.</p>
         </div>
         <div class="pillar">
           <span>03 · Percepción</span>
           <strong>Comunicación Sensorial</strong>
-          <p>La atmósfera, el ritmo, la estética y el silencio que hacen que te elijan antes de explicar de más.</p>
+          <p>La atmósfera, el ritmo y la claridad que predisponen a elegirte antes de explicar de más.</p>
         </div>
         <div class="pillar">
           <span>04 · Contenedor</span>
           <strong>Casa Creativa</strong>
-          <p>El territorio de marca donde conviven tu criterio, tu verdad y tu motor de ingresos sin disfraces.</p>
+          <p>El territorio donde conviven tu oficio, tu dirección y tu motor de ventas orgánicas.</p>
         </div>
         <div class="pillar">
           <span>05 · Permanencia</span>
           <strong>Comunicación como Activos</strong>
-          <p>Piezas y experiencias que acumulan autoridad y cierran ventas en orgánico sin exigirte estar todo el día online.</p>
+          <p>Sistemas y piezas que acumulan autoridad y cierran en orgánico cuando bajás el teléfono.</p>
         </div>
         <div class="pillar">
           <span>06 · Continuidad</span>
           <strong>Hilo conductor</strong>
-          <p>La coherencia entre lo que sanás, lo que decís y lo que cobrás —sin separar vida de negocio.</p>
+          <p>La línea invisible que une vida real, deseo y decisión de compra en una misma dirección.</p>
         </div>
       </div>
     </section>
@@ -768,15 +813,15 @@
         <span class="kicker kicker-dark">Edición presencial · Colonia del Sacramento, Uruguay</span>
         <h2>Business <em>Spa Day</em></h2>
         <p>
-          Como extensión o cierre de etapa del programa, sumamos una jornada presencial en Colonia del Sacramento para bajar el ruido, mirar tu firma con distancia real y tomar decisiones de vida y negocio desde la calma.
+          Como extensión o cierre de etapa de <strong>La Firma</strong>, sumamos una jornada presencial en Colonia del Sacramento para bajar el ruido, mirar tu marca con distancia real y tomar decisiones desde la calma.
         </p>
         <p>
-          Pensado para mujeres decididas a elevar su estándar, combinar conversación íntima, coaching y descanso frente al río.
+          Pensado para mujeres espectaculares que quieren combinar dirección estratégica, conversación íntima y descanso frente al río.
         </p>
       </div>
       <div class="spa-panel">
         <ul>
-          <li><strong>Mañana:</strong> lectura de identidad, revisión de oferta y activos orgánicos.</li>
+          <li><strong>Mañana:</strong> diagnóstico de oferta, activos orgánicos y revisión de universo de marca.</li>
           <li><strong>Mediodía:</strong> encuentro compartido y definición de hilo conductor.</li>
           <li><strong>Tarde:</strong> spa, pausa y cierre con plan accionable.</li>
         </ul>
@@ -785,25 +830,25 @@
 
     <section id="founder" class="founder-band reveal">
       <div class="founder-photo">
-        <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Lifebrand">
+        <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Fundadora de La Firma">
       </div>
       <div class="founder-copy">
-        <span class="kicker kicker-dark">Historia real</span>
-        <h2>La que parece <em>heredera</em> (pero atravesó el miedo)</h2>
+        <span class="kicker kicker-dark">Quién lidera la mesa</span>
+        <h2>La que parece <em>heredera</em> (pero armó el imperio)</h2>
         <p>
-          Soy Fe Lacuadra, lic. en Comunicación Social, coach y con recorrido en multinacionales antes de construir mi camino independiente. Hace más de 10 años trabajo online y hace más de 7 acompaño a mujeres a transformar su identidad y su firma.
+          Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Llevo más de 10 años trabajando online y más de 7 acompañando a mujeres con recorrido a escalar desde su firma y su comunicación como activos.
         </p>
         <p>
-          También pasé por el miedo a vender, el miedo a mostrarme, cobrar barato y no animarme a llamarme líder o empresaria. Hoy muchos piensan que soy desocupada o heredera por vivir relajada y con tiempo —pero es la consecuencia de habitar <strong>Lifebrand</strong>: <em>Signature Brand, Free Life</em>. Eso es lo que venimos a instalar.
+          Más de una vez me miraron como si fuera heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es otra: construí una marca con criterio, sistemas reales y ventas high ticket que alimentan mi vida. Eso es <strong>Life Brand</strong> —<em>Signature Brand, Free Life</em>.
         </p>
       </div>
     </section>
 
     <section id="testimonios" class="reveal">
       <div class="section-head">
-        <span class="kicker kicker-dark">Prueba en cohorte</span>
-        <h2>Lo que ocurre cuando <em>firmás el cambio</em></h2>
-        <p>Mujeres que dejaron de pelearse con su propia historia y empezaron a sostener su firma con paz y dirección.</p>
+        <span class="kicker kicker-dark">Voces de la mesa</span>
+        <h2>Lo que ocurre cuando <em>elevás el estándar</em></h2>
+        <p>Mujeres que dejaron de pelear por atención y empezaron a sostener su firma con calma y dirección.</p>
       </div>
       <div class="testimonials-grid">
         <article class="quote-card">
@@ -902,18 +947,31 @@
       </div>
     </section>
 
+    <section class="reveal">
+      <div class="invitation-band">
+        <span class="kicker kicker-dark">Una invitación</span>
+        <h2>Si ya sabés que querés elevar, <em>tomá asiento</em></h2>
+        <p>
+          Cuando tu firma tiene dirección y tus sistemas sostienen el crecimiento, el descanso deja de ser culpa y el trabajo vuelve a ser deseo.
+        </p>
+        <p>
+          Conversamos, vemos si es el momento exacto para tu mesa y definimos cómo firmar tu lugar.
+        </p>
+      </div>
+    </section>
+
     <section id="inversion" class="investment-band reveal">
-      <span class="kicker kicker-dark">Tu inversión · 3 meses (12 semanas) en vivo</span>
+      <span class="kicker kicker-dark">Inversión · 3 meses (12 semanas) en vivo</span>
       <h2 class="section-head" style="margin:0 auto 10px;text-align:center;">
         Elegí cómo firmar <em>La Firma</em>
       </h2>
-      <p style="font-size:16px;opacity:0.86;">Mismo acceso completo · 7 lugares por edición</p>
+      <p style="font-size:16px;opacity:0.86;">Mismo acceso completo · Quedan 7 lugares</p>
 
       <div class="investment-grid">
         <div class="investment-option">
           <span class="investment-label">Pago único</span>
           <div class="investment-amount">$3.987 USD</div>
-          <p class="investment-note">Inversión total al contado para asegurar tu lugar</p>
+          <p class="investment-note">Inversión total al contado para asegurar tu lugar en la mesa.</p>
         </div>
         <div class="investment-option featured">
           <span class="investment-label">Opción en cuotas</span>
@@ -931,14 +989,14 @@
       <img src="bg-cierre-firma.jpg" alt="" class="photo-bg" aria-hidden="true">
       <div class="photo-scrim-brown" aria-hidden="true"></div>
       <div class="apply-inner">
-        <span class="kicker">Programa grupal en vivo · 7 lugares · Admisión por conversación</span>
-        <h2>Esta sala se llena <em>con o sin vos</em></h2>
-        <p>Si ya estás decidida a mirar tu historia, elevar tu identidad y sostener ingresos altos con vida libre durante 3 meses (12 semanas) en vivo, agendá tu entrevista y firmá tu lugar.</p>
+        <span class="kicker">La Firma · Admisión por conversación</span>
+        <h2>Esta mesa se arma <em>con o sin vos</em></h2>
+        <p>Si ya estás lista para elevar tu marca, armar sistemas que sostengan tu crecimiento y no volver a pensar sola durante 3 meses en vivo, agendá tu entrevista.</p>
         <div class="meta-line">
           <span>3 meses (12 semanas)</span>
           <span>$3.987 USD</span>
           <span>3 cuotas de $1.329 USD</span>
-          <span>Solo 7 lugares</span>
+          <span>Quedan 7 lugares</span>
         </div>
         <div class="hero-cta">
           <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn-pill btn-primary">Firmar mi lugar →</a>
@@ -948,8 +1006,8 @@
     </section>
 
     <footer>
-      <span>© 2026 Fe Lacuadra · Programa Grupal en Vivo LA FIRMA</span>
-      <span>Lifebrand · Signature Brand, Free Life · felacuadra.com</span>
+      <span>© 2026 Fe Lacuadra · Programa en Vivo LA FIRMA</span>
+      <span>Life Brand · Signature Brand, Free Life · felacuadra.com</span>
     </footer>
   </div>
 
@@ -993,3 +1051,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
