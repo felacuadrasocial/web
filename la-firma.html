@@ -358,7 +358,7 @@
     .method-band > * { position: relative; z-index: 2; }
     .method-band h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(46px, 6vw, 70px); line-height: 0.98; margin-bottom: 16px; }
     .method-band h2 em { color: var(--rosa-claro); font-style: italic; }
-    .method-band > p { max-width: 780px; font-size: 17.5px; line-height: 1.66; opacity: 0.92; margin-bottom: 40px; }
+    .method-band > p { max-width: 800px; font-size: 17.5px; line-height: 1.66; opacity: 0.92; margin-bottom: 40px; }
 
     .pillars-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .pillar-main {
@@ -481,7 +481,7 @@
     .spa-panel li::before { content: "★"; position: absolute; left: 0; top: 2px; color: var(--rosa-claro); font-size: 11px; }
     .spa-panel strong { color: var(--rosa-claro); }
 
-    /* Fundadora */
+    /* Fundadora + Logros de Autoridad */
     .founder-band {
       display: grid; grid-template-columns: 0.92fr 1.15fr; gap: 44px; align-items: center;
       background: #fff; border: 1px solid var(--marron-soft); border-radius: 36px; padding: 48px; margin: 26px 0;
@@ -492,6 +492,33 @@
     .founder-copy h2 { font-family: var(--serif); font-weight: normal; font-size: clamp(40px, 5vw, 56px); line-height: 1.02; margin-bottom: 16px; }
     .founder-copy h2 em { color: var(--magenta); font-style: italic; }
     .founder-copy p { font-size: 16.5px; line-height: 1.72; margin-bottom: 14px; opacity: 0.92; }
+
+    .authority-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .authority-item {
+      background: var(--crema);
+      border: 1px solid var(--marron-soft);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .authority-item strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: normal;
+      color: var(--magenta);
+      line-height: 1.08;
+      margin-bottom: 4px;
+    }
+    .authority-item span {
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
 
     /* Testimonios completos */
     .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -574,7 +601,7 @@
     }
 
     @media (max-width: 960px) {
-      .tldr-grid, .industry-band, .two-col, .pillars-3, .rhythm-grid, .spa-hero-band, .founder-band, .testimonials-grid, .video-testimonials-grid, .written-testimonials-grid, .investment-grid { grid-template-columns: 1fr; }
+      .tldr-grid, .industry-band, .two-col, .pillars-3, .rhythm-grid, .spa-hero-band, .founder-band, .testimonials-grid, .video-testimonials-grid, .written-testimonials-grid, .investment-grid, .authority-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.btn-pill) { display: none; }
       .container { padding: 0 18px; }
       .hero-photo-band, .industry-band, .method-band, .dinamica-photo-band, .spa-hero-band, .founder-band, .investment-band, .apply-photo-band, .inline-quote-band { padding: 44px 22px; border-radius: 26px; }
@@ -606,11 +633,11 @@
         <span class="kicker">La Firma · 3 meses en vivo · Inicio Marzo 2027</span>
         <h1>La Firma<br><em>en vivo</em></h1>
         <p class="hero-lead">
-          El programa de 12 semanas para mujeres con trayectoria que ya venden high ticket y eligen escalar su facturación con una marca magnética, activos orgánicos y una experiencia de cliente a la altura —sin vivir esclavas del teléfono.
+          El programa de 12 semanas con acceso completo a la metodología <strong>Signature Brand, Free Life</strong> para mujeres con trayectoria que ya venden high ticket —o están listas para dar ese salto— y eligen escalar con una marca magnética, activos orgánicos y una experiencia de cliente a la altura, sin vivir esclavas del teléfono.
         </p>
         <div class="hero-proof-strip">
+          <span>Metodología Signature Brand, Free Life</span>
           <span>Mentoría Lunes a Viernes</span>
-          <span>Hot Seats semanales</span>
           <span>Business Spa Day</span>
           <span>Cupos limitados</span>
         </div>
@@ -641,13 +668,13 @@
       <div class="section-head">
         <span class="kicker kicker-dark">Sin rodeos</span>
         <h2>Qué es <em>La Firma</em></h2>
-        <p>Una mesa privada de 12 semanas donde ordenamos tu posicionamiento, tu comunicación y tu experiencia de cliente para que tu negocio crezca mientras habitás tu vida real.</p>
+        <p>Una mesa privada de 12 semanas con acceso completo a la metodología <strong>Signature Brand, Free Life</strong>, donde ordenamos tu posicionamiento, tu comunicación y tu experiencia de cliente para que tu negocio crezca mientras habitás tu vida real.</p>
       </div>
       <div class="tldr-grid">
         <div class="tldr-card">
           <span class="tldr-num">01 · El contenedor</span>
           <h3>Mesa viva de 12 semanas</h3>
-          <p>No es un curso grabado para juntar polvo. Intervenimos tu oferta, tu mensaje y tus sistemas en tiempo real hasta que convierta al nivel que cobrás.</p>
+          <p>No es un curso grabado para juntar polvo. Intervenimos tu oferta, tu mensaje y tus sistemas en tiempo real hasta que convierta al nivel que deseás cobrar.</p>
         </div>
         <div class="tldr-card">
           <span class="tldr-num">02 · Acompañamiento real</span>
@@ -667,7 +694,7 @@
       <div class="industry-band">
         <div>
           <span class="kicker kicker-dark">Estándar &amp; reputación</span>
-          <h2>Si vendés high ticket, <em>la experiencia también lo es</em></h2>
+          <h2>Si vendés high ticket (o vas hacia ahí), <em>la experiencia también lo es</em></h2>
           <p>
             Demasiadas marcas venden caro y entregan improvisación: procesos rotos, promesas a medias y clientes decepcionados puertas adentro. Nosotras no compramos ese discurso.
           </p>
@@ -676,7 +703,7 @@
           </p>
         </div>
         <ul class="industry-list">
-          <li><strong>Cero parches de low ticket:</strong> sostenés tu propuesta principal sin inventar ofertas chicas por miedo.</li>
+          <li><strong>Cero parches de low ticket:</strong> sostenés o construís tu propuesta principal sin inventar ofertas chicas por miedo.</li>
           <li><strong>Comunicación que filtra sola:</strong> llegás a la conversación de venta con deseo real y sin regateo.</li>
           <li><strong>Clientes que vuelven y recomiendan:</strong> el activo de marketing más rentable que existe.</li>
         </ul>
@@ -689,7 +716,7 @@
         <div class="card accent">
           <h3>Entrás a La Firma si…</h3>
           <ul>
-            <li>Ya tenés oficio y querés elevar tu marca, tus sistemas y tu ticket sin sumar horas de desgaste.</li>
+            <li>Ya tenés oficio y querés elevar tu marca, tus sistemas y tu ticket —tanto si ya vendés high ticket como si estás lista para estructurar tu primera oferta de alto valor.</li>
             <li>Querés que cuando dejás el teléfono, tu cabeza también se quede en tu vida real.</li>
             <li>Buscás una mesa donde hablar de plata, ambición y decisiones de verdad sin pensar sola.</li>
             <li>Entendés que tu vida y tu negocio son dos caras de la misma moneda y ambas merecen cuidado.</li>
@@ -720,9 +747,9 @@
 
     <!-- LOS 3 PILARES -->
     <section id="pilares" class="method-band reveal">
-      <span class="kicker">Metodología · Signature Brand, Free Life</span>
+      <span class="kicker">Acceso completo · Metodología Signature Brand, Free Life</span>
       <h2>Tres pilares. <em>Cero relleno.</em></h2>
-      <p>Todo lo que construimos durante las 12 semanas responde a tres fuerzas concretas que sostienen una marca deseable y una vida libre.</p>
+      <p>Al entrar a <strong>La Firma</strong> accedés a mi metodología propia <strong>Signature Brand, Free Life</strong>: tres fuerzas concretas que sostienen una marca deseable y una vida libre.</p>
       <div class="pillars-3">
         <div class="pillar-main">
           <span>Pilar 01</span>
@@ -737,7 +764,7 @@
         <div class="pillar-main">
           <span>Pilar 03</span>
           <strong>Libertad</strong>
-          <p>Sistemas, márgenes y una experiencia de cliente ordenada para que tu negocio crezca con estabilidad mientras vos habitás tu vida.</p>
+          <p>Sistemas, márgenes y un <strong>ecosistema de experiencias curadas (servicios high ticket)</strong> con una entrega ordenada para que tu negocio crezca con estabilidad mientras vos habitás tu vida.</p>
         </div>
       </div>
     </section>
@@ -809,8 +836,27 @@
           Soy Fe Lacuadra, lic. en Comunicación Social y consultora de marca. Llevo más de 10 años trabajando online y más de 7 acompañando a mujeres con recorrido a escalar desde su firma y su comunicación como activos.
         </p>
         <p>
-          Más de una vez me miraron como si fuera heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es otra: construí una marca con criterio, sistemas reales y ventas high ticket que alimentan mi vida.
+          Más de una vez me miraron como si fuera heredera por vivir con calma, elegir mis horarios y no estar esclavizada al teléfono. La verdad es otra: construí una marca con criterio, sistemas reales y un ecosistema de experiencias curadas que sostienen mi vida.
         </p>
+
+        <div class="authority-grid" aria-label="Algunos resultados y reconocimientos">
+          <div class="authority-item">
+            <strong>Premio Visionaria 2026</strong>
+            <span>Reconocimiento a mi trayectoria y visión estratégica de marca.</span>
+          </div>
+          <div class="authority-item">
+            <strong>Contratos de 5 cifras</strong>
+            <span>Cerrados desde el posicionamiento orgánico y sin persecución.</span>
+          </div>
+          <div class="authority-item">
+            <strong>Equipo propio</strong>
+            <span>Contratación de asistente para sostener la operación y el tiempo libre.</span>
+          </div>
+          <div class="authority-item">
+            <strong>Fidelización de clientes</strong>
+            <span>Procesos de entrega cuidados que generan renovaciones y embajadoras.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -922,7 +968,7 @@
     <section id="inversion" class="investment-band reveal">
       <span class="kicker kicker-dark">Inversión · 3 meses (12 semanas) en vivo</span>
       <h2 style="font-family:var(--serif);font-weight:normal;font-size:clamp(42px,5.2vw,62px);margin-bottom:8px;">Elegí cómo firmar <em>La Firma</em></h2>
-      <p style="font-size:16px;opacity:0.86;">Mismo acceso completo · Mentoría de lunes a viernes · Quedan 7 lugares</p>
+      <p style="font-size:16px;opacity:0.86;">Acceso a la metodología Signature Brand, Free Life · Mentoría de lunes a viernes · Quedan 7 lugares</p>
 
       <div class="investment-grid">
         <div class="investment-option">
@@ -1014,4 +1060,3 @@
   </script>
 </body>
 </html>
-
